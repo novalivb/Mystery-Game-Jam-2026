@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://phyr5xjkwx76"]
+
+[ext_resource type="Script" uid="uid://crtyxisjj8cpt" path="res://world.gd" id="1_f3sb7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fj7yv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tlwt5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
+albedo_color = Color(0.22447896, 0.13682914, 0.037651952, 1)
+
+[node name="World" type="Node3D" unique_id=1982746927]
+script = ExtResource("1_f3sb7")
+
+[node name="Camera Rig" type="Node3D" parent="." unique_id=1606680919]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 1, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Camera Rig" unique_id=297782333]
+transform = Transform3D(1.0000001, 0, 0, 0, 0.9396926, 0.34202018, 0, -0.3420202, 0.93969274, 0, 24, 56)
+projection = 1
+current = true
+size = 25.0
+near = 0.007
+far = 691.65
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera Rig" unique_id=577554892]
+transform = Transform3D(1.4142135, 0, 1.4142135, 0, 2, 0, -1.4142135, 0, 1.4142135, 0, 0, 0)
+mesh = SubResource("BoxMesh_fj7yv")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1275209278]
+transform = Transform3D(77.91403, 0, 0, 0, 1, 0, 0, 0, 147.04204, 0, 0, 0)
+mesh = SubResource("BoxMesh_tlwt5")
+material = SubResource("StandardMaterial3D_aqk2v")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=433845472]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1050660511]
+transform = Transform3D(1, 0, 0, 0, 0.7744589, 0.6326242, 0, -0.6326242, 0.7744589, 0, 128.49712, 32.40889)
