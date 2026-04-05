@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cr881wxolle4t"]
+
+[ext_resource type="Script" uid="uid://c2o1k2mtixses" path="res://zones/scripts/3d_test_zone.gd" id="1_lkuxq"]
+[ext_resource type="Texture2D" uid="uid://b40g4k22sb5og" path="res://assets/Imported/Chequered Ink Assets/chequers_large.png" id="2_8ima2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_60qfj"]
+size = Vector3(300, 300, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drusg"]
+albedo_texture = ExtResource("2_8ima2")
+uv1_scale = Vector3(40, 25, 40)
+grow_amount = -13.082
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6t7c"]
+material = SubResource("StandardMaterial3D_drusg")
+size = Vector3(300, 1, 300)
+
+[node name="3DTestZone" type="Node3D" unique_id=1592664710]
+script = ExtResource("1_lkuxq")
+
+[node name="Geo" type="Node3D" parent="." unique_id=831675722]
+
+[node name="WorldBottom" type="StaticBody3D" parent="Geo" unique_id=1854361345]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geo/WorldBottom" unique_id=1248596749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_60qfj")
+debug_color = Color(0.59220964, 0.54160535, 0.2247164, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geo/WorldBottom" unique_id=1449914332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
+mesh = SubResource("BoxMesh_v6t7c")
+
+[node name="Characters" type="Node3D" parent="." unique_id=734565114]
+
+[node name="Cameras" type="Node" parent="." unique_id=1898685850]
+
+[node name="Camera3D" type="Camera3D" parent="Cameras" unique_id=514093348]
+transform = Transform3D(1, 0, 0, 0, 0.9127344, 0.40855348, 0, -0.40855348, 0.9127344, 0, 4.117838, 6.2477374)

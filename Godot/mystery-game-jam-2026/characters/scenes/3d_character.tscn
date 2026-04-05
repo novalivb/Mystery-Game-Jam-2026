@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cpab8i6anonnw"]
+
+[ext_resource type="Script" uid="uid://bu48ft86gyksy" path="res://characters/scripts/base_3d_character.gd" id="1_eumv2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_at7v5"]
+albedo_color = Color(1, 1, 0.4509804, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eumv2"]
+material = SubResource("StandardMaterial3D_at7v5")
+radius = 0.4
+height = 1.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_d43pk"]
+material = SubResource("StandardMaterial3D_at7v5")
+radius = 0.4
+height = 0.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_at7v5"]
+radius = 0.4
+height = 1.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_eumv2"]
+radius = 0.4
+height = 0.9
+
+[node name="3DCharacter" type="CharacterBody3D" unique_id=224870586]
+collision_mask = 0
+script = ExtResource("1_eumv2")
+
+[node name="ModelAnchor" type="Node3D" parent="." unique_id=1706510987]
+
+[node name="StandingModel" type="MeshInstance3D" parent="ModelAnchor" unique_id=928305027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("CapsuleMesh_eumv2")
+
+[node name="CrouchingModel" type="MeshInstance3D" parent="ModelAnchor" unique_id=920314291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_d43pk")
+
+[node name="StandingCollision" type="CollisionShape3D" parent="." unique_id=602826400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("CapsuleShape3D_at7v5")
+debug_color = Color(0.25025064, 0.5945121, 0.6254413, 0.41960785)
+
+[node name="CrouchingCollision" type="CollisionShape3D" parent="." unique_id=624211192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CapsuleShape3D_eumv2")
+disabled = true
+debug_color = Color(0.7285393, 0.23749042, 0.99999994, 0.41960785)
