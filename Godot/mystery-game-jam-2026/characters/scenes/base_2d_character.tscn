@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cxuj6lsyle8ma" path="res://components/movement_component.gd" id="3_si6r6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q6ygf"]
+radius = 5.0
+height = 20.0
 
 [node name="Base2DCharacter" type="CharacterBody2D" unique_id=976768133 node_paths=PackedStringArray("movementComp")]
 collision_mask = 2
@@ -12,7 +14,8 @@ script = ExtResource("1_q6ygf")
 movementComp = NodePath("MovementComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629300291]
-position = Vector2(0, -15)
+position = Vector2(0, -5)
+rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_q6ygf")
 
 [node name="SpriteAnchor" type="Node2D" parent="." unique_id=1694703760]
