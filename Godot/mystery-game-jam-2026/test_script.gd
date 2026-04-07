@@ -1,4 +1,8 @@
-extends Node3D
+extends Node2D
 
 func _ready() -> void:
-	print("Hello, prototype")
+	print("Hello, friend")
+
+
+func _on_button_pressed() -> void:
+	SceneManager.load_scene("res://test_scene.tscn")
