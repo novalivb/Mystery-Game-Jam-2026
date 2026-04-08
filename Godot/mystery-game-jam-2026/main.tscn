@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c78sjn87knnwu"]
 
 [ext_resource type="Script" uid="uid://cqdod3ffu8e4e" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c426hiokq1ysh" path="res://zones/scenes/2d_test_zone.tscn" id="2_0xm2m"]
 
 [node name="Main" type="Node" unique_id=2078091292]
 script = ExtResource("1_ig7tw")
+debugScene = ExtResource("2_0xm2m")

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dshe2fqfg04a7"]
+
+[ext_resource type="Script" uid="uid://daw4bn5uhpdbu" path="res://weapons/magic_bolt/magic_bolt.gd" id="1_lwish"]
+[ext_resource type="Texture2D" uid="uid://b8o85rtwy16q2" path="res://icon.svg" id="2_qkrkk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3bla6"]
+radius = 4.0
+
+[node name="MagicBolt" type="Area2D" unique_id=69925317 node_paths=PackedStringArray("timer")]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_lwish")
+timer = NodePath("Timer")
+speed = 200.0
+direction = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396819564]
+shape = SubResource("CircleShape2D_3bla6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=232167409]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_qkrkk")
+
+[node name="Timer" type="Timer" parent="." unique_id=1369392161]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

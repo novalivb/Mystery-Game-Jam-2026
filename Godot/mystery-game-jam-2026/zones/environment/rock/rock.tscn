@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b2ekeq03fvh1p"]
+
+[ext_resource type="Script" uid="uid://bywknl055gunk" path="res://zones/environment/rock/rock.gd" id="1_aror4"]
+[ext_resource type="Texture2D" uid="uid://vqr8otq2orkg" path="res://assets/Imported/Chequered Ink Assets/rpg_tileset_snow_town.png" id="1_u2h14"]
+[ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health_component.tscn" id="2_aror4"]
+[ext_resource type="AudioStream" uid="uid://s3vtdoxdd2g0" path="res://assets/Imported/Chequered Ink Assets/sfx/Explosion_6.wav" id="4_v6wai"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3tkl"]
+size = Vector2(16, 10)
+
+[sub_resource type="Animation" id="Animation_v6wai"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2g18m"]
+resource_name = "die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_imwas"]
+resource_name = "shake"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_imwas"]
+_data = {
+&"RESET": SubResource("Animation_v6wai"),
+&"die": SubResource("Animation_2g18m"),
+&"shake": SubResource("Animation_imwas")
+}
+
+[node name="Rock" type="StaticBody2D" unique_id=541958488 node_paths=PackedStringArray("healthComp", "deathSound", "animPlayer") groups=["has_health"]]
+collision_layer = 6
+collision_mask = 0
+script = ExtResource("1_aror4")
+healthComp = NodePath("Components/HealthComponent")
+deathSound = NodePath("DeathSound")
+animPlayer = NodePath("AnimationPlayer")
+
+[node name="Rock" type="Sprite2D" parent="." unique_id=1454416697]
+texture = ExtResource("1_u2h14")
+hframes = 2
+vframes = 2
+frame = 1
+region_enabled = true
+region_rect = Rect2(160, 96, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=467385494]
+visible = false
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_x3tkl")
+
+[node name="Components" type="Node" parent="." unique_id=609617000]
+
+[node name="HealthComponent" parent="Components" unique_id=1321401230 instance=ExtResource("2_aror4")]
+resistance = 1
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=664672430]
+stream = ExtResource("4_v6wai")
+volume_db = -2.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=185483089]
+libraries/ = SubResource("AnimationLibrary_imwas")
+
+[connection signal="hp_drained" from="Components/HealthComponent" to="." method="_on_health_component_hp_drained"]
+[connection signal="hp_filled" from="Components/HealthComponent" to="." method="_on_health_component_hp_filled"]
+[connection signal="hp_gained" from="Components/HealthComponent" to="." method="_on_health_component_hp_gained"]
+[connection signal="hp_lost" from="Components/HealthComponent" to="." method="_on_health_component_hp_lost"]
+[connection signal="resisted" from="Components/HealthComponent" to="." method="_on_health_component_resisted"]
