@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c426hiokq1ysh"]
 
 [ext_resource type="PackedScene" uid="uid://cfbhmr4l2pfam" path="res://characters/scenes/base_2d_character.tscn" id="2_0pbyn"]
-[ext_resource type="PackedScene" uid="uid://b2ekeq03fvh1p" path="res://zones/environment/rock/rock.tscn" id="2_aqoe4"]
+[ext_resource type="PackedScene" uid="uid://b2ekeq03fvh1p" path="res://zones/2D/environment/rock/rock.tscn" id="2_aqoe4"]
 [ext_resource type="Texture2D" uid="uid://vqr8otq2orkg" path="res://assets/Imported/Chequered Ink Assets/rpg_tileset_snow_town.png" id="2_cpinl"]
 [ext_resource type="PackedScene" uid="uid://dshe2fqfg04a7" path="res://weapons/magic_bolt/magic_bolt.tscn" id="4_aqoe4"]
 

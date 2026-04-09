@@ -21,12 +21,12 @@ func _on_loading_screen_loaded(path: StringName):
 	if not scene: return
 	
 	# free nodes from previous scene while not deleting the singletons
-	for child in get_tree().root.get_node("Main").get_children():
+	for child in get_tree().current_scene.get_children():
 		child.queue_free()
 	
 	# instantiate new scene and add to tree
 	latest_scene = scene.instantiate()
-	get_tree().root.get_node("Main").add_child(latest_scene)
+	get_tree().current_scene.add_child(latest_scene)
 	
 	# hide and disable loading screen again
 	LoadingScreen.hide()

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b2ekeq03fvh1p"]
 
-[ext_resource type="Script" uid="uid://bywknl055gunk" path="res://zones/environment/rock/rock.gd" id="1_aror4"]
+[ext_resource type="Script" uid="uid://bywknl055gunk" path="res://zones/2D/environment/rock/rock.gd" id="1_aror4"]
 [ext_resource type="Texture2D" uid="uid://vqr8otq2orkg" path="res://assets/Imported/Chequered Ink Assets/rpg_tileset_snow_town.png" id="1_u2h14"]
-[ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health_component.tscn" id="2_aror4"]
+[ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health/health_component.tscn" id="2_aror4"]
 [ext_resource type="AudioStream" uid="uid://s3vtdoxdd2g0" path="res://assets/Imported/Chequered Ink Assets/sfx/Explosion_6.wav" id="4_v6wai"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3tkl"]

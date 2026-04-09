@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cr881wxolle4t"]
 
-[ext_resource type="Script" uid="uid://c2o1k2mtixses" path="res://zones/scripts/3d_test_zone.gd" id="1_lkuxq"]
+[ext_resource type="Script" uid="uid://c2o1k2mtixses" path="res://zones/3D/3d_test_zone.gd" id="1_lkuxq"]
 [ext_resource type="Texture2D" uid="uid://b40g4k22sb5og" path="res://assets/Imported/Chequered Ink Assets/chequers_large.png" id="2_8ima2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_60qfj"]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c78sjn87knnwu"]
+
+[ext_resource type="Script" uid="uid://cqdod3ffu8e4e" path="res://main/main.gd" id="1_pjrb6"]
+[ext_resource type="PackedScene" uid="uid://c426hiokq1ysh" path="res://zones/2D/test_zone/2d_test_zone.tscn" id="2_xwkvk"]
+
+[node name="Main" type="Node" unique_id=2078091292]
+script = ExtResource("1_pjrb6")
+debugScene = ExtResource("2_xwkvk")
+skipTitle = false

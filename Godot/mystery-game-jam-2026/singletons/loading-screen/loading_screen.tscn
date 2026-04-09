@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwa6ly403wgao"]
 
-[ext_resource type="Script" uid="uid://2if5yjac8ssg" path="res://singletons/scripts/loading_screen.gd" id="1_4bccc"]
+[ext_resource type="Script" uid="uid://2if5yjac8ssg" path="res://singletons/loading-screen/loading_screen.gd" id="1_4bccc"]
 [ext_resource type="Texture2D" uid="uid://b8o85rtwy16q2" path="res://icon.svg" id="2_hfgll"]
 
 [node name="LoadingScreen" type="CanvasLayer" unique_id=993094869 node_paths=PackedStringArray("progressBar")]

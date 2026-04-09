@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://b8o85rtwy16q2" path="res://icon.svg" id="1_7twnf"]
 [ext_resource type="Script" uid="uid://db3hn4k50qh6k" path="res://characters/scripts/base_2d_character.gd" id="1_q6ygf"]
-[ext_resource type="PackedScene" uid="uid://bf5wjn4r4hfe4" path="res://components/movement_component.tscn" id="3_si6r6"]
-[ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health_component.tscn" id="4_ei84k"]
+[ext_resource type="PackedScene" uid="uid://bf5wjn4r4hfe4" path="res://components/movement/movement_component.tscn" id="3_si6r6"]
+[ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health/health_component.tscn" id="4_ei84k"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q6ygf"]
 radius = 5.0

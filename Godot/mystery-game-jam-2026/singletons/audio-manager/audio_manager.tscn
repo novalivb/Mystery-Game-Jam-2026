@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brlue78bjho7h"]
 
-[ext_resource type="Script" uid="uid://cr8wgw3pxkvge" path="res://singletons/scripts/audio_manager.gd" id="1_12qs0"]
+[ext_resource type="Script" uid="uid://cr8wgw3pxkvge" path="res://singletons/audio-manager/audio_manager.gd" id="1_12qs0"]
 [ext_resource type="AudioStream" uid="uid://b3riw4kts0nfu" path="res://assets/Imported/GDC Sounds Pack 2024/WATRFlow_Brook Full Large Olympic Alpine Loop_Cascadia FW_reduced.wav" id="2_xj0bb"]
 
 [node name="AudioManager" type="Node" unique_id=327852624]
