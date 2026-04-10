@@ -4,11 +4,28 @@ class_name Character2DBase extends CharacterBody2D
 @export var debug : bool = false
 @export var debugShapeCast : ShapeCast2D
 
-@export_category("Else")
+@export_category("components")
 @export var movementComp : MovementComponent
+
+@export_category("other")
+
+
+
+var lastInputDir := Vector2.RIGHT
+var handSlot
+
+const MAGIC_BOLT = preload("res://weapons/magic_bolt/magic_bolt.tscn")
 
 func _ready() -> void:
 	pass
+
+# TODO load saved player data from JSON files or at least a dictionary within a singleton,
+# This way, it doesn't have to be attached to the player character scene.
+# This is for what to do with the data, not for the storage of the data.
+func load_player_data():
+	pass
+
+
 
 
 func _input(event: InputEvent) -> void:
@@ -16,14 +33,22 @@ func _input(event: InputEvent) -> void:
 		damage_all_nearby(1)
 	elif event.is_action_pressed("debug_deal_2_damage_to_all"):
 		damage_all_nearby(2)
+	elif event.is_action_pressed("shoot_bolt"):
+		var bolt : MagicBolt = MAGIC_BOLT.instantiate()
+		bolt.set_direction(lastInputDir)
+		bolt.position.y -= 5
+		add_child(bolt)
 
 func _physics_process(delta: float) -> void:
 	# retrieve input directions
 	var inputDir : Vector2 = Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down").normalized()
+	if not inputDir == Vector2.ZERO:
+		lastInputDir = inputDir
 
 	# call upon movement component to move player
 	if movementComp:
 		movementComp.move_actor(inputDir, delta)
+	
 
 
 func damage_all_nearby(amt : int):

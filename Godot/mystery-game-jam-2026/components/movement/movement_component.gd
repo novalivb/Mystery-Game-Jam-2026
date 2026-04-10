@@ -6,12 +6,13 @@ class_name MovementComponent extends Node
 @export var dec : int = 256
 @export var checkJitter : bool = true
 
-var previousDir : Vector2
+var previousDir := Vector2.ZERO
 
 func move_actor(dir : Vector2, delta: float):
 	if not actor: return
 		
 	if dir:
+		dir = dir.normalized()
 		actor.velocity = actor.velocity.move_toward(dir * speed, acc * delta)
 	else:
 		actor.velocity = actor.velocity.move_toward(Vector2.ZERO, dec * delta)

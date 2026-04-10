@@ -4,15 +4,16 @@
 [ext_resource type="Script" uid="uid://db3hn4k50qh6k" path="res://characters/scripts/base_2d_character.gd" id="1_q6ygf"]
 [ext_resource type="PackedScene" uid="uid://bf5wjn4r4hfe4" path="res://components/movement/movement_component.tscn" id="3_si6r6"]
 [ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health/health_component.tscn" id="4_ei84k"]
+[ext_resource type="Script" uid="uid://dyhp6x7omivku" path="res://components/tile-ray-cast/tile_ray_cast.gd" id="5_m5ogn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q6ygf"]
 radius = 5.0
-height = 20.0
+height = 14.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_si6r6"]
 radius = 64.0
 
-[node name="Base2DCharacter" type="CharacterBody2D" unique_id=976768133 node_paths=PackedStringArray("debugShapeCast", "movementComp")]
+[node name="Player" type="CharacterBody2D" unique_id=976768133 node_paths=PackedStringArray("debugShapeCast", "movementComp")]
 collision_mask = 2
 script = ExtResource("1_q6ygf")
 debug = true
@@ -22,16 +23,16 @@ movementComp = NodePath("Components/MovementComponent")
 [node name="SpriteAnchor" type="Node2D" parent="." unique_id=1694703760]
 
 [node name="Sprite2D" type="Sprite2D" parent="SpriteAnchor" unique_id=1058162922]
-position = Vector2(0, -12)
-scale = Vector2(0.2, 0.2)
+position = Vector2(0, -4.5)
+scale = Vector2(0.11, 0.15)
 texture = ExtResource("1_7twnf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629300291]
-position = Vector2(0, -5)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_q6ygf")
 
 [node name="DebugShapeCast" type="ShapeCast2D" parent="CollisionShape2D" unique_id=798273536]
+visible = false
 rotation = -1.5707964
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_si6r6")
@@ -46,5 +47,12 @@ position_smoothing_speed = 10.0
 
 [node name="MovementComponent" parent="Components" unique_id=269781658 node_paths=PackedStringArray("actor") instance=ExtResource("3_si6r6")]
 actor = NodePath("../..")
+acc = 512
+dec = 1028
 
 [node name="HealthComponent" parent="Components" unique_id=1321401230 instance=ExtResource("4_ei84k")]
+
+[node name="RayCast2D" type="RayCast2D" parent="Components" unique_id=874032423]
+target_position = Vector2(16, 0)
+collision_mask = 0
+script = ExtResource("5_m5ogn")

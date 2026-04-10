@@ -33,6 +33,8 @@ func _on_health_component_resisted() -> void:
 func die() -> void:
 	if dead: return
 	dead = true
+	set_collision_layer_value(2, false)
+	set_collision_layer_value(3, false)
 	deathSound.play()
 	animPlayer.play("die")
 	await animPlayer.animation_finished

@@ -1,25 +1,87 @@
 [gd_scene format=3 uid="uid://dshe2fqfg04a7"]
 
 [ext_resource type="Script" uid="uid://daw4bn5uhpdbu" path="res://weapons/magic_bolt/magic_bolt.gd" id="1_lwish"]
-[ext_resource type="Texture2D" uid="uid://b8o85rtwy16q2" path="res://icon.svg" id="2_qkrkk"]
+[ext_resource type="Texture2D" uid="uid://utom4afxj8ex" path="res://assets/Original/projectiles/green-magic-bolt.png" id="2_lwish"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3bla6"]
 radius = 4.0
 
-[node name="MagicBolt" type="Area2D" unique_id=69925317 node_paths=PackedStringArray("timer")]
+[sub_resource type="Animation" id="Animation_lwish"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_qkrkk"]
+resource_name = "initial"
+length = 0.8333417
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667, 0.5, 0.5833334, 0.6666667, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_3bla6"]
+resource_name = "loop"
+length = 0.50000834
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.4166667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3b23w"]
+_data = {
+&"RESET": SubResource("Animation_lwish"),
+&"initial": SubResource("Animation_qkrkk"),
+&"loop": SubResource("Animation_3bla6")
+}
+
+[node name="MagicBolt" type="Area2D" unique_id=69925317 node_paths=PackedStringArray("timer", "animationPlayer")]
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("1_lwish")
 timer = NodePath("Timer")
-speed = 200.0
-direction = Vector2(0, -1)
+direction = Vector2(1, 0)
+animationPlayer = NodePath("Sprite2D/AnimationPlayer")
+damage = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396819564]
 shape = SubResource("CircleShape2D_3bla6")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=232167409]
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("2_qkrkk")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=439752598]
+texture = ExtResource("2_lwish")
+offset = Vector2(0, 8)
+hframes = 10
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=404609405]
+libraries/ = SubResource("AnimationLibrary_3b23w")
 
 [node name="Timer" type="Timer" parent="." unique_id=1369392161]
 one_shot = true
