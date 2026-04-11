@@ -1,8 +1,18 @@
 extends RayCast2D
-const dist := 16
-var dir := Vector2.RIGHT * dist 
+const dist := 15
+var dir := Vector2.RIGHT * dist
+var previousDir := Vector2.ZERO
+
+signal target_changed(globalPosition : Vector2)
+
+@export var offset : Vector2i
+
 
 func _physics_process(delta: float) -> void:
 	dir = Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down").normalized()
-	target_position = dir * dist
-	print(target_position)
+	
+	if not previousDir == dir:
+		previousDir = dir
+	if not dir == Vector2.ZERO:
+		target_position = dir * dist
+		target_changed.emit(global_position + target_position)

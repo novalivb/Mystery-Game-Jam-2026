@@ -6,6 +6,7 @@ class_name Character2DBase extends CharacterBody2D
 
 @export_category("components")
 @export var movementComp : MovementComponent
+@export var tileSelectRay : RayCast2D
 
 @export_category("other")
 
@@ -44,11 +45,13 @@ func _physics_process(delta: float) -> void:
 	var inputDir : Vector2 = Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down").normalized()
 	if not inputDir == Vector2.ZERO:
 		lastInputDir = inputDir
-
+	
 	# call upon movement component to move player
 	if movementComp:
 		movementComp.move_actor(inputDir, delta)
 	
+	
+
 
 
 func damage_all_nearby(amt : int):
