@@ -84,6 +84,7 @@ hframes = 10
 libraries/ = SubResource("AnimationLibrary_3b23w")
 
 [node name="Timer" type="Timer" parent="." unique_id=1369392161]
+wait_time = 2.0
 one_shot = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

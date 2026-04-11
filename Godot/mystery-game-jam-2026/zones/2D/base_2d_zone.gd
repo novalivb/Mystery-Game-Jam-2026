@@ -27,6 +27,7 @@ func _ready() -> void:
 	
 	# connect to player's tile select ray
 	player.tileSelectRay.target_changed.connect(_on_player_tile_selection_changed)
+	player.tileSelectRay.set_target_direction()
 	
 
 

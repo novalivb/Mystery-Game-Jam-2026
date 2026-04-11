@@ -6,9 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health/health_component.tscn" id="4_ei84k"]
 [ext_resource type="Script" uid="uid://dyhp6x7omivku" path="res://components/tile-ray-cast/tile_ray_cast.gd" id="5_m5ogn"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q6ygf"]
-radius = 5.0
-height = 14.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5ogn"]
+size = Vector2(7.000001, 12)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_si6r6"]
 radius = 64.0
@@ -29,8 +28,9 @@ scale = Vector2(0.11, 0.15)
 texture = ExtResource("1_7twnf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629300291]
+position = Vector2(-2.3841858e-07, 1.5000001)
 rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_q6ygf")
+shape = SubResource("RectangleShape2D_m5ogn")
 
 [node name="DebugShapeCast" type="ShapeCast2D" parent="CollisionShape2D" unique_id=798273536]
 visible = false

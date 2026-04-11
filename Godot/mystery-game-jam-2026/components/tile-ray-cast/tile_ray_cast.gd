@@ -14,5 +14,9 @@ func _physics_process(delta: float) -> void:
 	if not previousDir == dir:
 		previousDir = dir
 	if not dir == Vector2.ZERO:
-		target_position = dir * dist
-		target_changed.emit(global_position + target_position)
+		set_target_direction(dir)
+
+func set_target_direction(dir_ : Vector2 = Vector2.RIGHT):
+	target_position = dir_ * dist
+	target_changed.emit(global_position + target_position)
+	

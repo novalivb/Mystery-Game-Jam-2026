@@ -30,6 +30,13 @@ window/size/window_width_override=2560
 window/size/window_height_override=1440
 window/stretch/mode="viewport"
 
+[file_customization]
+
+folder_colors={
+"res://assets/": "teal",
+"res://characters/": "pink"
+}
+
 [global_group]
 
 has_health="has a HealthComponent node"

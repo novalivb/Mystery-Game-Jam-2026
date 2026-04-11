@@ -36,7 +36,7 @@ func _input(event: InputEvent) -> void:
 		damage_all_nearby(2)
 	elif event.is_action_pressed("shoot_bolt"):
 		var bolt : MagicBolt = MAGIC_BOLT.instantiate()
-		bolt.set_direction(lastInputDir)
+		bolt.set_direction(lastInputDir.normalized())
 		bolt.position.y -= 5
 		add_child(bolt)
 
