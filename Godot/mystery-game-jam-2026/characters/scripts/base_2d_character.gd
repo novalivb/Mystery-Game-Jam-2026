@@ -9,6 +9,7 @@ class_name Character2DBase extends CharacterBody2D
 @export var tileSelectRay : RayCast2D
 
 @export_category("other")
+@export var spriteAnimations : AnimationPlayer
 
 
 
@@ -37,7 +38,7 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("shoot_bolt"):
 		var bolt : MagicBolt = MAGIC_BOLT.instantiate()
 		bolt.set_direction(lastInputDir.normalized())
-		bolt.position.y -= 5
+		#bolt.position.y -= 5
 		add_child(bolt)
 
 func _physics_process(delta: float) -> void:
@@ -45,6 +46,22 @@ func _physics_process(delta: float) -> void:
 	var inputDir : Vector2 = Input.get_vector("walk_left", "walk_right", "walk_up", "walk_down").normalized()
 	if not inputDir == Vector2.ZERO:
 		lastInputDir = inputDir
+	
+	# play appropriate animation
+	match inputDir:
+		Vector2.UP:
+			spriteAnimations.play("walk_up")
+		Vector2.DOWN:
+			spriteAnimations.play("walk_down")
+		Vector2.ZERO:
+			spriteAnimations.pause()
+		_:
+			if inputDir.x > 0:
+				spriteAnimations.play("walk_right")
+			elif inputDir.x < 0:
+				spriteAnimations.play("walk_left")
+
+				
 	
 	# call upon movement component to move player
 	if movementComp:

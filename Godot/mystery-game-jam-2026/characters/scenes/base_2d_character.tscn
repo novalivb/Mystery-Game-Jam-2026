@@ -1,10 +1,106 @@
 [gd_scene format=3 uid="uid://cfbhmr4l2pfam"]
 
-[ext_resource type="Texture2D" uid="uid://b8o85rtwy16q2" path="res://icon.svg" id="1_7twnf"]
 [ext_resource type="Script" uid="uid://db3hn4k50qh6k" path="res://characters/scripts/base_2d_character.gd" id="1_q6ygf"]
+[ext_resource type="Texture2D" uid="uid://cyaxe28522fq5" path="res://assets/Imported/Chequered Ink Assets/characters/some_guy.png" id="2_m5ogn"]
 [ext_resource type="PackedScene" uid="uid://bf5wjn4r4hfe4" path="res://components/movement/movement_component.tscn" id="3_si6r6"]
 [ext_resource type="PackedScene" uid="uid://byk8pqlvskwrv" path="res://components/health/health_component.tscn" id="4_ei84k"]
 [ext_resource type="Script" uid="uid://dyhp6x7omivku" path="res://components/tile-ray-cast/tile_ray_cast.gd" id="5_m5ogn"]
+
+[sub_resource type="Animation" id="Animation_3ghgb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+
+[sub_resource type="Animation" id="Animation_l52ea"]
+resource_name = "walk_down"
+length = 1.2
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.9, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 1, 0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_g8soi"]
+resource_name = "walk_left"
+length = 1.2
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.90000004, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [5, 4, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_fupwd"]
+resource_name = "walk_right"
+length = 1.2
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.90000004, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 7, 6, 7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_ryenk"]
+resource_name = "walk_up"
+length = 1.2
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.90000004, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [11, 10, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tmr4j"]
+_data = {
+&"RESET": SubResource("Animation_3ghgb"),
+&"walk_down": SubResource("Animation_l52ea"),
+&"walk_left": SubResource("Animation_g8soi"),
+&"walk_right": SubResource("Animation_fupwd"),
+&"walk_up": SubResource("Animation_ryenk")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m5ogn"]
 size = Vector2(7.000001, 12)
@@ -12,23 +108,29 @@ size = Vector2(7.000001, 12)
 [sub_resource type="CircleShape2D" id="CircleShape2D_si6r6"]
 radius = 64.0
 
-[node name="Player" type="CharacterBody2D" unique_id=976768133 node_paths=PackedStringArray("debugShapeCast", "movementComp", "tileSelectRay")]
+[node name="Player" type="CharacterBody2D" unique_id=976768133 node_paths=PackedStringArray("debugShapeCast", "movementComp", "tileSelectRay", "spriteAnimations")]
 collision_mask = 2
 script = ExtResource("1_q6ygf")
 debug = true
 debugShapeCast = NodePath("CollisionShape2D/DebugShapeCast")
 movementComp = NodePath("Components/MovementComponent")
 tileSelectRay = NodePath("Components/TileSelectRay")
+spriteAnimations = NodePath("SpriteAnchor/Sprite2D/AnimationPlayer")
 
 [node name="SpriteAnchor" type="Node2D" parent="." unique_id=1694703760]
 
 [node name="Sprite2D" type="Sprite2D" parent="SpriteAnchor" unique_id=1058162922]
-position = Vector2(0, -4.5)
-scale = Vector2(0.11, 0.15)
-texture = ExtResource("1_7twnf")
+position = Vector2(0, -2)
+texture = ExtResource("2_m5ogn")
+hframes = 3
+vframes = 4
+frame = 7
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpriteAnchor/Sprite2D" unique_id=812032513]
+libraries/ = SubResource("AnimationLibrary_tmr4j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629300291]
-position = Vector2(-2.3841858e-07, 1.5000001)
+position = Vector2(0, 2)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_m5ogn")
 

@@ -325,6 +325,7 @@ sources/1 = SubResource("TileSetScenesCollectionSource_rso8q")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1kbmr"]
 texture = ExtResource("4_1kbmr")
 0:0/0 = 0
+0:0/0/y_sort_origin = -8
 
 [sub_resource type="TileSet" id="TileSet_ebs4v"]
 sources/0 = SubResource("TileSetAtlasSource_1kbmr")
