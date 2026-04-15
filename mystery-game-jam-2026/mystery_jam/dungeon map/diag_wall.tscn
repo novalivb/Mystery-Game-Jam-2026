@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dbse3ixjg8run"]
+
+[ext_resource type="Material" uid="uid://cwox6xm41tt7p" path="res://dungeon map/textures/FLOOR_TEXTURE.tres" id="1_og662"]
+[ext_resource type="Material" uid="uid://dshuc0by37vok" path="res://dungeon map/textures/wall_texture.tres" id="2_83gh3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_msp2c"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="PrismMesh" id="PrismMesh_o6l2r"]
+left_to_right = 0.0
+size = Vector3(2.1, 2.1, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hu2ai"]
+size = Vector3(2, 2.2, 0.2)
+
+[node name="floor" type="CSGMesh3D" unique_id=1098801433]
+use_collision = true
+mesh = SubResource("BoxMesh_msp2c")
+material = ExtResource("1_og662")
+
+[node name="walls" type="CSGMesh3D" parent="." unique_id=113959623]
+transform = Transform3D(-3.090862e-08, 0.70710677, 1.1030866, -1, -4.371139e-08, 0, 3.090862e-08, -0.70710677, 1.1030866, 0, 1, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_msp2c")
+material = ExtResource("2_83gh3")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=377199479]
+transform = Transform3D(-1, -1.509958e-07, -6.600236e-15, 0, -4.371139e-08, 1, -1.509958e-07, 1, 4.371139e-08, 0.05, 0, -0.09)
+operation = 2
+mesh = SubResource("PrismMesh_o6l2r")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=2061350501]
+transform = Transform3D(1.1000001, 0, 0, 0, 1, 0, -5.9604645e-08, 0, 1, 5.9604645e-08, 0.99999994, -1.1000001)
+operation = 2
+mesh = SubResource("BoxMesh_hu2ai")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=123577120]
+transform = Transform3D(-5.9604645e-08, 0, -1, 1.0658141e-14, 1, 3.5527137e-15, 1.2100003, 0, -8.940697e-08, 1.1000001, 0.99999994, -5.9604645e-08)
+operation = 2
+mesh = SubResource("BoxMesh_hu2ai")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=1319854082]
+transform = Transform3D(-1.1000001, 0, 5.9604645e-08, 3.5527137e-15, 1, 0, -5.9604645e-08, 0, -1, 0, 1, 1.1000001)
+operation = 2
+mesh = SubResource("BoxMesh_hu2ai")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="." unique_id=1926355967]
+transform = Transform3D(1.1920929e-07, 0, 1, -3.5527137e-15, 1, -3.5527137e-15, -1.2100003, 0, 1.7881393e-07, -1.1000001, 1, 5.9604645e-08)
+operation = 2
+mesh = SubResource("BoxMesh_hu2ai")

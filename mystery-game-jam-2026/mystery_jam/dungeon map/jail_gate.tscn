@@ -1,0 +1,363 @@
+[gd_scene format=3 uid="uid://bm5t53kxi6dbu"]
+
+[ext_resource type="Material" uid="uid://cwox6xm41tt7p" path="res://dungeon map/textures/FLOOR_TEXTURE.tres" id="1_im5bk"]
+[ext_resource type="Material" uid="uid://bkiookv2vom7i" path="res://dungeon map/textures/bars.tres" id="2_e68yx"]
+[ext_resource type="Texture2D" uid="uid://bkqskp4f6b6ft" path="res://dungeon map/textures/rock_path_disp_4k.png" id="3_lwgm5"]
+[ext_resource type="Script" uid="uid://caqeg0757k6wa" path="res://dungeon map/door.gd" id="4_e68yx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tvxkc"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ro6qi"]
+top_radius = 0.05
+bottom_radius = 0.05
+
+[sub_resource type="BoxMesh" id="BoxMesh_7b3qi"]
+size = Vector3(0.2, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dat2r"]
+size = Vector3(0.025, 0.025, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7c5vw"]
+albedo_color = Color(0.8270672, 0.7843616, 0.63757116, 1)
+albedo_texture = ExtResource("3_lwgm5")
+uv1_scale = Vector3(0.02, 0.02, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4sj8v"]
+top_radius = 0.05
+bottom_radius = 0.05
+
+[sub_resource type="BoxMesh" id="BoxMesh_aq50y"]
+size = Vector3(0.2, 0.1, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lutgg"]
+size = Vector3(0.1, 0.2, 0.2)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j2ifq"]
+radius = 0.02
+height = 0.1
+radial_segments = 82
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wd83c"]
+albedo_color = Color(0, 0, 0, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eslnm"]
+radius = 0.03
+height = 0.06
+
+[sub_resource type="Animation" id="Animation_e68yx"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("jail_gate/gate:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("jail_gate/gate:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("jail_gate/gate:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("jail_gate/gate:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.85, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("jail_gate/gate:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("jail_gate/gate:position:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.6, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("jail_gate/gate:collision_layer")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("jail_gate/gate/gate:collision_layer")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_lwgm5"]
+resource_name = "gate_open"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("jail_gate/gate:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("jail_gate/gate:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, -0.3926991, -2.3561945, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("jail_gate/gate:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("jail_gate/gate:position:x")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.85, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("jail_gate/gate:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("jail_gate/gate:position:z")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.6, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("jail_gate/gate:collision_layer")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.0001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("jail_gate/gate/gate:collision_layer")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.0001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4sj8v"]
+_data = {
+&"RESET": SubResource("Animation_e68yx"),
+&"gate_open": SubResource("Animation_lwgm5")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_im5bk"]
+size = Vector3(0.23236084, 1.7840576, 1.175293)
+
+[node name="Node3D" type="Node3D" unique_id=1035625127]
+
+[node name="jail_gate" type="CSGMesh3D" parent="." unique_id=478512304]
+use_collision = true
+mesh = SubResource("BoxMesh_tvxkc")
+material = ExtResource("1_im5bk")
+
+[node name="frame" type="CSGMesh3D" parent="jail_gate" unique_id=2103943045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1, -0.9)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate2" type="CSGMesh3D" parent="jail_gate/frame" unique_id=636987837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4714775)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate8" type="CSGMesh3D" parent="jail_gate/frame" unique_id=338534918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate9" type="CSGMesh3D" parent="jail_gate/frame" unique_id=1710956211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5885794)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate10" type="CSGMesh3D" parent="jail_gate/frame" unique_id=19108296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.20372903)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate11" type="CSGMesh3D" parent="jail_gate/frame" unique_id=1763021982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.9)
+use_collision = true
+mesh = SubResource("BoxMesh_7b3qi")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate15" type="CSGMesh3D" parent="jail_gate/frame" unique_id=1666969941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0023061037, 0.22205532, 0.27465856)
+mesh = SubResource("BoxMesh_dat2r")
+material = SubResource("StandardMaterial3D_7c5vw")
+
+[node name="gate" type="Area3D" parent="jail_gate" unique_id=453882225 groups=["door"]]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.85, 0, 0.6)
+collision_mask = 0
+script = ExtResource("4_e68yx")
+speed_open = 1.0
+prompt_message = "Lockpick ?"
+
+[node name="gate" type="CSGMesh3D" parent="jail_gate/gate" unique_id=1668254341]
+transform = Transform3D(1, 0, 0, 0, 0.8536236, 0, 0, 0, 1, 0.03768301, 1, -0.45523638)
+use_collision = true
+collision_mask = 0
+mesh = SubResource("CylinderMesh_4sj8v")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate4" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=1561014398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5030803)
+use_collision = true
+mesh = SubResource("CylinderMesh_4sj8v")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate5" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=1284972617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.23141307)
+use_collision = true
+mesh = SubResource("CylinderMesh_4sj8v")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate6" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=867328560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24753028)
+use_collision = true
+mesh = SubResource("CylinderMesh_4sj8v")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate7" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=684121125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6686887)
+use_collision = true
+mesh = SubResource("CylinderMesh_4sj8v")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate12" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=31251648]
+transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0, 0.99245346, -0.11177087)
+use_collision = true
+mesh = SubResource("BoxMesh_aq50y")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate13" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=90654225]
+transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0, -0.9269118, -0.11177087)
+use_collision = true
+mesh = SubResource("BoxMesh_aq50y")
+material = ExtResource("2_e68yx")
+
+[node name="jail_gate14" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=44279193]
+transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0.036485195, 0.26013255, -0.5820749)
+mesh = SubResource("BoxMesh_lutgg")
+material = SubResource("StandardMaterial3D_7c5vw")
+
+[node name="jail_gate16" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=475723992]
+transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0.081659436, 0.26013255, -0.5781256)
+mesh = SubResource("CapsuleMesh_j2ifq")
+material = SubResource("StandardMaterial3D_wd83c")
+
+[node name="jail_gate17" type="CSGMesh3D" parent="jail_gate/gate/gate" unique_id=1673179379]
+transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0.081659436, 0.30787086, -0.5781256)
+mesh = SubResource("CapsuleMesh_eslnm")
+material = SubResource("StandardMaterial3D_wd83c")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="jail_gate/gate" unique_id=1142346673]
+root_node = NodePath("../../..")
+libraries/ = SubResource("AnimationLibrary_4sj8v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="jail_gate/gate" unique_id=1282955826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 1.034795, -0.5772478)
+shape = SubResource("BoxShape3D_im5bk")

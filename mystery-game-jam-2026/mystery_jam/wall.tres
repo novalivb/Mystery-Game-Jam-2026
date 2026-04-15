@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cf6pkh8qr7sym"]
+
+[ext_resource type="Texture2D" uid="uid://nlm8xrph2hhs" path="res://assets/wood_inlaid_stone_wall_4k.blend/textures/wood_inlaid_stone_wall_diff_4k.jpg" id="1_x2gcn"]
+
+[resource]
+albedo_color = Color(0.25978047, 0.31927714, 0.36853912, 1)
+albedo_texture = ExtResource("1_x2gcn")
+uv1_scale = Vector3(3, 3, 3)

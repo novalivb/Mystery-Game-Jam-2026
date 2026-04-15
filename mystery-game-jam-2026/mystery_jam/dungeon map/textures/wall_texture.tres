@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dshuc0by37vok"]
+
+[ext_resource type="Texture2D" uid="uid://bu7lyo65o1ya3" path="res://assets/rock_path_4k.blend/textures/rock_path_disp_4k.png" id="1_m786r"]
+
+[resource]
+albedo_color = Color(0.57868, 0.57868, 0.57868, 1)
+albedo_texture = ExtResource("1_m786r")
+uv1_scale = Vector3(0.775, 0.775, 0.775)
+uv1_offset = Vector3(20, 0, 0)

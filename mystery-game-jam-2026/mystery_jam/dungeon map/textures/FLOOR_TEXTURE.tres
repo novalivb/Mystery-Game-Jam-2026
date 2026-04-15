@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwox6xm41tt7p"]
+
+[ext_resource type="Texture2D" uid="uid://bkqskp4f6b6ft" path="res://dungeon map/textures/rock_path_disp_4k.png" id="1_ie8rb"]
+[ext_resource type="Texture2D" uid="uid://y6si3jot0pbv" path="res://assets/rocky_terrain_02_4k.blend/textures/rocky_terrain_02_spec_4k.png" id="2_kwtaj"]
+
+[resource]
+albedo_color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+albedo_texture = ExtResource("1_ie8rb")
+roughness = 0.1
+roughness_texture = ExtResource("2_kwtaj")
+uv1_scale = Vector3(15, 15, 15)
+uv1_offset = Vector3(25, 5, 0)

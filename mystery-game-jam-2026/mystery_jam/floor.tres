@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://drc2l51if6snx"]
+
+[ext_resource type="Texture2D" uid="uid://bkqskp4f6b6ft" path="res://dungeon map/textures/rock_path_disp_4k.png" id="1_tikia"]
+
+[resource]
+albedo_color = Color(0.46618086, 0.4661808, 0.4661808, 1)
+albedo_texture = ExtResource("1_tikia")

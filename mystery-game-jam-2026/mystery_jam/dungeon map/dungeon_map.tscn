@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d3kequ20vvvtm"]
+
+[ext_resource type="PackedScene" uid="uid://bteo2qdclm0qg" path="res://dungeon map/f,loor.gltf" id="1_bvu6p"]
+[ext_resource type="PackedScene" uid="uid://ddpgtvnhk4wrk" path="res://dungeon map/corner.gltf" id="2_4fugq"]
+[ext_resource type="PackedScene" uid="uid://djni6ihxl3pyl" path="res://dungeon map/half_wall.gltf" id="3_0chv3"]
+[ext_resource type="PackedScene" uid="uid://bw2yb8vvwcw5x" path="res://dungeon map/hallway.gltf" id="4_6gtk3"]
+[ext_resource type="PackedScene" uid="uid://cmagmnvoo58w2" path="res://dungeon map/stairs.gltf" id="5_080f4"]
+[ext_resource type="PackedScene" uid="uid://b7mwwlfkiys7e" path="res://dungeon map/wall.gltf" id="6_0fucb"]
+
+[node name="dungeon_map" type="Node3D" unique_id=600846683]
+
+[node name="floor" parent="." unique_id=489138321 instance=ExtResource("1_bvu6p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="corner" parent="." unique_id=1803886974 instance=ExtResource("2_4fugq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1)
+
+[node name="half wall" parent="." unique_id=2096296076 instance=ExtResource("3_0chv3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="hallway" parent="." unique_id=1437952846 instance=ExtResource("4_6gtk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1)
+
+[node name="stairs" parent="." unique_id=1980315873 instance=ExtResource("5_080f4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+
+[node name="wall" parent="." unique_id=280927814 instance=ExtResource("6_0fucb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.015177, 0.48407745, 1.402144)

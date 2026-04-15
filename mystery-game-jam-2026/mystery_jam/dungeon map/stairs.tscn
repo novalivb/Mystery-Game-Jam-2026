@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://vewhxhmbglau"]
+
+[ext_resource type="Material" uid="uid://cwox6xm41tt7p" path="res://dungeon map/textures/FLOOR_TEXTURE.tres" id="1_hepmc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_msp2c"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wk8vs"]
+size = Vector3(0.4, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c71ju"]
+size = Vector3(1.6, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wikjw"]
+size = Vector3(1.2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pom1p"]
+size = Vector3(0.8, 0.2, 2)
+
+[node name="stairs1" type="CSGMesh3D" unique_id=1098801433]
+use_collision = true
+mesh = SubResource("BoxMesh_msp2c")
+material = ExtResource("1_hepmc")
+
+[node name="stairs5" type="CSGMesh3D" parent="." unique_id=2142619422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.8, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_wk8vs")
+material = ExtResource("1_hepmc")
+
+[node name="stairs2" type="CSGMesh3D" parent="." unique_id=1435842600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19999999, 0.19999999, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_c71ju")
+material = ExtResource("1_hepmc")
+
+[node name="stairs3" type="CSGMesh3D" parent="." unique_id=1112550629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.4, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_wikjw")
+material = ExtResource("1_hepmc")
+
+[node name="stairs4" type="CSGMesh3D" parent="." unique_id=885772911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.6, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_pom1p")
+material = ExtResource("1_hepmc")
