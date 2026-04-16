@@ -5,4 +5,4 @@ func _ready() -> void:
 
 
 func _on_button_pressed() -> void:
-	SceneManager.load_scene("res://test_scene.tscn")
+	SceneManager.load_scene("res://main/test_scene.tscn")
