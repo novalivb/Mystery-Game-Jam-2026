@@ -4,6 +4,8 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
+@onready var body = $body2/body
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -21,14 +23,18 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
-		if direction.x == 1:
-			$body2/body.rotation_degrees.y = 0
-		if direction.x == -1:
-			$body2/body.rotation_degrees.y = 180
-		if direction.z == -1:
-			$body2/body.rotation_degrees.y = 90
-		if direction.z == 1:
-			$body2/body.rotation_degrees.y = -90
+		
+		var tempVector = to_global(Vector3(velocity.x, body.position.y, velocity.z))
+		body.look_at(tempVector)
+		
+		#if direction.x == 1:
+			#$body2/body.rotation_degrees.y = 0
+		#if direction.x == -1:
+			#$body2/body.rotation_degrees.y = 180
+		#if direction.z == -1:
+			#$body2/body.rotation_degrees.y = 90
+		#if direction.z == 1:
+			#$body2/body.rotation_degrees.y = -90 
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)

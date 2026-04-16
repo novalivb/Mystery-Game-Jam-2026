@@ -278,7 +278,7 @@ autowrap_mode = 2
 [node name="body2" type="Node3D" parent="Player" unique_id=2012067941]
 
 [node name="body" type="MeshInstance3D" parent="Player/body2" unique_id=192815294]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_4flbx")
 
 [node name="RayCast3D" type="RayCast3D" parent="Player/body2/body" unique_id=983894413]
@@ -286,7 +286,7 @@ transform = Transform3D(-4.371139e-08, -0.99999994, 0, 0, 0, 0.99999994, -1, 4.3
 script = ExtResource("4_ioo17")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="Player/body2/body" unique_id=1425920548]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6034794, -0.22818875, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -0.3343048, -0.4855616)
 mesh = SubResource("BoxMesh_ioo17")
 
 [node name="jail_gate3" type="CSGMesh3D" parent="." unique_id=1676161360]
