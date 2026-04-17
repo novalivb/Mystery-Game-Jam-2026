@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3uoj43qo5mat"]
 
 [ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="1_d5je2"]
+[ext_resource type="PackedScene" uid="uid://di21e3amgti41" path="res://debug-tools/HUD/action-highlighter/common_buttons_overlay.tscn" id="2_1lvka"]
 
 [node name="UiTestScene" type="CanvasLayer" unique_id=1384851664]
 
@@ -31,6 +32,19 @@ min_value = 0.25
 max_value = 60.0
 step = 0.25
 value = 2.0
+
+[node name="CommonButtonsOverlay" parent="." unique_id=1372241131 instance=ExtResource("2_1lvka")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -299.0
+offset_top = -448.0
+offset_right = -299.0
+offset_bottom = -448.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/StartProgressBar" to="VBoxContainer/TimedInteractionProgressBar" method="activate"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ReverseProgressBar" to="VBoxContainer/TimedInteractionProgressBar" method="reverse_direction"]

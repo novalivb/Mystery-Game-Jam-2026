@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://di21e3amgti41"]
+
+[ext_resource type="PackedScene" uid="uid://cwqjgb2g4l5fi" path="res://debug-tools/HUD/action-highlighter/action_highlighter.tscn" id="1_574jf"]
+
+[node name="CommonButtonsOverlay" type="Control" unique_id=1372241131]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="forward" parent="." unique_id=1244677336 instance=ExtResource("1_574jf")]
+layout_mode = 0
+offset_right = 53.0
+offset_bottom = 55.0
+action = &"forward"
+symbol = "^"
+
+[node name="back" parent="." unique_id=996727279 instance=ExtResource("1_574jf")]
+layout_mode = 0
+offset_top = 104.0
+offset_right = 100.0
+offset_bottom = 204.0
+action = &"back"
+symbol = "v"
+
+[node name="left" parent="." unique_id=106876059 instance=ExtResource("1_574jf")]
+layout_mode = 0
+offset_left = -104.0
+offset_top = 104.0
+offset_right = -4.0
+offset_bottom = 204.0
+action = &"left"
+symbol = "<"
+
+[node name="right" parent="." unique_id=278833826 instance=ExtResource("1_574jf")]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 104.0
+offset_right = 204.0
+offset_bottom = 204.0
+action = &"right"
+symbol = ">"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://phyr5xjkwx76"]
 
 [ext_resource type="MeshLibrary" uid="uid://e3rqdw1xvw1t" path="res://tile_map.tres" id="1_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://di21e3amgti41" path="res://debug-tools/HUD/action-highlighter/common_buttons_overlay.tscn" id="1_ioo17"]
 [ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="2_gbfbk"]
 [ext_resource type="Script" uid="uid://cwnu7ayfo284m" path="res://player.gd" id="3_gbfbk"]
 [ext_resource type="Script" uid="uid://urh8o1mccl0" path="res://detector.gd" id="4_ioo17"]
@@ -216,6 +217,14 @@ size = Vector3(0.23236084, 1.770813, 1.175293)
 
 [node name="World" type="Node3D" unique_id=1982746927]
 
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2146679516]
+
+[node name="CommonButtonsOverlay" parent="HUD" unique_id=1372241131 instance=ExtResource("1_ioo17")]
+offset_left = 266.0
+offset_top = 479.0
+offset_right = 266.0
+offset_bottom = 479.0
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=433845472]
 environment = SubResource("Environment_tlwt5")
 camera_attributes = SubResource("CameraAttributesPhysical_aqk2v")
@@ -245,7 +254,7 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1975686271 groups=["hunted_by_guards"]]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=511854460 groups=["hunted_by_guards"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 3)
 script = ExtResource("3_gbfbk")
 
