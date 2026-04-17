@@ -1,12 +1,11 @@
-extends Camera3D
-@export var player : CharacterBody3D
+class_name TrackingCamera extends Camera3D
+## Tracks the target at all times
 
-# Called when the node enters the scene tree for the first time.
+@export var target : Node3D
+
 func _ready() -> void:
 	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if player:
-		look_at(player.global_position)
+func _process(_delta: float) -> void:
+	if target:
+		look_at(target.global_position)
