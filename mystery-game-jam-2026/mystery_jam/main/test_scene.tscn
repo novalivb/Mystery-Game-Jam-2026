@@ -6,6 +6,7 @@
 script = ExtResource("1_uhqqe")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1486052472]
+visible = false
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=114646028]
 layout_mode = 3

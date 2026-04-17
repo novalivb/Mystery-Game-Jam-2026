@@ -251,7 +251,7 @@ size = 10.0
 script = ExtResource("2_tlwt5")
 player = NodePath("../Player")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1975686271]
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1975686271 groups=["hunted_by_guards"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 3)
 script = ExtResource("3_gbfbk")
 
