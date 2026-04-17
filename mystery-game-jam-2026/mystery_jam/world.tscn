@@ -45,11 +45,6 @@ size = Vector3(0.2, 0.1, 2)
 [sub_resource type="BoxMesh" id="BoxMesh_dat2r"]
 size = Vector3(0.025, 0.025, 0.1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7c5vw"]
-albedo_color = Color(0.8270672, 0.7843616, 0.63757116, 1)
-albedo_texture = ExtResource("6_ioo17")
-uv1_scale = Vector3(0.02, 0.02, 0.02)
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_4sj8v"]
 top_radius = 0.05
 bottom_radius = 0.05
@@ -64,10 +59,6 @@ size = Vector3(0.1, 0.2, 0.2)
 radius = 0.02
 height = 0.1
 radial_segments = 82
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wd83c"]
-albedo_color = Color(0, 0, 0, 1)
-emission_energy_multiplier = 0.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_eslnm"]
 radius = 0.03
@@ -114,7 +105,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../frame/jail_gate15:visible")
+tracks/3/path = NodePath("frame/jail_gate15:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -177,7 +168,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../frame/jail_gate15:visible")
+tracks/3/path = NodePath("frame/jail_gate15:visible")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -205,8 +196,23 @@ _data = {
 &"gate_open": SubResource("Animation_gbfbk")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_gbfbk"]
+size = Vector3(0.65, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ioo17"]
+size = Vector3(0.2, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7c5vw"]
+albedo_color = Color(0.8270672, 0.7843616, 0.63757116, 1)
+albedo_texture = ExtResource("6_ioo17")
+uv1_scale = Vector3(0.02, 0.02, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wd83c"]
+albedo_color = Color(0, 0, 0, 1)
+emission_energy_multiplier = 0.0
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_im5bk"]
-size = Vector3(0.23236084, 1.7840576, 1.175293)
+size = Vector3(0.23236084, 1.770813, 1.175293)
 
 [node name="World" type="Node3D" unique_id=1982746927]
 
@@ -231,9 +237,9 @@ material = SubResource("StandardMaterial3D_tlwt5")
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 mesh_library = ExtResource("1_gbfbk")
 data = {
-"cells": PackedInt32Array(23, 46, 393236, 0, 0, 1441795, 0, 1, 1441804, 0, 2, 1441798, 2, 2, 1441800, 1, 3, 1441795, 1, 1, 655363, 65535, 2, 1441795, 65534, 2, 1048578, 0, 3, 655363, 65535, 3, 655363, 65535, 4, 655363, 65534, 3, 655369, 65534, 4, 655362, 65535, 5, 655362, 2, 1, 1441793, 0, 4, 655363, 0, 5, 1441797, 2, 0, 1441793, 1, 0, 1441808, 1, 4, 655363, 1, 5, 1441801, 2, 4, 655363, 2, 3, 655363, 2, 5, 1441794, 3, 4, 3, 4, 4, 655363, 5, 4, 655363, 1, 6, 1048579, 1, 7, 1048579, 65535, 7, 1048578, 0, 8, 1048579, 0, 7, 1048579, 1, 8, 1048579, 2, 8, 655376, 2, 7, 2, 2, 9, 1441793, 1, 9, 1048579, 0, 9, 1048579, 65535, 9, 1048577, 65535, 8, 1048577, 1, 10, 655361, 0, 10, 655361, 2, 10, 1441794, 65535, 10, 655362, 3, 3, 2, 3, 5, 655374, 65533, 3, 1441793, 65535, 1, 1048578, 2, 6, 1441806, 7, 3, 14, 6, 3, 14, 65543, 3, 14, 65542, 3, 14, 65544, 3, 14, 65544, 4, 3, 65545, 4, 3, 65545, 3, 14, 65546, 4, 3, 65546, 3, 14, 6, 4, 10, 65535, 6, 1048590, 0, 6, 1048579, 7, 5, 655374, 6, 5, 655374, 4, 5, 655374, 5, 5, 655374, 5, 3, 14, 4, 3, 14, 65543, 5, 655374, 65544, 5, 655374, 65545, 5, 655374, 65546, 5, 655374, 65547, 5, 655374, 65548, 5, 655362, 65547, 3, 1048578, 65547, 4, 3, 65548, 4, 3, 65548, 3, 1048579, 65549, 5, 1048584, 65549, 4, 3, 65549, 3, 3, 65549, 2, 3, 65549, 0, 3, 65549, 65535, 3, 65548, 0, 6, 65548, 2, 6, 65551, 5, 1048581, 65551, 3, 3, 65551, 2, 3, 65552, 2, 3, 65552, 1, 1441798, 65552, 65535, 655365, 65552, 65534, 655375, 65551, 65534, 3, 65550, 65534, 3, 65550, 65535, 3, 65550, 0, 3, 65550, 1, 3, 65550, 2, 3, 65550, 3, 3, 65550, 4, 1048579, 65551, 1, 3, 65551, 0, 3, 65551, 65535, 3, 65552, 3, 3, 65552, 5, 1048591, 65549, 6, 655374, 65550, 6, 655374, 65551, 6, 655374, 65552, 6, 655374, 65553, 5, 1441806, 65553, 4, 1441806, 65553, 1, 1441806, 65553, 0, 1441806, 65553, 65535, 1441806, 65553, 65534, 1441806, 65552, 65533, 14, 65551, 65533, 14, 65550, 65533, 14, 65549, 65533, 14, 65548, 65533, 14, 65548, 65534, 15, 65549, 65534, 3, 65547, 2, 1048590, 65547, 1, 1048590, 65547, 0, 1048590, 65547, 65534, 1048590, 8, 5, 655374, 65547, 65535, 1048590, 65553, 3, 1048579, 65553, 2, 1048579, 65554, 2, 1048579, 65554, 3, 1048579, 65554, 4, 1048579, 65554, 1, 1048579, 65551, 4, 1048579, 65552, 4, 1048579, 65549, 1, 3, 65535, 0, 1048590, 0, 65535, 14, 1, 65535, 14, 2, 65535, 14, 65552, 0, 1441795, 65550, 5, 3, 65548, 1, 3, 65548, 65535, 3, 7, 4, 13)
+"cells": PackedInt32Array(23, 46, 393236, 0, 0, 1441795, 0, 1, 1441804, 0, 2, 1441798, 2, 2, 1441800, 1, 3, 1441795, 1, 1, 655363, 65535, 2, 1441795, 65534, 2, 1048578, 0, 3, 655363, 65535, 3, 655363, 65535, 4, 655363, 65534, 3, 655369, 65534, 4, 655362, 65535, 5, 655362, 2, 1, 1441793, 0, 4, 655363, 0, 5, 1441797, 2, 0, 1441793, 1, 0, 1441808, 1, 4, 655363, 1, 5, 1441801, 2, 4, 655363, 2, 3, 655363, 2, 5, 1441794, 3, 4, 3, 4, 4, 655363, 5, 4, 655363, 1, 6, 1048579, 1, 7, 1048579, 65535, 7, 1048578, 0, 8, 1048579, 0, 7, 1048579, 1, 8, 1048579, 2, 8, 655376, 2, 7, 2, 2, 9, 1441793, 1, 9, 1048579, 0, 9, 1048579, 65535, 9, 1048577, 65535, 8, 1048577, 1, 10, 655361, 0, 10, 655361, 2, 10, 1441794, 65535, 10, 655362, 3, 3, 2, 3, 5, 655374, 65533, 3, 1441793, 65535, 1, 1048578, 2, 6, 1441806, 7, 3, 14, 6, 3, 14, 65543, 3, 14, 65542, 3, 14, 65544, 3, 14, 65544, 4, 3, 65545, 4, 3, 65545, 3, 14, 65546, 4, 3, 65546, 3, 14, 6, 4, 10, 65535, 6, 1048590, 0, 6, 1048579, 7, 5, 655374, 6, 5, 655374, 4, 5, 655374, 5, 5, 655374, 5, 3, 14, 4, 3, 14, 65543, 5, 655374, 65544, 5, 655374, 65545, 5, 655374, 65546, 5, 655374, 65547, 5, 655374, 65548, 5, 655362, 65547, 3, 1048578, 65547, 4, 3, 65548, 4, 3, 65548, 3, 1048579, 65549, 5, 1048584, 65549, 4, 3, 65549, 3, 3, 65549, 2, 3, 65549, 0, 3, 65549, 65535, 3, 65548, 0, 6, 65548, 2, 6, 65551, 5, 1048581, 65551, 3, 3, 65551, 2, 3, 65552, 2, 3, 65552, 1, 1441798, 65552, 65535, 655365, 65552, 65534, 655375, 65551, 65534, 3, 65550, 65534, 3, 65550, 65535, 3, 65550, 0, 3, 65550, 1, 3, 65550, 2, 3, 65550, 3, 3, 65550, 4, 1048579, 65551, 1, 3, 65551, 0, 3, 65551, 65535, 3, 65552, 3, 3, 65552, 5, 1048591, 65549, 6, 655374, 65550, 6, 655374, 65551, 6, 655374, 65552, 6, 655374, 65553, 5, 1441806, 65553, 4, 1441806, 65553, 1, 1441806, 65553, 0, 1441806, 65553, 65535, 1441806, 65553, 65534, 1441806, 65552, 65533, 14, 65551, 65533, 14, 65550, 65533, 14, 65549, 65533, 14, 65548, 65533, 14, 65548, 65534, 15, 65549, 65534, 3, 65547, 2, 1048590, 65547, 1, 1048590, 65547, 0, 1048590, 65547, 65534, 1048590, 8, 5, 655374, 65547, 65535, 1048590, 65553, 3, 1048579, 65553, 2, 1048579, 65554, 2, 1048579, 65554, 3, 1048579, 65554, 4, 1048579, 65554, 1, 1048579, 65551, 4, 1048579, 65552, 4, 1048579, 65549, 1, 3, 65535, 0, 1048590, 0, 65535, 14, 1, 65535, 14, 2, 65535, 14, 65552, 0, 1441795, 65550, 5, 3, 65548, 1, 3, 65548, 65535, 3, 7, 4, 13, 65543, 4, 3)
 }
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="Camera3D2" type="Camera3D" parent="." unique_id=297782333 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.70710677, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.70710677, -0.6123725, 0.35355335, 14.955902, 20.336689, 21.20147)
@@ -295,118 +301,92 @@ use_collision = true
 mesh = SubResource("BoxMesh_tvxkc")
 material = ExtResource("5_ioo17")
 
-[node name="frame" type="CSGMesh3D" parent="jail_gate3" unique_id=53071905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1, -0.9)
-use_collision = true
-mesh = SubResource("CylinderMesh_ro6qi")
-material = ExtResource("5_gbfbk")
-
-[node name="jail_gate2" type="CSGMesh3D" parent="jail_gate3/frame" unique_id=13300294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4714775)
-use_collision = true
-mesh = SubResource("CylinderMesh_ro6qi")
-material = ExtResource("5_gbfbk")
-
-[node name="jail_gate8" type="CSGMesh3D" parent="jail_gate3/frame" unique_id=621443839]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8)
-use_collision = true
-mesh = SubResource("CylinderMesh_ro6qi")
-material = ExtResource("5_gbfbk")
-
-[node name="jail_gate9" type="CSGMesh3D" parent="jail_gate3/frame" unique_id=1416734338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5885794)
-use_collision = true
-mesh = SubResource("CylinderMesh_ro6qi")
-material = ExtResource("5_gbfbk")
-
-[node name="jail_gate10" type="CSGMesh3D" parent="jail_gate3/frame" unique_id=1338466855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.20372903)
-use_collision = true
-mesh = SubResource("CylinderMesh_ro6qi")
-material = ExtResource("5_gbfbk")
-
-[node name="jail_gate11" type="CSGMesh3D" parent="jail_gate3/frame" unique_id=893649333]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.9)
-use_collision = true
-mesh = SubResource("BoxMesh_7b3qi")
-material = ExtResource("5_gbfbk")
-
-[node name="jail_gate15" type="CSGMesh3D" parent="jail_gate3/frame" unique_id=1322654304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0023061037, 0.22205532, 0.27465856)
-mesh = SubResource("BoxMesh_dat2r")
-material = SubResource("StandardMaterial3D_7c5vw")
-
-[node name="gate" type="Area3D" parent="jail_gate3" unique_id=1500894431 groups=["door"]]
+[node name="gate" type="Area3D" parent="jail_gate3" unique_id=1710083192 groups=["door"]]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.85, 0, 0.6)
-collision_mask = 0
 script = ExtResource("7_wse8f")
 speed_open = 1.0
 prompt_message = "Lockpick ?"
 
-[node name="gate" type="CSGMesh3D" parent="jail_gate3/gate" unique_id=1610013136]
+[node name="frame" type="MeshInstance3D" parent="jail_gate3/gate" unique_id=563949716]
+transform = Transform3D(1.0000001, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1.0000001, 0.05000019, 1, -1.5000002)
+mesh = SubResource("CylinderMesh_ro6qi")
+
+[node name="jail_gate2" type="MeshInstance3D" parent="jail_gate3/gate/frame" unique_id=78801082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4714775)
+mesh = SubResource("CylinderMesh_ro6qi")
+
+[node name="jail_gate8" type="MeshInstance3D" parent="jail_gate3/gate/frame" unique_id=969442520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8)
+mesh = SubResource("CylinderMesh_ro6qi")
+
+[node name="jail_gate9" type="MeshInstance3D" parent="jail_gate3/gate/frame" unique_id=1158066588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.5885794)
+mesh = SubResource("CylinderMesh_ro6qi")
+
+[node name="jail_gate10" type="MeshInstance3D" parent="jail_gate3/gate/frame" unique_id=407110853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.20372903)
+mesh = SubResource("CylinderMesh_ro6qi")
+
+[node name="jail_gate11" type="MeshInstance3D" parent="jail_gate3/gate/frame" unique_id=401801894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.9)
+mesh = SubResource("BoxMesh_7b3qi")
+
+[node name="jail_gate15" type="MeshInstance3D" parent="jail_gate3/gate/frame" unique_id=1463109329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0023061037, 0.22205532, 0.27465856)
+mesh = SubResource("BoxMesh_dat2r")
+
+[node name="gate" type="MeshInstance3D" parent="jail_gate3/gate" unique_id=1106680650]
 transform = Transform3D(1, 0, 0, 0, 0.8536236, 0, 0, 0, 1, 0.03768301, 1, -0.45523638)
-use_collision = true
-collision_mask = 0
 mesh = SubResource("CylinderMesh_4sj8v")
-material = ExtResource("5_gbfbk")
 
-[node name="jail_gate4" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=1994297845]
+[node name="jail_gate4" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=757088538]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5030803)
-use_collision = true
 mesh = SubResource("CylinderMesh_4sj8v")
-material = ExtResource("5_gbfbk")
 
-[node name="jail_gate5" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=150598882]
+[node name="jail_gate5" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=784753701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.23141307)
-use_collision = true
 mesh = SubResource("CylinderMesh_4sj8v")
-material = ExtResource("5_gbfbk")
 
-[node name="jail_gate6" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=1408406729]
+[node name="jail_gate6" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=845092112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24753028)
-use_collision = true
 mesh = SubResource("CylinderMesh_4sj8v")
-material = ExtResource("5_gbfbk")
 
-[node name="jail_gate7" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=1969991342]
+[node name="jail_gate7" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=1608810539]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6686887)
-use_collision = true
 mesh = SubResource("CylinderMesh_4sj8v")
-material = ExtResource("5_gbfbk")
 
-[node name="jail_gate12" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=255060110]
+[node name="jail_gate12" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=734211584]
 transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0, 0.99245346, -0.11177087)
-use_collision = true
 mesh = SubResource("BoxMesh_aq50y")
-material = ExtResource("5_gbfbk")
 
-[node name="jail_gate13" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=452185380]
+[node name="jail_gate13" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=1553307947]
 transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0, -0.9269118, -0.11177087)
-use_collision = true
 mesh = SubResource("BoxMesh_aq50y")
-material = ExtResource("5_gbfbk")
 
-[node name="jail_gate14" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=986434675]
+[node name="jail_gate14" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=1986475582]
 transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0.036485195, 0.26013255, -0.5820749)
 mesh = SubResource("BoxMesh_lutgg")
-material = SubResource("StandardMaterial3D_7c5vw")
 
-[node name="jail_gate16" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=483940080]
+[node name="jail_gate16" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=543268403]
 transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0.081659436, 0.26013255, -0.5781256)
 mesh = SubResource("CapsuleMesh_j2ifq")
-material = SubResource("StandardMaterial3D_wd83c")
 
-[node name="jail_gate17" type="CSGMesh3D" parent="jail_gate3/gate/gate" unique_id=1255429758]
+[node name="jail_gate17" type="MeshInstance3D" parent="jail_gate3/gate/gate" unique_id=1670044956]
 transform = Transform3D(1, 0, 0, 0, 1.1714765, 0, 0, 0, 1, 0.081659436, 0.30787086, -0.5781256)
 mesh = SubResource("CapsuleMesh_eslnm")
-material = SubResource("StandardMaterial3D_wd83c")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="jail_gate3/gate" unique_id=1944866354]
 libraries/ = SubResource("AnimationLibrary_4sj8v")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="jail_gate3/gate" unique_id=1611411781]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 1.034795, -0.5772478)
-shape = SubResource("BoxShape3D_im5bk")
+transform = Transform3D(1, 0, 3.5527137e-14, 0, 1, 0, -3.5527137e-14, 0, 1, 0, 1, -0.5875521)
+shape = SubResource("BoxShape3D_gbfbk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="jail_gate3" unique_id=121938299]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="jail_gate3/StaticBody3D" unique_id=1086030076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9000001, 1, 0)
+shape = SubResource("BoxShape3D_ioo17")
 
 [node name="jail_gate5" type="CSGMesh3D" parent="." unique_id=1134711230]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 33, 3, 1.0000014)

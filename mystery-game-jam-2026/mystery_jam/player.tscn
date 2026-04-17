@@ -12,6 +12,9 @@ points = PackedVector3Array(-0.4, -0.35003915, 0, -0.3981206, -0.35003915, -0.03
 radius = 0.4
 height = 1.5
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_onrkg"]
+size = Vector3(1, 1, 0.75)
+
 [node name="Player" type="CharacterBody3D" unique_id=1975686271]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("1_onrkg")
@@ -49,5 +52,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_4flbx")
 
 [node name="RayCast3D" type="RayCast3D" parent="body2/body" unique_id=983894413]
-transform = Transform3D(1, 0, 0, 0, 0, 0.99999994, 0, -0.99999994, 0, 0, 0.40234518, 0.08827042)
+transform = Transform3D(1, 0, 0, 0, 0, 0.99999994, 0, -0.99999994, 0, -4.440892e-16, -0.17957729, 0.25352064)
 script = ExtResource("2_i3pqv")
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="body2/body" unique_id=469555417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.67349744)
+shape = SubResource("BoxShape3D_onrkg")
