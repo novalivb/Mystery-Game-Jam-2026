@@ -30,6 +30,7 @@ window/size/viewport_height=1080
 [global_group]
 
 door="doors"
+hunted_by_guards=""
 
 [input]
 

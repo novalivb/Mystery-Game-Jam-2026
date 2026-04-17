@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://brscushsvou5n"]
+
+[ext_resource type="Texture2D" uid="uid://cmh2cqeothhn0" path="res://icon.svg" id="1_wu7r5"]
+[ext_resource type="Texture2D" uid="uid://cxa5w7mlpawks" path="res://dungeon map/textures/.png" id="2_asx8f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v71do"]
+albedo_texture = ExtResource("1_wu7r5")
+uv1_scale = Vector3(0.445, 0.445, 0.445)
+uv1_offset = Vector3(0.5, 0.35, 0.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 78.793175
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kl5ki"]
+material = SubResource("StandardMaterial3D_v71do")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uceo2"]
+emission_enabled = true
+emission = Color(0.5370987, 0.5370987, 0.5370987, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jh27g"]
+material = SubResource("StandardMaterial3D_uceo2")
+top_radius = 0.45
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jrg6u"]
+emission_enabled = true
+emission = Color(0.5372549, 0.5372549, 0.5372549, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rgkal"]
+material = SubResource("StandardMaterial3D_jrg6u")
+top_radius = 0.4
+bottom_radius = 1.0
+height = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6k2wf"]
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("2_asx8f")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u5f1n"]
+material = SubResource("StandardMaterial3D_6k2wf")
+bottom_radius = 0.52
+height = 1.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wu7r5"]
+cull_mode = 2
+albedo_color = Color(0.99215686, 0.8392157, 0.67058825, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_asx8f"]
+material = SubResource("StandardMaterial3D_wu7r5")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.3
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asx8f"]
+albedo_color = Color(2.626065, 1.3254381, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kllgx"]
+material = SubResource("StandardMaterial3D_asx8f")
+radius = 0.028
+height = 0.056
+
+[node name="GuardModel" type="MeshInstance3D" unique_id=40400045]
+mesh = SubResource("CapsuleMesh_kl5ki")
+
+[node name="DougsHat" type="MeshInstance3D" parent="." unique_id=428592836]
+transform = Transform3D(0.99992925, 0.01036113, 0.0058445614, -0.010072111, 0.99882126, -0.047483042, -0.006329651, 0.047420815, 0.99885494, 0, 1.1304612, 0.026147999)
+mesh = SubResource("CylinderMesh_jh27g")
+
+[node name="Brim" type="MeshInstance3D" parent="DougsHat" unique_id=904198251]
+transform = Transform3D(1, 6.4028427e-10, 4.656613e-10, -3.2014214e-10, 0.99999994, -3.7252903e-09, 4.656613e-10, -3.7252903e-09, 1, -0.00036146864, -0.52736545, -0.001704067)
+mesh = SubResource("CylinderMesh_rgkal")
+
+[node name="Cape" type="MeshInstance3D" parent="." unique_id=191938180]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, -0.078, 0.057)
+mesh = SubResource("CylinderMesh_u5f1n")
+
+[node name="Smonk" type="MeshInstance3D" parent="." unique_id=1885369130]
+transform = Transform3D(0.94702536, -0.31132358, 0.078869484, 0, 0.24557807, 0.9693768, -0.32115847, -0.91802454, 0.23256868, -0.20628741, -0.09427308, -0.5933158)
+mesh = SubResource("CylinderMesh_asx8f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Smonk" unique_id=512369426]
+transform = Transform3D(1, 0, 3.7252903e-08, 0, 1, -1.4901161e-08, 0, 0, 1, -0.00039680302, 0.13282979, -0.0017068535)
+mesh = SubResource("SphereMesh_kllgx")
