@@ -11,20 +11,21 @@ var active : bool = false
 
 
 func _ready() -> void:
+	max_value = timeToFill
 	reset()
 
 func _physics_process(delta: float) -> void:
 	if not active: return
 	
 	if not reverse:
-		value += delta / timeToFill
-		if value == 1:
+		value += delta
+		if value == max_value:
 			filled.emit()
 			print("filled")
 			active = false
 	else:
-		value -= delta / timeToFill
-		if value == 0:
+		value -= delta
+		if value == min_value:
 			drained.emit()
 			print("drained")
 			active = false
@@ -44,3 +45,4 @@ func reverse_direction():
 
 func set_fill_time(time: float):
 	timeToFill = time
+	max_value = time 

@@ -28,9 +28,9 @@ text = "Reverse Bar"
 
 [node name="SpinBox" type="SpinBox" parent="VBoxContainer/HBoxContainer" unique_id=611145405]
 layout_mode = 2
-min_value = 0.25
+min_value = 0.2
 max_value = 60.0
-step = 0.25
+step = 0.2
 value = 2.0
 
 [node name="CommonButtonsOverlay" parent="." unique_id=1372241131 instance=ExtResource("2_1lvka")]

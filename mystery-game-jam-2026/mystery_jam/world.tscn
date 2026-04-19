@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://floor.tres" id="5_ioo17"]
 [ext_resource type="Texture2D" uid="uid://bkqskp4f6b6ft" path="res://dungeon map/textures/rock_path_disp_4k.png" id="6_ioo17"]
 [ext_resource type="Script" uid="uid://caqeg0757k6wa" path="res://dungeon map/door.gd" id="7_wse8f"]
+[ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="10_wse8f"]
 
 [sub_resource type="Environment" id="Environment_tlwt5"]
 
@@ -32,6 +33,9 @@ height = 1.5
 
 [sub_resource type="BoxMesh" id="BoxMesh_ioo17"]
 size = Vector3(0.5, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wse8f"]
+albedo_color = Color(3.3977811, 2.6230621, 4.8767896, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tvxkc"]
 size = Vector3(2, 0.2, 2)
@@ -289,8 +293,9 @@ transform = Transform3D(-4.371139e-08, -0.99999994, 0, 0, 0, 0.99999994, -1, 4.3
 script = ExtResource("4_ioo17")
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="Player/body2/body" unique_id=1425920548]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -0.3343048, -0.4855616)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38117456, -0.37726474)
 mesh = SubResource("BoxMesh_ioo17")
+material = SubResource("StandardMaterial3D_wse8f")
 
 [node name="jail_gate3" type="CSGMesh3D" parent="." unique_id=1676161360]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, 5)
@@ -860,3 +865,6 @@ libraries/ = SubResource("AnimationLibrary_4sj8v")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="jail_gate4/gate" unique_id=2052641515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03768301, 1.034795, -0.5772478)
 shape = SubResource("BoxShape3D_im5bk")
+
+[node name="GuardBasic" parent="." unique_id=110385996 instance=ExtResource("10_wse8f")]
+transform = Transform3D(-0.51334655, 0, 0.8581814, 0, 1, 0, -0.8581814, 0, -0.51334655, 1.8412309, 1.3982432, 8.74704)
