@@ -1,0 +1,75 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://iwfm6vs1w4wh"]
+
+[ext_resource type="Texture2D" uid="uid://djqmohkmj3cc5" path="res://assets/UI/exclamation_appears.png" id="1_eocln"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fihvx"]
+atlas = ExtResource("1_eocln")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vg4aa"]
+atlas = ExtResource("1_eocln")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8nm4"]
+atlas = ExtResource("1_eocln")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojg2a"]
+atlas = ExtResource("1_eocln")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcnxq"]
+atlas = ExtResource("1_eocln")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsap6"]
+atlas = ExtResource("1_eocln")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v85r0"]
+atlas = ExtResource("1_eocln")
+region = Rect2(768, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fihvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fihvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fihvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vg4aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8nm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojg2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcnxq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsap6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v85r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v85r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v85r0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v85r0")
+}],
+"loop": false,
+"name": &"appear",
+"speed": 12.0
+}]

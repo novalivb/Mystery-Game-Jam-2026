@@ -26,5 +26,8 @@ collision_layer = 0
 shape = SubResource("ConvexPolygonShape3D_3up7a")
 debug_color = Color(0.9268471, 0.27106476, 0, 0.41960785)
 
+[node name="EmoteMarker" type="Marker3D" parent="." unique_id=783571725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1389537, -1.0782478)
+
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

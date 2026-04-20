@@ -21,6 +21,7 @@ AudioManager="*uid://brlue78bjho7h"
 Global="*uid://do8ugeh08wku1"
 LoadingScreen="*uid://bwa6ly403wgao"
 SceneManager="*uid://bg8uveltdyllh"
+Emote="*uid://po7mkcnt6van"
 
 [display]
 

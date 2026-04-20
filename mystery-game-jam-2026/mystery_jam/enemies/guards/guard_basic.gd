@@ -6,6 +6,7 @@ signal lostTarget(guard: Guard)
 @export var debug : bool = false
 
 @onready var model : Node3D = $GuardModel
+@onready var emoteMarker : Marker3D = $EmoteMarker
 
 var target : Node3D
 
@@ -22,6 +23,7 @@ func point_towards(global_location : Vector3):
 func _on_detection_area_body_entered(body: Node3D) -> void:
 	if body.is_in_group("hunted_by_guards"):
 		detectedTarget.emit(self, body)
+		Emote.spawn_emote("exclaimation_appear", emoteMarker)
 		target = body
 
 func _on_detection_area_body_exited(body: Node3D) -> void:
