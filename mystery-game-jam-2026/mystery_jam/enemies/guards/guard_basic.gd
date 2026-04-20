@@ -7,26 +7,35 @@ signal lostTarget(guard: Guard)
 
 @onready var model : Node3D = $GuardModel
 @onready var emoteMarker : Marker3D = $EmoteMarker
+@onready var emoteDespawnTimer : Timer = $EmoteDespawnTimer
 
 var target : Node3D
 
 func _physics_process(delta: float) -> void:
-	if target:
-		point_towards(target.global_position)
+	if target: # lerp y rotation towards target
+		var direction = global_transform.origin.direction_to(target.global_transform.origin)
+		rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z) + PI, 5 * delta)
 
-func point_towards(global_location : Vector3):
-	var ignoreY = Vector3(global_location.x, global_position.y, global_location.z)
-	look_at(ignoreY)
-	
-	
-
+## Set the target, stop the timer, and emote if needed
 func _on_detection_area_body_entered(body: Node3D) -> void:
 	if body.is_in_group("hunted_by_guards"):
+		emoteDespawnTimer.stop()
 		detectedTarget.emit(self, body)
-		Emote.spawn_emote("exclaimation_appear", emoteMarker)
+		if emoteMarker.get_children().size() == 0:
+			Emote.spawn_emote("question_appear", emoteMarker, -1, Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1), 1.0))
 		target = body
 
+## Free the target, and the emotes
 func _on_detection_area_body_exited(body: Node3D) -> void:
 	if body.is_in_group("hunted_by_guards"):
 		lostTarget.emit(self)
+		emoteDespawnTimer.start()
 		target = null
+
+func kill_emotes():
+	for child in emoteMarker.get_children():
+		if child:
+			child.queue_free()
+
+func _on_emote_despawn_timer_timeout() -> void:
+	kill_emotes()

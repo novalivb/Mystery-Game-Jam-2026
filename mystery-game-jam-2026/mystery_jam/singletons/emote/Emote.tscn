@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://hr0543ewxk0e" path="res://singletons/emote/emote.gd" id="1_xqnl1"]
 [ext_resource type="SpriteFrames" uid="uid://iwfm6vs1w4wh" path="res://resources/sprite-frames/ui/explanation_appear.tres" id="2_jp3db"]
+[ext_resource type="SpriteFrames" uid="uid://drargv83bpyau" path="res://resources/sprite-frames/ui/question_appear.tres" id="3_p473k"]
 
 [node name="Emote" type="Node3D" unique_id=518034541]
 script = ExtResource("1_xqnl1")
 emoteLibrary = Dictionary[String, SpriteFrames]({
-"exclaimation_appear": ExtResource("2_jp3db")
+"exclaimation_appear": ExtResource("2_jp3db"),
+"question_appear": ExtResource("3_p473k")
 })
 
 [node name="Sprites" type="Node3D" parent="." unique_id=955686815]
