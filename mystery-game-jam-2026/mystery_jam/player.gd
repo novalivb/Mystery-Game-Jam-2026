@@ -44,14 +44,14 @@ func _physics_process(delta: float) -> void:
 	prompt.text = ""
 	if i_list.size() > 0:
 		for i in i_list:
-			if !i.is_in_group("door"):
+			if !i.is_in_group("interactable"):
 				i = find_root(i)
 			prompt.text = i.prompt_message
 			if Input.is_action_just_pressed("interact"):
-				i.open_door()
+				i.interact()
 func find_root(node):
 	while node != null:
-		if node.is_in_group("door"):
+		if node.is_in_group("interactable"):
 			return node
 		node = node.get_parent()
 	return null

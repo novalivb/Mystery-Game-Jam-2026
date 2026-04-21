@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b6fivdvbf2ajn"]
+
+[ext_resource type="Texture2D" uid="uid://bfskamda6lx88" path="res://assets/wood_box/wooden_garage_door_diff_4k.jpg" id="1_gdrfk"]
+
+[resource]
+albedo_texture = ExtResource("1_gdrfk")
+uv1_scale = Vector3(2, 2, 2)
