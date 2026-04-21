@@ -13,8 +13,12 @@ var target : Node3D
 
 func _physics_process(delta: float) -> void:
 	if target: # lerp y rotation towards target
-		var direction = global_transform.origin.direction_to(target.global_transform.origin)
-		rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z) + PI, 5 * delta)
+		lerp_point_at(target.global_transform.origin, delta)
+
+func lerp_point_at(targetPosition, delta):
+	var direction = global_transform.origin.direction_to(targetPosition)
+	rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z) + PI, 5 * delta)
+
 
 ## Set the target, stop the timer, and emote if needed
 func _on_detection_area_body_entered(body: Node3D) -> void:
