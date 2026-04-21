@@ -4,9 +4,10 @@ extends Interactable
 @export var locked : bool = true
 @export var speed_open : float
 
-func open_door():
+func interact():
 	if locked == true:
-		playback.play("gate_open", 0 , speed_open)
 		open = !open
+		if open:
+			playback.play("gate_open", 0 , speed_open)
 		locked = !locked
 		return

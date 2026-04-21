@@ -25,8 +25,8 @@ Emote="*uid://po7mkcnt6van"
 
 [global_group]
 
-door="doors"
 hunted_by_guards=""
+interactable="doors"
 
 [input]
 
