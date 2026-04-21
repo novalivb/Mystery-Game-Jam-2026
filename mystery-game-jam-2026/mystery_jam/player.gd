@@ -1,11 +1,11 @@
 extends CharacterBody3D
 
-
+#interation list
+var i_list : Array
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
-
 @onready var body = $body2/body
-
+@onready var prompt = %Prompt
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -40,5 +40,32 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		
-						
 	move_and_slide()
+	prompt.text = ""
+	if i_list.size() > 0:
+		for i in i_list:
+			if !i.is_in_group("door"):
+				i = find_root(i)
+			prompt.text = i.prompt_message
+			if Input.is_action_just_pressed("interact"):
+				i.open_door()
+func find_root(node):
+	while node != null:
+		if node.is_in_group("door"):
+			return node
+		node = node.get_parent()
+	return null
+func in_range(item):
+	i_list.push_front(item)
+	print(i_list)
+	if i_list.size() > 1:
+		i_list.sort_custom(sort_distance)
+func outta_range(item):
+	i_list.erase(item)
+	print(i_list)
+func sort_distance(a, b):
+	var c = a.global_position - global_position
+	var d = b.global_position - global_position
+	if c < d:
+		return true
+	return false
