@@ -5,19 +5,22 @@ extends Interactable
 @export var speed_open : float
 
 func _process(delta):
-	if locked == false and open == false:
-		prompt_message = "Open box"
+	if locked == false and open == false or locked == true:
+		prompt_message = "open"
 	if locked == false and open == true:
-		prompt_message = "Close box"
+		prompt_message = "close"
 func interact():
-	if locked == true:
-		open = !open
-		if open:
+	if locked == false:
+		if open == false:
 			playback.play("box_open", 0 , speed_open)
-		locked = !locked
-		prompt_message = ""
-		return
-	if open == true:
+			open = !open
+			return
+		if open == true:
 			playback.play("box_open", 0, -speed_open, true)
+			open = !open
+			return
+	if locked == true:
+			locked = false
+			playback.play("box_open",0 , 1)
 			open = !open
 			return

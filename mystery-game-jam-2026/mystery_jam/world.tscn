@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="2_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://dubs0v7h0efme" path="res://player.tscn" id="5_036b0"]
 [ext_resource type="PackedScene" uid="uid://bm5t53kxi6dbu" path="res://dungeon map/jail_gate.tscn" id="6_dwbse"]
+[ext_resource type="PackedScene" uid="uid://h73y82egrg25" path="res://footlocker.tscn" id="7_pkg7o"]
 [ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="10_wse8f"]
 
 [sub_resource type="Environment" id="Environment_tlwt5"]
@@ -71,5 +72,14 @@ prompt_message = "Lockpick ?"
 [node name="Player" parent="." unique_id=1975686271 instance=ExtResource("5_036b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 3)
 
+[node name="box" parent="." unique_id=1812976032 instance=ExtResource("7_pkg7o")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.691978, 1.2162956, 1)
+speed_open = 1.0
+prompt_message = "open "
+
+[node name="CollisionShape3D" parent="box" index="2" unique_id=1257132419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41556823, -0.038859844)
+
 [editable path="gate"]
 [editable path="Player"]
+[editable path="box"]
