@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dsbtxcbq4q7x6"]
+
+[ext_resource type="Script" uid="uid://c4v2kqffhkgm0" path="res://enemies/guards/behaviors/guard_path.gd" id="1_md6ka"]
+
+[sub_resource type="Curve3D" id="Curve3D_se0ce"]
+closed = true
+
+[node name="GuardPath" type="Path3D" unique_id=1263143409]
+top_level = true
+curve = SubResource("Curve3D_se0ce")
+script = ExtResource("1_md6ka")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=49942476]
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="PathFollow3D" unique_id=241451591]

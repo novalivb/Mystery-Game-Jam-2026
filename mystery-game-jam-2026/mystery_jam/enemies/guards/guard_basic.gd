@@ -1,20 +1,45 @@
 class_name Guard extends CharacterBody3D
 
-signal detectedTarget(guard: Guard, target)
-signal lostTarget(guard: Guard)
+signal detectedTarget(target)
+signal lostTarget
+signal targetTimeout(target)
 
 @export var debug : bool = false
 
 @onready var model : Node3D = $GuardModel
 @onready var emoteMarker : Marker3D = $EmoteMarker
 @onready var emoteDespawnTimer : Timer = $EmoteDespawnTimer
+@onready var refocusTimer : Timer = $RefocusTimer
+@onready var sightCheck : RayCast3D = $DetectionArea/SightCheck
 
 var target : Node3D
+var canSeeTarget : bool = false
+var timeDetected : float = 0
+var targetTimedOut : bool = false
+
+const MAX_TIME_DETECTED : float = 5
 
 func _physics_process(delta: float) -> void:
-	if target: # lerp y rotation towards target
-		lerp_point_at(target.global_transform.origin, delta)
+	if target:
+		if not canSeeTarget:
+			timeDetected = 0
+			set_target_spotted(check_target_sight())
+		
+		if canSeeTarget and not targetTimedOut:
+			timeDetected += delta
+			if timeDetected >= MAX_TIME_DETECTED:
+				timeout_target()
+			lerp_point_at(target.global_transform.origin, delta)
+		
 
+func check_target_sight():
+	sightCheck.target_position = sightCheck.to_local(target.global_transform.origin + Vector3(0, 1, 0))
+	if sightCheck.is_colliding():
+		return sightCheck.get_collider() == target
+	return false
+
+
+## Lerp y rotation towards target position
 func lerp_point_at(targetPosition, delta):
 	var direction = global_transform.origin.direction_to(targetPosition)
 	rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z) + PI, 5 * delta)
@@ -23,23 +48,56 @@ func lerp_point_at(targetPosition, delta):
 ## Set the target, stop the timer, and emote if needed
 func _on_detection_area_body_entered(body: Node3D) -> void:
 	if body.is_in_group("hunted_by_guards"):
-		emoteDespawnTimer.stop()
-		detectedTarget.emit(self, body)
-		if emoteMarker.get_children().size() == 0:
-			Emote.spawn_emote("question_appear", emoteMarker, -1, Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1), 1.0))
 		target = body
 
 ## Free the target, and the emotes
 func _on_detection_area_body_exited(body: Node3D) -> void:
 	if body.is_in_group("hunted_by_guards"):
-		lostTarget.emit(self)
 		emoteDespawnTimer.start()
-		target = null
+
+func _on_refocus_timer_timeout() -> void:
+	pass # Replace with function body.
+	
+func spot_target():
+	emoteDespawnTimer.stop()
+	detectedTarget.emit(target)
+	if emoteMarker.get_children().size() == 0:
+		Emote.spawn_emote(
+			"question_appear",
+			emoteMarker,
+			-1,
+			Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1), 1.0))
+
+func lose_target():
+	lostTarget.emit()
+	set_target_spotted(false)
+	target = null
+	
+func timeout_target():
+	targetTimedOut = true
+	targetTimeout.emit(target)
+	kill_emotes()
+	await emoteMarker.get_child(0).tree_exited
+	Emote.spawn_emote(
+		"exclaimation_appear",
+		emoteMarker,
+		-1,
+		Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1), 1.0))
+	await get_tree().create_timer(2).timeout
+	get_tree().quit()
 
 func kill_emotes():
 	for child in emoteMarker.get_children():
 		if child:
+			Emote.exit_queue.erase(child)
 			child.queue_free()
 
 func _on_emote_despawn_timer_timeout() -> void:
 	kill_emotes()
+	lose_target()
+
+
+func set_target_spotted(to : bool):
+	canSeeTarget = to
+	if canSeeTarget:
+		spot_target()

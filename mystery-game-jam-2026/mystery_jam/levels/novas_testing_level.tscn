@@ -1,3 +1,69 @@
 [gd_scene format=3 uid="uid://hh2musn2oksu"]
 
+[ext_resource type="Script" uid="uid://dmhenwpht1wjb" path="res://levels/level_base.gd" id="1_2nkx4"]
+[ext_resource type="MeshLibrary" uid="uid://e3rqdw1xvw1t" path="res://tile_map.tres" id="1_qw112"]
+[ext_resource type="PackedScene" uid="uid://dubs0v7h0efme" path="res://player.tscn" id="2_tucdp"]
+[ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="3_iqts5"]
+[ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="4_s23ke"]
+[ext_resource type="PackedScene" uid="uid://n4acvp2nsdw1" path="res://enemies/guards/behaviors/follow_path_behavior.tscn" id="6_b4e73"]
+[ext_resource type="PackedScene" uid="uid://dsbtxcbq4q7x6" path="res://enemies/guards/behaviors/guard_path.tscn" id="7_fqu5b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iqts5"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_s23ke"]
+sky_material = SubResource("ProceduralSkyMaterial_iqts5")
+
+[sub_resource type="Environment" id="Environment_2nkx4"]
+background_mode = 2
+sky = SubResource("Sky_s23ke")
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="Curve3D" id="Curve3D_c8wfk"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, -2.03, 0, 0, 0, 0, 0, 0, -9.07, 0, -2.14, 0, 0, 0, 0, 0, 0, -9.38, 0, 3.425, 0, 0, 0, 0, 0, 0, 0.03, 0, 3.64),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
 [node name="NovasTestingLevel" type="Node3D" unique_id=964185030]
+script = ExtResource("1_2nkx4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=877251966]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 4.703622, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1720275635]
+environment = SubResource("Environment_2nkx4")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1499358071]
+mesh_library = ExtResource("1_qw112")
+collision_layer = 2
+data = {
+"cells": PackedInt32Array(-65536, 65535, 3, -65535, 65535, 3, -65534, 65535, 3, -65534, 0, 3, -65535, 0, 3, -65536, 0, 3, -65536, 1, 1048581, -1, 1, 1048581, -65535, 1, 1048581, -65534, 1, 1048581, -65533, 0, 3, -65533, 1, 1048582, -65533, 65535, 3, -65533, 65534, 3, -65534, 65534, 3, -65535, 65534, 3, -65536, 65534, 3, -1, 65534, 3, -1, 65535, 3, -1, 0, 3, -65535, 2, 12, -65536, 2, 12, -1, 2, 12, -65534, 2, 12, -65533, 2, 12, -2, 1, 4, -2, 0, 1441804, -2, 65535, 1441804, -2, 65534, 1441804, -1, 65533, 655372, -65536, 65533, 655372, -65535, 65533, 655372, -65534, 65533, 655372, -65533, 65533, 655372, -65532, 65534, 1048588, -65532, 65535, 1048588, -65532, 0, 1048588, -65532, 1, 1048588, -2, 65533, 1048578, -2, 2, 4, -2, 3, 655374, -65532, 2, 1441794, -65532, 65533, 2)
+}
+metadata/_editor_floor_ = Vector3(0, -1, 0)
+
+[node name="Player" parent="." unique_id=1975686271 instance=ExtResource("2_tucdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35752, -1.1499999, 3.620977)
+
+[node name="TrackingCamera" parent="." unique_id=2056178569 node_paths=PackedStringArray("target") instance=ExtResource("3_iqts5")]
+transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.7071068, -0.6123725, 0.35355335, 15.230988, 41.34302, 51.58016)
+target = NodePath("../Player")
+
+[node name="GuardPath" parent="." unique_id=1263143409 instance=ExtResource("7_fqu5b")]
+transform = Transform3D(-0.99996394, 0, -0.008482255, 0, 1, 0, 0.008482255, 0, -0.99996394, -1.6636226, -0.8922769, -0.88371444)
+curve = SubResource("Curve3D_c8wfk")
+stops = Array[Vector2]([Vector2(13.345, 3.185)])
+
+[node name="GuardBasic" parent="." unique_id=110385996 instance=ExtResource("4_s23ke")]
+transform = Transform3D(0.002146914, 0, -0.9999977, 0, 1, 0, 0.9999977, 0, 0.002146914, -1.3267326, -0.8922769, -0.6505525)
+
+[node name="FollowPathBehavior" parent="GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("6_b4e73")]
+path = NodePath("../../GuardPath")
+travelSpeed = 2.445
+guard = NodePath("..")
