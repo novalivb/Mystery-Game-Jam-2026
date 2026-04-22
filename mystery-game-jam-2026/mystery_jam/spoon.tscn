@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bfww0dpnmusc"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_7r637"]
+radius = 0.05
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nsdeb"]
+
+[node name="Node3D" type="Node3D" unique_id=60374275]
+
+[node name="spoon" type="MeshInstance3D" parent="." unique_id=925617976]
+transform = Transform3D(4.0537224, 0, 0, 0, 1, 0, 0, 0, 3.2551467, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_7r637")
+
+[node name="spoon" type="MeshInstance3D" parent="spoon" unique_id=1603380300]
+transform = Transform3D(0.20132227, 0, 0, 0, 0.022946777, 0, 0, 0, 0.06156481, -0.124399, 0, 0.0010213852)
+mesh = SubResource("CylinderMesh_nsdeb")

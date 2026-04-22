@@ -33,14 +33,22 @@ mesh = SubResource("CapsuleMesh_pkg7o")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.0028335005, 0.36678648, -0.36553246)
 mesh = SubResource("BoxMesh_4flbx")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1659711168]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.18113916, 0, 0.18113913)
+[node name="Area3D" type="Area3D" parent="body2/body" unique_id=1659711168]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.18113916, -1, 0.18113913)
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=466204261]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="body2/body/Area3D" unique_id=466204261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.637282, 1, -0.21455956)
 shape = SubResource("BoxShape3D_onrkg")
+
+[node name="hand_ler" type="Node3D" parent="body2" unique_id=1775088699]
+
+[node name="LH" type="Marker3D" parent="body2/hand_ler" unique_id=1209927382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4235279, 1.0604589, -0.11148843)
+
+[node name="RH" type="Marker3D" parent="body2/hand_ler" unique_id=280294200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42017055, 1.0604589, -0.11148843)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=341576937]
 
@@ -72,5 +80,5 @@ text = "TEST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="area_entered" from="Area3D" to="." method="in_range"]
-[connection signal="area_exited" from="Area3D" to="." method="outta_range"]
+[connection signal="area_entered" from="body2/body/Area3D" to="." method="in_range"]
+[connection signal="area_exited" from="body2/body/Area3D" to="." method="outta_range"]
