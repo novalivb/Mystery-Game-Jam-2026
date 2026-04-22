@@ -44,11 +44,12 @@ func _physics_process(delta: float) -> void:
 	prompt.text = ""
 	if i_list.size() > 0:
 		for i in i_list:
-			if !i.is_in_group("interactable"):
-				i = find_root(i)
-			prompt.text = i.prompt_message
-			if Input.is_action_just_pressed("interact"):
-				i.interact()
+				if !i.is_in_group("interactable"):
+					i = find_root(i)
+				if i != null:
+					prompt.text = i.prompt_message
+					if Input.is_action_just_pressed("interact"):
+						i.interact()
 func find_root(node):
 	while node != null:
 		if node.is_in_group("interactable"):
@@ -62,6 +63,8 @@ func in_range(item):
 		i_list.sort_custom(sort_distance)
 func outta_range(item):
 	i_list.erase(item)
+	if i_list.size() < 1:
+		i_list.sort_custom(sort_distance)
 	print(i_list)
 func sort_distance(a, b):
 	var c = a.global_position - global_position
