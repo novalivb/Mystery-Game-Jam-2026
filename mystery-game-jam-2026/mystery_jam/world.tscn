@@ -57,55 +57,57 @@ material = SubResource("StandardMaterial3D_tlwt5")
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 mesh_library = ExtResource("1_gbfbk")
 data = {
-"cells": PackedInt32Array(23, 46, 393236, 0, 0, 1441795, 0, 1, 1441804, 0, 2, 1441798, 2, 2, 1441800, 1, 3, 1441795, 1, 1, 655363, 65535, 2, 1441795, 65534, 2, 1048578, 0, 3, 655363, 65535, 3, 655363, 65535, 4, 655363, 65534, 3, 655369, 65534, 4, 655362, 65535, 5, 655362, 2, 1, 1441793, 0, 4, 655363, 0, 5, 1441797, 2, 0, 1441793, 1, 0, 1441808, 1, 4, 655363, 1, 5, 1441801, 2, 4, 655363, 2, 3, 655363, 2, 5, 1441794, 3, 4, 3, 4, 4, 655363, 5, 4, 655363, 1, 6, 1048579, 1, 7, 1048579, 65535, 7, 1048578, 0, 8, 1048579, 0, 7, 1048579, 1, 8, 1048579, 2, 8, 655376, 2, 7, 2, 2, 9, 1441793, 1, 9, 1048579, 0, 9, 1048579, 65535, 9, 1048577, 65535, 8, 1048577, 1, 10, 655361, 0, 10, 655361, 2, 10, 1441794, 65535, 10, 655362, 3, 3, 2, 3, 5, 655374, 65533, 3, 1441793, 65535, 1, 1048578, 2, 6, 1441806, 7, 3, 14, 6, 3, 14, 65543, 3, 14, 65542, 3, 14, 65544, 3, 14, 65544, 4, 3, 65545, 4, 3, 65545, 3, 14, 65546, 4, 3, 65546, 3, 14, 6, 4, 10, 65535, 6, 1048590, 0, 6, 1048579, 7, 5, 655374, 6, 5, 655374, 4, 5, 655374, 5, 5, 655374, 5, 3, 14, 4, 3, 14, 65543, 5, 655374, 65544, 5, 655374, 65545, 5, 655374, 65546, 5, 655374, 65547, 5, 655374, 65548, 5, 655362, 65547, 3, 1048578, 65547, 4, 3, 65548, 4, 3, 65548, 3, 1048579, 65549, 5, 1048584, 65549, 4, 3, 65549, 3, 3, 65549, 2, 3, 65549, 0, 3, 65549, 65535, 3, 65548, 0, 6, 65548, 2, 6, 65551, 5, 1048581, 65551, 3, 3, 65551, 2, 3, 65552, 2, 3, 65552, 1, 1441798, 65552, 65535, 655365, 65552, 65534, 655375, 65551, 65534, 3, 65550, 65534, 3, 65550, 65535, 3, 65550, 0, 3, 65550, 1, 3, 65550, 2, 3, 65550, 3, 3, 65550, 4, 1048579, 65551, 1, 3, 65551, 0, 3, 65551, 65535, 3, 65552, 3, 3, 65552, 5, 1048591, 65549, 6, 655374, 65550, 6, 655374, 65551, 6, 655374, 65552, 6, 655374, 65553, 5, 1441806, 65553, 4, 1441806, 65553, 1, 1441806, 65553, 0, 1441806, 65553, 65535, 1441806, 65553, 65534, 1441806, 65552, 65533, 14, 65551, 65533, 14, 65550, 65533, 14, 65549, 65533, 14, 65548, 65533, 14, 65548, 65534, 15, 65549, 65534, 3, 65547, 2, 1048590, 65547, 1, 1048590, 65547, 0, 1048590, 65547, 65534, 1048590, 8, 5, 655374, 65547, 65535, 1048590, 65553, 3, 1048579, 65553, 2, 1048579, 65554, 2, 1048579, 65554, 3, 1048579, 65554, 4, 1048579, 65554, 1, 1048579, 65551, 4, 1048579, 65552, 4, 1048579, 65549, 1, 3, 65535, 0, 1048590, 0, 65535, 14, 1, 65535, 14, 2, 65535, 14, 65552, 0, 1441795, 65550, 5, 3, 65548, 1, 3, 65548, 65535, 3, 7, 4, 13, 65543, 4, 3)
+"cells": PackedInt32Array(23, 46, 393236, 0, 0, 1441795, 0, 1, 1441804, 0, 2, 1441798, 2, 2, 1441800, 1, 3, 1441795, 1, 1, 655363, 65535, 2, 1441795, 65534, 2, 1048578, 0, 3, 655363, 65535, 3, 655363, 65535, 4, 655363, 65534, 3, 655369, 65534, 4, 655362, 65535, 5, 655362, 2, 1, 1441793, 0, 4, 655363, 2, 0, 1441793, 1, 0, 1441808, 1, 4, 655363, 2, 4, 655363, 2, 3, 655363, 2, 5, 1441794, 3, 4, 3, 4, 4, 655363, 5, 4, 655363, 1, 7, 1048579, 65535, 7, 1048578, 0, 8, 1048579, 0, 7, 1048579, 1, 8, 1048579, 2, 8, 655376, 2, 7, 2, 2, 9, 1441793, 1, 9, 1048579, 0, 9, 1048579, 65535, 9, 1048577, 65535, 8, 1048577, 1, 10, 655361, 0, 10, 655361, 2, 10, 1441794, 65535, 10, 655362, 3, 3, 2, 3, 5, 655374, 65533, 3, 1441793, 65535, 1, 1048578, 7, 3, 14, 6, 3, 14, 65543, 3, 14, 65542, 3, 14, 65544, 3, 14, 65544, 4, 3, 65545, 4, 3, 65545, 3, 14, 65546, 4, 3, 65546, 3, 14, 6, 4, 10, 65535, 6, 1048590, 0, 6, 1048581, 7, 5, 655374, 6, 5, 655374, 4, 5, 655374, 5, 5, 655374, 5, 3, 14, 4, 3, 14, 65543, 5, 655374, 65544, 5, 655374, 65545, 5, 655374, 65546, 5, 655374, 65547, 5, 655374, 65548, 5, 655362, 65547, 3, 1048578, 65547, 4, 3, 65548, 4, 3, 65548, 3, 1048579, 65549, 5, 1048584, 65549, 4, 3, 65549, 3, 3, 65549, 2, 3, 65549, 0, 3, 65549, 65535, 3, 65548, 0, 5, 65548, 2, 6, 65551, 5, 1048581, 65551, 3, 3, 65551, 2, 3, 65552, 2, 3, 65552, 1, 1441798, 65552, 65535, 655365, 65552, 65534, 655375, 65551, 65534, 3, 65550, 65534, 3, 65550, 65535, 3, 65550, 0, 3, 65550, 1, 3, 65550, 2, 3, 65550, 3, 3, 65550, 4, 1048579, 65551, 1, 3, 65551, 0, 3, 65551, 65535, 3, 65552, 3, 3, 65552, 5, 1048591, 65549, 6, 655374, 65550, 6, 655374, 65551, 6, 655374, 65552, 6, 655374, 65553, 5, 1441806, 65553, 4, 1441806, 65553, 1, 1441806, 65553, 0, 1441806, 65553, 65535, 1441806, 65553, 65534, 1441806, 65552, 65533, 14, 65551, 65533, 14, 65550, 65533, 14, 65549, 65533, 14, 65548, 65533, 14, 65548, 65534, 15, 65549, 65534, 3, 65547, 2, 1048590, 65547, 1, 1048590, 65547, 0, 1048590, 65547, 65534, 1048590, 8, 5, 655374, 65547, 65535, 1048590, 65553, 3, 1048579, 65553, 2, 1048579, 65554, 2, 1048579, 65554, 3, 1048579, 65554, 4, 1048579, 65554, 1, 1048579, 65551, 4, 1048579, 65552, 4, 1048579, 65549, 1, 3, 65535, 0, 1048590, 0, 65535, 14, 1, 65535, 14, 2, 65535, 14, 65552, 0, 1441795, 65550, 5, 3, 65548, 1, 5, 65548, 65535, 3, 7, 4, 13, 65543, 4, 3, 1, 5, 1048579, 0, 5, 1048579, 1, 6, 1048583)
 }
 metadata/_editor_floor_ = Vector3(0, 1, 0)
-
-[node name="gate" parent="." unique_id=1633410963 instance=ExtResource("6_dwbse")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, 5)
-speed_open = 1.0
-prompt_message = "Lockpick ?"
-
-[node name="jail_gate4" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="0" unique_id=712870746]
-layers = 1
-
-[node name="jail_gate5" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="1" unique_id=1532621056]
-layers = 1
-
-[node name="jail_gate6" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="2" unique_id=1816811374]
-layers = 1
-
-[node name="jail_gate7" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="3" unique_id=2061269979]
-layers = 1
-
-[node name="jail_gate12" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="4" unique_id=501480160]
-layers = 1
-
-[node name="jail_gate13" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="5" unique_id=1035238223]
-layers = 1
-
-[node name="jail_gate14" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="6" unique_id=12574716]
-layers = 1
-
-[node name="jail_gate16" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="7" unique_id=1942287031]
-layers = 1
-
-[node name="jail_gate17" parent="gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="8" unique_id=923133561]
-layers = 1
-
-[node name="CollisionShape3D" parent="gate" index="1" unique_id=1282955826 groups=["door"]]
 
 [node name="Player" parent="." unique_id=1975686271 instance=ExtResource("5_036b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 3)
 
-[node name="box" parent="." unique_id=1812976032 instance=ExtResource("7_pkg7o")]
+[node name="interactables" type="Node3D" parent="." unique_id=30909059]
+
+[node name="gate" parent="interactables" unique_id=1633410963 instance=ExtResource("6_dwbse")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, 5)
+speed_open = 1.0
+prompt_message = "Lockpick ?"
+
+[node name="jail_gate4" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="0" unique_id=712870746]
+layers = 1
+
+[node name="jail_gate5" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="1" unique_id=1532621056]
+layers = 1
+
+[node name="jail_gate6" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="2" unique_id=1816811374]
+layers = 1
+
+[node name="jail_gate7" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="3" unique_id=2061269979]
+layers = 1
+
+[node name="jail_gate12" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="4" unique_id=501480160]
+layers = 1
+
+[node name="jail_gate13" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="5" unique_id=1035238223]
+layers = 1
+
+[node name="jail_gate14" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="6" unique_id=12574716]
+layers = 1
+
+[node name="jail_gate16" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="7" unique_id=1942287031]
+layers = 1
+
+[node name="jail_gate17" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="8" unique_id=923133561]
+layers = 1
+
+[node name="CollisionShape3D" parent="interactables/gate" index="1" unique_id=1282955826 groups=["door"]]
+
+[node name="box" parent="interactables" unique_id=1812976032 instance=ExtResource("7_pkg7o")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.691978, 1.2162956, 1)
 speed_open = 1.0
 prompt_message = "open "
 
-[node name="CollisionShape3D" parent="box" index="2" unique_id=1257132419]
+[node name="CollisionShape3D" parent="interactables/box" index="2" unique_id=1257132419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41556823, -0.038859844)
 
-[editable path="gate"]
 [editable path="Player"]
-[editable path="box"]
+[editable path="interactables/gate"]
+[editable path="interactables/box"]
