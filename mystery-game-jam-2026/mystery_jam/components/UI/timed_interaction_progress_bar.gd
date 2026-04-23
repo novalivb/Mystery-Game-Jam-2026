@@ -3,7 +3,7 @@ class_name TimedCircularProgressBar extends TextureProgressBar
 signal filled
 signal drained
 
-@export var timeToFill : float = 2
+@export var timeToFill : float = 4
 @export var reverse : bool = false
 
 
@@ -29,10 +29,12 @@ func _physics_process(delta: float) -> void:
 			drained.emit()
 			print("drained")
 			active = false
+			reverse_direction()
+			hide()
 
 func activate():
 	active = true
-	reset()
+	#reset()
 
 func reset():
 	if reverse:

@@ -3,6 +3,7 @@
 [ext_resource type="MeshLibrary" uid="uid://e3rqdw1xvw1t" path="res://tile_map.tres" id="1_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://di21e3amgti41" path="res://debug-tools/HUD/action-highlighter/common_buttons_overlay.tscn" id="1_ioo17"]
 [ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="2_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="2_ioo17"]
 [ext_resource type="PackedScene" uid="uid://dubs0v7h0efme" path="res://player.tscn" id="5_036b0"]
 [ext_resource type="PackedScene" uid="uid://bm5t53kxi6dbu" path="res://dungeon map/jail_gate.tscn" id="6_dwbse"]
 [ext_resource type="PackedScene" uid="uid://h73y82egrg25" path="res://footlocker.tscn" id="7_pkg7o"]
@@ -29,6 +30,15 @@ offset_left = 140.0
 offset_top = 70.0
 offset_right = 140.0
 offset_bottom = 70.0
+
+[node name="TimedInteractionProgressBar" parent="HUD" unique_id=135235360 instance=ExtResource("2_ioo17")]
+offset_left = 588.0
+offset_top = 178.0
+offset_right = 844.0
+offset_bottom = 434.0
+scale = Vector2(0.19692981, 0.17035334)
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
 [node name="GuardBasic" parent="." unique_id=110385996 instance=ExtResource("10_wse8f")]
 transform = Transform3D(0.9698167, 0, -0.24383506, 0, 1, 0, 0.24383506, 0, 0.9698167, 1.8412309, 1.3982432, 16.330627)
@@ -73,6 +83,7 @@ collision_mask = 3
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, 5)
 speed_open = 1.0
 prompt_message = "Lockpick ?"
+held = true
 
 [node name="jail_gate4" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="0" unique_id=712870746]
 layers = 1

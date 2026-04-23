@@ -1,7 +1,7 @@
 extends Interactable
 @onready var playback : AnimationPlayer = $AnimationPlayer
 @onready var open := false
-@export var locked : bool = true
+@export var locked : bool = false
 @export var speed_open : float
 
 func _process(delta):
