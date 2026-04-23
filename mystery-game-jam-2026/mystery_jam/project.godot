@@ -23,6 +23,19 @@ LoadingScreen="*uid://bwa6ly403wgao"
 SceneManager="*uid://bg8uveltdyllh"
 Emote="*uid://po7mkcnt6van"
 
+[file_customization]
+
+folder_colors={
+"res://assets/": "yellow",
+"res://components/": "gray",
+"res://debug-tools/": "gray",
+"res://enemies/": "red",
+"res://levels/": "green",
+"res://main/": "gray",
+"res://resources/": "pink",
+"res://singletons/": "gray"
+}
+
 [global_group]
 
 hunted_by_guards=""

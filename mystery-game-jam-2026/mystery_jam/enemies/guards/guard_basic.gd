@@ -53,6 +53,7 @@ func _on_detection_area_body_entered(body: Node3D) -> void:
 ## Free the target, and the emotes
 func _on_detection_area_body_exited(body: Node3D) -> void:
 	if body.is_in_group("hunted_by_guards"):
+		timeDetected = 0
 		emoteDespawnTimer.start()
 
 func _on_refocus_timer_timeout() -> void:

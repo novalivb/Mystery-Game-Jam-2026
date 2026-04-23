@@ -11,5 +11,6 @@ curve = SubResource("Curve3D_se0ce")
 script = ExtResource("1_md6ka")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="." unique_id=49942476]
+rotation_mode = 1
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="PathFollow3D" unique_id=241451591]
