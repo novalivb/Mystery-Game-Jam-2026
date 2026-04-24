@@ -46,6 +46,6 @@ offset_bottom = -448.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/StartProgressBar" to="VBoxContainer/TimedInteractionProgressBar" method="activate"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/StartProgressBar" to="VBoxContainer/TimedInteractionProgressBar" method="activate_and_reset"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ReverseProgressBar" to="VBoxContainer/TimedInteractionProgressBar" method="reverse_direction"]
 [connection signal="value_changed" from="VBoxContainer/HBoxContainer/SpinBox" to="VBoxContainer/TimedInteractionProgressBar" method="set_fill_time"]

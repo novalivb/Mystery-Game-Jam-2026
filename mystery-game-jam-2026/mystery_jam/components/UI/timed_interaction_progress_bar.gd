@@ -20,27 +20,30 @@ func _physics_process(delta: float) -> void:
 	if not reverse:
 		value += delta
 		if value == max_value:
-			filled.emit()
-			print("filled")
 			active = false
+			filled.emit()
+			#print("filled")
+			
 	else:
 		value -= delta
 		if value == min_value:
-			drained.emit()
-			print("drained")
 			active = false
-			reverse_direction()
-			hide()
+			drained.emit()
+			#print("drained")
+			
 
 func activate():
 	active = true
-	#reset()
 
 func reset():
 	if reverse:
 		value = max_value
 	else:
 		value = min_value
+
+func activate_and_reset():
+	reset()
+	activate()
 
 func reverse_direction():
 	reverse = not reverse

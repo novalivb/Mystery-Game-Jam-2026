@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://be3i01pp7qa16"]
+
+[ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="1_uukp7"]
+[ext_resource type="PackedScene" uid="uid://kogdhckuwy" path="res://components/UI/level_button.tscn" id="1_wf7gx"]
+[ext_resource type="Script" uid="uid://comsicju81dkq" path="res://components/UI/start_menu.gd" id="1_ym5fb"]
+
+[node name="StartMenu" type="CanvasLayer" unique_id=1774489312]
+script = ExtResource("1_ym5fb")
+sceneCollection = Array[StringName]([&"uid://hh2musn2oksu", &"uid://phyr5xjkwx76"])
+
+[node name="ScreenEdge" type="MarginContainer" parent="." unique_id=218770115]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScreenEdge" unique_id=898709725]
+layout_mode = 2
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="ScreenEdge/HBoxContainer" unique_id=763184192]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CircleTimer" parent="ScreenEdge/HBoxContainer/CenterContainer" unique_id=135235360 instance=ExtResource("1_uukp7")]
+unique_name_in_owner = true
+layout_mode = 2
+timeToFill = 60.0
+reverse = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScreenEdge/HBoxContainer" unique_id=1646925082]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 60
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ScreenEdge/HBoxContainer/VBoxContainer" unique_id=9912264]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "GAME TITLE"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScreenEdge/HBoxContainer/VBoxContainer" unique_id=1105408511]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartButton" type="Button" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=2137339712]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "START"
+flat = true
+alignment = 2
+
+[node name="LevelButton" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=93187398 instance=ExtResource("1_wf7gx")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+alignment = 2
+
+[node name="SettingsButton" type="Button" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=240822723]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "SETTINGS"
+flat = true
+alignment = 2
+
+[node name="QuitButton" type="Button" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1963425076]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+text = "QUIT
+"
+flat = true
+alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=562259330]
+layout_mode = 2
+alignment = 2
+
+[node name="SceneCollectionSpinbox" type="SpinBox" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=791060446]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ExportedSceneButton" type="Button" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1568260985]
+layout_mode = 2
+text = "Load From Exported Scene Collection"
+
+[node name="TeamNameLabel" type="Label" parent="ScreenEdge/HBoxContainer/VBoxContainer" unique_id=174102729]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Team Name"
+horizontal_alignment = 2
+
+[connection signal="drained" from="ScreenEdge/HBoxContainer/CenterContainer/CircleTimer" to="." method="_on_circle_timer_drained"]
+[connection signal="pressed" from="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/ExportedSceneButton" to="." method="_on_exported_scene_button_pressed"]

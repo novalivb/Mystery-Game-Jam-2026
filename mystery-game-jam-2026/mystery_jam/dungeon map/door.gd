@@ -9,6 +9,7 @@ func interact():
 	if locked:
 		unlock()
 func unlock():
+	if not action_timer: return
 	action_timer.show()
 	action_timer.activate()
 	await action_timer.filled

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c78sjn87knnwu"]
 
 [ext_resource type="Script" uid="uid://cqdod3ffu8e4e" path="res://main/main.gd" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://phyr5xjkwx76" path="res://world.tscn" id="2_c651c"]
+[ext_resource type="PackedScene" uid="uid://be3i01pp7qa16" path="res://components/UI/start_menu.tscn" id="2_pjrb6"]
 
 [node name="Main" type="Node" unique_id=2078091292]
 script = ExtResource("1_ig7tw")
 
-[node name="World" parent="." unique_id=1982746927 instance=ExtResource("2_c651c")]
+[node name="StartMenu" parent="." unique_id=1774489312 instance=ExtResource("2_pjrb6")]

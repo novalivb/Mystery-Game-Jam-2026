@@ -9,6 +9,7 @@ const JUMP_VELOCITY = 4.5
 @onready var action_timer = $"../HUD/TimedInteractionProgressBar"
 
 func _ready():
+	if not action_timer: return
 	action_timer.hide()
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
