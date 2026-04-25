@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bq41we4ocuhlw"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_0x3ik"]
+[ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="2_6ltfj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ga73"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3sjn"]
+size = Vector3(2, 2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0x3ik"]
+size = Vector3(0.2, 2, 2.1)
+
+[node name="corner" type="CSGMesh3D" unique_id=1491633531]
+mesh = SubResource("BoxMesh_0ga73")
+material = ExtResource("1_0x3ik")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=339529252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+mesh = SubResource("BoxMesh_r3sjn")
+material = ExtResource("2_6ltfj")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=38021814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0.05)
+mesh = SubResource("BoxMesh_0x3ik")
+material = ExtResource("2_6ltfj")

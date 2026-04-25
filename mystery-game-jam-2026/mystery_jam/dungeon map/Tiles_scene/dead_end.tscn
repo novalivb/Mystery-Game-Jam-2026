@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cr7doq00ts86r"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_76crb"]
+[ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="2_1518f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_386it"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ajj8e"]
+size = Vector3(2, 2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wll0q"]
+size = Vector3(2, 2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uld5j"]
+size = Vector3(0.2, 2, 2.2)
+
+[node name="dead_end" type="CSGMesh3D" unique_id=759436803]
+mesh = SubResource("BoxMesh_386it")
+material = ExtResource("1_76crb")
+
+[node name="dead_end" type="CSGMesh3D" parent="." unique_id=1857962851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+mesh = SubResource("BoxMesh_ajj8e")
+material = ExtResource("2_1518f")
+
+[node name="dead_end2" type="CSGMesh3D" parent="." unique_id=125356366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+mesh = SubResource("BoxMesh_wll0q")
+material = ExtResource("2_1518f")
+
+[node name="dead_end3" type="CSGMesh3D" parent="." unique_id=1374055886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+mesh = SubResource("BoxMesh_uld5j")
+material = ExtResource("2_1518f")

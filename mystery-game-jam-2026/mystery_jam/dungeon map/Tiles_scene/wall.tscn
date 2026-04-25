@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bd7htxrg7cd5d"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ga73"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3sjn"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0x3ik"]
+size = Vector3(2, 2, 0.2)
+
+[node name="wall" type="CSGMesh3D" unique_id=1491633531]
+mesh = SubResource("BoxMesh_0ga73")
+material = SubResource("StandardMaterial3D_r3sjn")
+
+[node name="wall" type="CSGMesh3D" parent="." unique_id=1544586258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+mesh = SubResource("BoxMesh_0x3ik")

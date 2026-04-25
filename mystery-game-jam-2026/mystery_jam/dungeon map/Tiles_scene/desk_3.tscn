@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://djjykc2h4ird7"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_gmaj1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uqetl"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_weaqi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_808mb"]
+size = Vector3(1, 0.8, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pivt1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t1h4x"]
+top_radius = 0.3
+bottom_radius = 0.2
+height = 0.5
+
+[node name="desk_3" type="CSGMesh3D" unique_id=1437233835]
+mesh = SubResource("BoxMesh_uqetl")
+material = ExtResource("1_gmaj1")
+
+[node name="desk_3" type="CSGMesh3D" parent="." unique_id=657648534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, -0.59455425)
+mesh = SubResource("BoxMesh_weaqi")
+
+[node name="desk_3" type="CSGMesh3D" parent="desk_3" unique_id=798578183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7166097, -0.079297066, -0.07350135, -0.112430096)
+operation = 2
+mesh = SubResource("BoxMesh_808mb")
+material = SubResource("StandardMaterial3D_pivt1")
+
+[node name="desk_4" type="CSGMesh3D" parent="desk_3" unique_id=981716876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17212117, -0.19641215, 0.84337556)
+mesh = SubResource("CylinderMesh_t1h4x")
+
+[node name="desk_5" type="CSGMesh3D" parent="desk_3" unique_id=277659967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17212117, -0.06338388, 0.84337556)
+operation = 2
+mesh = SubResource("CylinderMesh_t1h4x")

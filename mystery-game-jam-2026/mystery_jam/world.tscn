@@ -1,127 +1,28 @@
 [gd_scene format=3 uid="uid://phyr5xjkwx76"]
 
-[ext_resource type="MeshLibrary" uid="uid://e3rqdw1xvw1t" path="res://tile_map.tres" id="1_gbfbk"]
-[ext_resource type="PackedScene" uid="uid://di21e3amgti41" path="res://debug-tools/HUD/action-highlighter/common_buttons_overlay.tscn" id="1_ioo17"]
-[ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="2_gbfbk"]
-[ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="2_ioo17"]
-[ext_resource type="PackedScene" uid="uid://dubs0v7h0efme" path="res://player.tscn" id="5_036b0"]
-[ext_resource type="PackedScene" uid="uid://bm5t53kxi6dbu" path="res://dungeon map/jail_gate.tscn" id="6_dwbse"]
-[ext_resource type="PackedScene" uid="uid://h73y82egrg25" path="res://footlocker.tscn" id="7_pkg7o"]
-[ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="10_wse8f"]
+[ext_resource type="MeshLibrary" uid="uid://bsbvrefnav6a2" path="res://dungeon map/tilemap.tres" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://dubs0v7h0efme" path="res://player.tscn" id="2_fj7yv"]
+[ext_resource type="Script" uid="uid://ofwwnhy6q4lc" path="res://camera.gd" id="3_tlwt5"]
 
-[sub_resource type="Environment" id="Environment_tlwt5"]
-ambient_light_color = Color(1, 1, 1, 1)
+[node name="level_zeta" type="Node3D" unique_id=1701357024]
 
-[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_aqk2v"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=348691404]
 
-[sub_resource type="Compositor" id="Compositor_036b0"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=375124232]
+transform = Transform3D(1, 0, 0, 0, 0.46626318, 0.88464606, 0, -0.88464606, 0.46626318, 0, 14.903868, 2.0760698)
 
-[sub_resource type="BoxMesh" id="BoxMesh_fj7yv"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
-albedo_color = Color(1, 0, 1, 1)
-
-[node name="World" type="Node3D" unique_id=1982746927]
-
-[node name="HUD" type="CanvasLayer" parent="." unique_id=2146679516]
-
-[node name="CommonButtonsOverlay" parent="HUD" unique_id=1372241131 instance=ExtResource("1_ioo17")]
-offset_left = 140.0
-offset_top = 70.0
-offset_right = 140.0
-offset_bottom = 70.0
-
-[node name="TimedInteractionProgressBar" parent="HUD" unique_id=135235360 instance=ExtResource("2_ioo17")]
-offset_left = 588.0
-offset_top = 178.0
-offset_right = 844.0
-offset_bottom = 434.0
-scale = Vector2(0.19692981, 0.17035334)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="GuardBasic" parent="." unique_id=110385996 instance=ExtResource("10_wse8f")]
-transform = Transform3D(0.9698167, 0, -0.24383506, 0, 1, 0, 0.24383506, 0, 0.9698167, 1.8412309, 1.3982432, 16.330627)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=433845472]
-environment = SubResource("Environment_tlwt5")
-camera_attributes = SubResource("CameraAttributesPhysical_aqk2v")
-compositor = SubResource("Compositor_036b0")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1050660511]
-transform = Transform3D(1, 0, 0, 0, 0.7744589, 0.6326242, 0, -0.6326242, 0.7744589, 861, 128.49712, -463.59113)
-
-[node name="TrackingCamera" parent="." unique_id=2056178569 node_paths=PackedStringArray("target") instance=ExtResource("2_gbfbk")]
-transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.7071068, -0.6123725, 0.35355335, 14.955902, 20.336689, 21.20147)
-target = NodePath("../Player")
-
-[node name="Camera Rig" type="Node3D" parent="." unique_id=1606680919]
-transform = Transform3D(0.70710677, -0.5, 0.49999994, 0, 0.7071067, 0.70710677, -0.70710677, -0.5, 0.49999994, 15.846455, -3.2216265, 3.8464556)
-
-[node name="CSGMesh3D" type="CSGMesh3D" parent="Camera Rig" unique_id=1805999663]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.014966347, 3.0713444, 0.014966347)
-use_collision = true
-mesh = SubResource("BoxMesh_fj7yv")
-material = SubResource("StandardMaterial3D_tlwt5")
-
-[node name="GridMap" type="GridMap" parent="." unique_id=1521819284]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
-mesh_library = ExtResource("1_gbfbk")
-collision_layer = 2
+[node name="GridMap" type="GridMap" parent="." unique_id=5960635]
+mesh_library = ExtResource("1_f3sb7")
 data = {
-"cells": PackedInt32Array(23, 46, 393236, 0, 0, 1441795, 0, 1, 1441804, 0, 2, 1441798, 2, 2, 1441800, 1, 3, 1441795, 1, 1, 655363, 65535, 2, 1441795, 65534, 2, 1048578, 0, 3, 655363, 65535, 3, 655363, 65535, 4, 655363, 65534, 3, 655369, 65534, 4, 655362, 65535, 5, 655362, 2, 1, 1441793, 0, 4, 655363, 2, 0, 1441793, 1, 0, 1441808, 1, 4, 655363, 2, 4, 655363, 2, 3, 655363, 2, 5, 1441794, 3, 4, 3, 4, 4, 655363, 5, 4, 655363, 1, 7, 1048579, 65535, 7, 1048578, 0, 8, 1048579, 0, 7, 1048579, 1, 8, 1048579, 2, 8, 655376, 2, 7, 2, 2, 9, 1441793, 1, 9, 1048579, 0, 9, 1048579, 65535, 9, 1048577, 65535, 8, 1048577, 1, 10, 655361, 0, 10, 655361, 2, 10, 1441794, 65535, 10, 655362, 3, 3, 2, 3, 5, 655374, 65533, 3, 1441793, 65535, 1, 1048578, 7, 3, 14, 6, 3, 14, 65543, 3, 14, 65542, 3, 14, 65544, 3, 14, 65544, 4, 3, 65545, 4, 3, 65545, 3, 14, 65546, 4, 3, 65546, 3, 14, 6, 4, 10, 65535, 6, 1048590, 0, 6, 1048581, 7, 5, 655374, 6, 5, 655374, 4, 5, 655374, 5, 5, 655374, 5, 3, 14, 4, 3, 14, 65543, 5, 655374, 65544, 5, 655374, 65545, 5, 655374, 65546, 5, 655374, 65547, 5, 655374, 65548, 5, 655362, 65547, 3, 1048578, 65547, 4, 3, 65548, 4, 3, 65548, 3, 1048579, 65549, 5, 1048584, 65549, 4, 3, 65549, 3, 3, 65549, 2, 3, 65549, 0, 3, 65549, 65535, 3, 65548, 0, 5, 65548, 2, 6, 65551, 5, 1048581, 65551, 3, 3, 65551, 2, 3, 65552, 2, 3, 65552, 1, 1441798, 65552, 65535, 655365, 65552, 65534, 655375, 65551, 65534, 3, 65550, 65534, 3, 65550, 65535, 3, 65550, 0, 3, 65550, 1, 3, 65550, 2, 3, 65550, 3, 3, 65550, 4, 1048579, 65551, 1, 3, 65551, 0, 3, 65551, 65535, 3, 65552, 3, 3, 65552, 5, 1048591, 65549, 6, 655374, 65550, 6, 655374, 65551, 6, 655374, 65552, 6, 655374, 65553, 5, 1441806, 65553, 4, 1441806, 65553, 1, 1441806, 65553, 0, 1441806, 65553, 65535, 1441806, 65553, 65534, 1441806, 65552, 65533, 14, 65551, 65533, 14, 65550, 65533, 14, 65549, 65533, 14, 65548, 65533, 14, 65548, 65534, 15, 65549, 65534, 3, 65547, 2, 1048590, 65547, 1, 1048590, 65547, 0, 1048590, 65547, 65534, 1048590, 8, 5, 655374, 65547, 65535, 1048590, 65553, 3, 1048579, 65553, 2, 1048579, 65554, 2, 1048579, 65554, 3, 1048579, 65554, 4, 1048579, 65554, 1, 1048579, 65551, 4, 1048579, 65552, 4, 1048579, 65549, 1, 3, 65535, 0, 1048590, 0, 65535, 14, 1, 65535, 14, 2, 65535, 14, 65552, 0, 1441795, 65550, 5, 3, 65548, 1, 5, 65548, 65535, 3, 7, 4, 13, 65543, 4, 3, 1, 5, 1048579, 0, 5, 1048579, 1, 6, 1048583)
+"cells": PackedInt32Array(65528, 65523, 655381, 65534, 65534, 2, 65534, 65535, 1441807, 65535, 65535, 1441802, 0, 65535, 1441808, 65535, 65532, 17, 0, 65532, 655368, 0, 65531, 655369, 65535, 65531, 24, 65534, 65531, 655363, 65534, 65532, 655384, 65534, 65533, 1048577, 0, 65534, 655365, 1, 65534, 655360, 65535, 65534, 655365, 0, 65533, 1048582, 65535, 65533, 1048581, 1, 65531, 1048579, 1, 65532, 1048579, 131071, 65531, 655363, 131070, 65531, 655363, 131070, 65532, 1048579, 131070, 65533, 1048579, 131070, 65534, 1048579, 131070, 65535, 1048579, 65536, 65530, 7, 65536, 65529, 7, 65536, 65528, 7, 65536, 65527, 7, 65536, 65526, 7, 65536, 65525, 7, 65536, 65524, 7, 65536, 65531, 1048579)
 }
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
-[node name="Player" parent="." unique_id=1975686271 instance=ExtResource("5_036b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, 3)
-collision_mask = 3
+[node name="Player" parent="." unique_id=1975686271 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42449188, 1.1000004, -3.2170794)
 
-[node name="interactables" type="Node3D" parent="." unique_id=30909059]
-
-[node name="gate" parent="interactables" unique_id=1633410963 instance=ExtResource("6_dwbse")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 1, 5)
-speed_open = 1.0
-prompt_message = "Lockpick ?"
-held = true
-
-[node name="jail_gate4" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="0" unique_id=712870746]
-layers = 1
-
-[node name="jail_gate5" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="1" unique_id=1532621056]
-layers = 1
-
-[node name="jail_gate6" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="2" unique_id=1816811374]
-layers = 1
-
-[node name="jail_gate7" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="3" unique_id=2061269979]
-layers = 1
-
-[node name="jail_gate12" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="4" unique_id=501480160]
-layers = 1
-
-[node name="jail_gate13" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="5" unique_id=1035238223]
-layers = 1
-
-[node name="jail_gate14" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="6" unique_id=12574716]
-layers = 1
-
-[node name="jail_gate16" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="7" unique_id=1942287031]
-layers = 1
-
-[node name="jail_gate17" parent="interactables/gate/jail_gate/gate/gate" parent_id_path=PackedInt32Array(1633410963, 653716381) index="8" unique_id=923133561]
-layers = 1
-
-[node name="CollisionShape3D" parent="interactables/gate" index="1" unique_id=1282955826 groups=["door"]]
-
-[node name="box" parent="interactables" unique_id=1812976032 instance=ExtResource("7_pkg7o")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.691978, 1.2162956, 1)
-speed_open = 1.0
-prompt_message = "open "
-
-[node name="CollisionShape3D" parent="interactables/box" index="2" unique_id=1257132419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41556823, -0.038859844)
-
-[editable path="Player"]
-[editable path="interactables/gate"]
-[editable path="interactables/box"]
+[node name="TrackingCamera" type="Camera3D" parent="." unique_id=1142208357 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9285483, 6.0569344, -5.398178)
+script = ExtResource("3_tlwt5")
+target = NodePath("../Player")
+metadata/_custom_type_script = "uid://ofwwnhy6q4lc"

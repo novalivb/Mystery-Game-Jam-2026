@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dhioesr61ii8n"]
+
+[ext_resource type="Material" uid="uid://dshuc0by37vok" path="res://dungeon map/textures/wall_texture.tres" id="1_aw1ip"]
+[ext_resource type="Material" uid="uid://cwox6xm41tt7p" path="res://dungeon map/textures/FLOOR_TEXTURE.tres" id="2_o6kly"]
+[ext_resource type="Material" uid="uid://bkiookv2vom7i" path="res://dungeon map/textures/bars.tres" id="3_oajyy"]
+[ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="4_nbice"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_msp2c"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wf0bv"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_ylkih"]
+size = Vector3(2, 2, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mt35o"]
+size = Vector3(0.7, 0.5, 0.3)
+
+[node name="barred_window6" type="Node3D" unique_id=1239129206]
+
+[node name="barred_window2" type="CSGMesh3D" parent="." unique_id=444305534]
+use_collision = true
+mesh = SubResource("BoxMesh_msp2c")
+material = ExtResource("2_o6kly")
+
+[node name="barred_window3" type="CSGMesh3D" parent="barred_window2" unique_id=1212345872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22875787, 1.4000112, -1)
+mesh = SubResource("CylinderMesh_wf0bv")
+material = ExtResource("3_oajyy")
+
+[node name="barred_window4" type="CSGMesh3D" parent="barred_window2" unique_id=1579278943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0021119565, 1.4000112, -1)
+mesh = SubResource("CylinderMesh_wf0bv")
+material = ExtResource("3_oajyy")
+
+[node name="barred_window5" type="CSGMesh3D" parent="barred_window2" unique_id=1239497930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23120101, 1.4000112, -1)
+mesh = SubResource("CylinderMesh_wf0bv")
+material = ExtResource("3_oajyy")
+
+[node name="barred_window" type="CSGMesh3D" parent="barred_window2" unique_id=264019149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+use_collision = true
+mesh = SubResource("BoxMesh_ylkih")
+material = ExtResource("1_aw1ip")
+
+[node name="barred_window2" type="CSGMesh3D" parent="barred_window2/barred_window" unique_id=679670129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40468228, 0)
+operation = 2
+mesh = SubResource("BoxMesh_mt35o")
+material = ExtResource("4_nbice")

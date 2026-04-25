@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b6w2ajbnlk2jx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h3n6g"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rc5iy"]
+top_radius = 0.4
+height = 0.25
+radial_segments = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fb6os"]
+top_radius = 0.35
+bottom_radius = 0.25
+height = 0.25
+radial_segments = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nn8au"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 1.5
+radial_segments = 10
+
+[node name="pillar" type="CSGMesh3D" unique_id=1271549354]
+mesh = SubResource("BoxMesh_h3n6g")
+
+[node name="pillar2" type="CSGMesh3D" parent="." unique_id=232339652]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.2182768, 0)
+mesh = SubResource("CylinderMesh_rc5iy")
+
+[node name="pillar3" type="CSGMesh3D" parent="." unique_id=729357179]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 1.8988967, 0)
+mesh = SubResource("CylinderMesh_fb6os")
+
+[node name="pillar4" type="CSGMesh3D" parent="." unique_id=307673480]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 1.0844512, 0)
+mesh = SubResource("CylinderMesh_nn8au")

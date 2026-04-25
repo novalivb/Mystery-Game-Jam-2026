@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dcphuedstk3af"]
+
+[ext_resource type="Material" uid="uid://cwox6xm41tt7p" path="res://dungeon map/textures/FLOOR_TEXTURE.tres" id="1_ro6qi"]
+[ext_resource type="Material" uid="uid://bkiookv2vom7i" path="res://dungeon map/textures/bars.tres" id="2_ivho3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tvxkc"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ro6qi"]
+top_radius = 0.05
+bottom_radius = 0.05
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_7b3qi"]
+size = Vector3(0.2, 0.1, 2)
+
+[node name="jail_bars" type="CSGMesh3D" unique_id=478512304]
+use_collision = true
+mesh = SubResource("BoxMesh_tvxkc")
+material = ExtResource("1_ro6qi")
+
+[node name="jail_bars2" type="CSGMesh3D" parent="." unique_id=2103943045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0023448, 1, -0.9)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_ivho3")
+
+[node name="jail_bars3" type="CSGMesh3D" parent="." unique_id=636987837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0023448, 1, 0)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_ivho3")
+
+[node name="jail_bars4" type="CSGMesh3D" parent="." unique_id=338534918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0023448, 1, 0.9)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_ivho3")
+
+[node name="jail_bars5" type="CSGMesh3D" parent="." unique_id=1710956211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0023448, 1, 0.5)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_ivho3")
+
+[node name="jail_bars6" type="CSGMesh3D" parent="." unique_id=19108296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0023448, 1, -0.5)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("2_ivho3")
+
+[node name="jail_bars7" type="CSGMesh3D" parent="." unique_id=1763021982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0023448, 2, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_7b3qi")
+material = ExtResource("2_ivho3")
