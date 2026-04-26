@@ -2,14 +2,14 @@ class_name Player extends CharacterBody3D
 
 #interation list
 var i_list : Array
-const SPEED = 5.0
+const SPEED = 2.0
 const JUMP_VELOCITY = 4.5
 @onready var body = $body2/body
 @onready var prompt = %Prompt
 @onready var action_timer = HUD.interactionBar
 
 func _ready():
-	if not action_timer: return
+	AudioManager.enemyNearbyMusic.play()
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -84,3 +84,11 @@ func sort_distance(a, b):
 	if c < d:
 		return true
 	return false
+
+
+func _on_enemy_tracker_enemy_distance_changed(distance: float) -> void:
+	if distance == -1:
+		AudioManager.set_enemy_nearby_volume(0)
+		return
+		
+	AudioManager.set_enemy_nearby_volume(1 - (distance / 10.5))

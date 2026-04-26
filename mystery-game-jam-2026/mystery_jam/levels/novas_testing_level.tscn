@@ -55,14 +55,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4053645, -0.8778621, 3.962
 transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.7071068, -0.6123725, 0.35355335, -8.241024, 125.050156, 24.894379)
 
 [node name="GuardBasic" parent="." unique_id=110385996 instance=ExtResource("4_s23ke")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.627956, 0, -18.848185)
 
 [node name="FollowPathBehavior" parent="GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("6_b4e73")]
 path = NodePath("../../GuardPath")
 guard = NodePath("..")
 
 [node name="GuardPath" parent="." unique_id=1263143409 instance=ExtResource("7_fqu5b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.370736, -0.89999986, -3.0130212)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.046734, -0.89999986, -14.468108)
 curve = SubResource("Curve3D_b4e73")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1362581617]

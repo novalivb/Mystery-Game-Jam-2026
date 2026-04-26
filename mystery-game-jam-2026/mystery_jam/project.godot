@@ -15,6 +15,10 @@ run/main_scene="uid://c78sjn87knnwu"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://b16hx6ocmdsui"
+
 [autoload]
 
 AudioManager="*uid://brlue78bjho7h"

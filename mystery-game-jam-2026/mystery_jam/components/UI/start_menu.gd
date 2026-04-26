@@ -34,3 +34,7 @@ func _on_exported_scene_button_pressed() -> void:
 		SceneManager.load_scene(sceneCollection[sceneCollectionSpinbox.value])
 		
 		AudioManager.bgMusic.stop()
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
