@@ -15,21 +15,25 @@ signal targetTimeout(target)
 var target : Node3D
 var canSeeTarget : bool = false
 var timeDetected : float = 0
-var targetTimedOut : bool = false
+var timeOutOfSight : float = 0
+var targetCaught : bool = false
 
 const MAX_TIME_DETECTED : float = 5
 
 func _physics_process(delta: float) -> void:
 	if target:
-		if not canSeeTarget:
-			timeDetected = 0
-			set_target_spotted(check_target_sight())
+		set_target_spotted(check_target_sight())
 		
-		if canSeeTarget and not targetTimedOut:
+		if canSeeTarget and not targetCaught:
 			timeDetected += delta
 			if timeDetected >= MAX_TIME_DETECTED:
-				timeout_target()
+				catch_target()
 			lerp_point_at(target.global_transform.origin, delta)
+		
+		if not canSeeTarget:
+			timeDetected = 0
+		
+		
 		
 
 func check_target_sight():
@@ -60,7 +64,7 @@ func _on_refocus_timer_timeout() -> void:
 	pass # Replace with function body.
 	
 func spot_target():
-	emoteDespawnTimer.stop()
+	emoteDespawnTimer.start()
 	detectedTarget.emit(target)
 	if emoteMarker.get_children().size() == 0:
 		Emote.spawn_emote(
@@ -74,8 +78,8 @@ func lose_target():
 	set_target_spotted(false)
 	target = null
 	
-func timeout_target():
-	targetTimedOut = true
+func catch_target():
+	targetCaught = true
 	targetTimeout.emit(target)
 	kill_emotes()
 	await emoteMarker.get_child(0).tree_exited
