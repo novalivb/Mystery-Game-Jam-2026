@@ -26,4 +26,10 @@ func _opened():
 	playback.play("gate_open", 0 , speed_open)
 
 func connect_signals():
+	if action_timer.filled.is_connected(_opened): return
+	
 	action_timer.filled.connect(_opened, CONNECT_ONE_SHOT)
+	action_timer.drained.connect(_disconnect, CONNECT_ONE_SHOT)
+	
+func _disconnect():
+	action_timer.filled.disconnect(_opened)
