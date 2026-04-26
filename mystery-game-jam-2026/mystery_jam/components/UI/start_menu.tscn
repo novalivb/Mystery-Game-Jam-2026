@@ -101,4 +101,5 @@ text = "Team Name"
 horizontal_alignment = 2
 
 [connection signal="drained" from="ScreenEdge/HBoxContainer/CenterContainer/CircleTimer" to="." method="_on_circle_timer_drained"]
+[connection signal="filled" from="ScreenEdge/HBoxContainer/CenterContainer/CircleTimer" to="." method="_on_circle_timer_filled"]
 [connection signal="pressed" from="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer/ExportedSceneButton" to="." method="_on_exported_scene_button_pressed"]

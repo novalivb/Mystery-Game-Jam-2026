@@ -14,4 +14,4 @@ func _on_id_pressed(id: int) -> void:
 	#if level:
 		#LoadingScreen.load(levelPath)
 	SceneManager.load_scene(levelPath)
-	
+	AudioManager.bgMusic.stop()
