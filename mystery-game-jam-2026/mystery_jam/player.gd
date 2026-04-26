@@ -6,11 +6,11 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 @onready var body = $body2/body
 @onready var prompt = %Prompt
-@onready var action_timer = $"../HUD/TimedInteractionProgressBar"
+@onready var action_timer = HUD.interactionBar
 
 func _ready():
 	if not action_timer: return
-	action_timer.hide()
+	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -51,15 +51,17 @@ func _physics_process(delta: float) -> void:
 				if !i.is_in_group("interactable"):
 					i = find_root(i)
 				if i != null:
-					prompt.text = i.prompt_message
-					if i.held:
-						if Input.is_action_pressed("interact"):
-							i.interact()
-						if Input.is_action_just_released("interact"):
-							action_timer.reverse_direction()
-					if !i.held:
+					if i.is_in_group("interactable"):
+						prompt.text = i.prompt_message
+						#if i.held:
 						if Input.is_action_just_pressed("interact"):
 							i.interact()
+							action_timer.reverse = false
+						if Input.is_action_just_released("interact"):
+							action_timer.reverse = true
+						#if !i.held:
+							#if Input.is_action_just_pressed("interact"):
+								#i.interact()
 func find_root(node):
 	while node != null:
 		if node.is_in_group("interactable"):

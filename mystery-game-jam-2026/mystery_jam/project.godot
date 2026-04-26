@@ -22,6 +22,7 @@ Global="*uid://do8ugeh08wku1"
 LoadingScreen="*uid://bwa6ly403wgao"
 SceneManager="*uid://bg8uveltdyllh"
 Emote="*uid://po7mkcnt6van"
+HUD="*uid://crjq5erslsd4s"
 
 [display]
 

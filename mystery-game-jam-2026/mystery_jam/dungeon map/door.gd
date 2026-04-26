@@ -1,20 +1,29 @@
 extends Interactable
 @onready var playback : AnimationPlayer = $AnimationPlayer
-@onready var action_timer = $"../../HUD/TimedInteractionProgressBar"
+@onready var action_timer : TimedCircularProgressBar = HUD.interactionBar
 @onready var open := false
-@export var locked : bool = true
-@export var speed_open : float
+@export var locked := true
+@export var speed_open : float = 1
+
+func _ready() -> void:
+	pass
 
 func interact():
 	if locked:
 		unlock()
+
+
 func unlock():
 	if not action_timer: return
+	connect_signals()
 	action_timer.show()
 	action_timer.activate()
-	await action_timer.filled
+
+func _opened():
 	action_timer.hide()
-	locked = !locked
-	open = !open
+	locked = false
+	open = true
 	playback.play("gate_open", 0 , speed_open)
-	
+
+func connect_signals():
+	action_timer.filled.connect(_opened, CONNECT_ONE_SHOT)
