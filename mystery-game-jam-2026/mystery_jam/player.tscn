@@ -33,6 +33,7 @@ shape = SubResource("ConvexPolygonShape3D_036b0")
 [node name="body2" type="Node3D" parent="." unique_id=2012067941]
 
 [node name="body" type="MeshInstance3D" parent="body2" unique_id=192815294]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_pkg7o")
 
