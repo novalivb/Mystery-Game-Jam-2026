@@ -2,7 +2,7 @@ class_name Player extends CharacterBody3D
 
 #interation list
 var i_list : Array
-const SPEED = 2.0
+var SPEED = 2.0
 const JUMP_VELOCITY = 4.5
 @onready var body = $body2/body
 @onready var prompt = %Prompt
@@ -19,6 +19,13 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+	
+	# Handle sprint.
+	if Input.is_action_pressed("sprint") and is_on_floor():
+		SPEED = 3
+	if Input.is_action_just_released("sprint"):
+		SPEED = 2
+
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.

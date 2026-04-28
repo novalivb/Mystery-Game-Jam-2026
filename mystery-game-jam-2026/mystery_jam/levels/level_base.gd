@@ -21,3 +21,5 @@ func _ready() -> void:
 			
 	if playerSpawnPoint:
 		player.global_transform = playerSpawnPoint.global_transform
+
+	

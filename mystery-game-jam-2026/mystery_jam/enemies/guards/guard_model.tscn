@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://brscushsvou5n"]
 
 [ext_resource type="Texture2D" uid="uid://cmh2cqeothhn0" path="res://icon.svg" id="1_wu7r5"]
-[ext_resource type="Texture2D" uid="uid://cxa5w7mlpawks" path="res://dungeon map/textures/.png" id="2_asx8f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v71do"]
 albedo_texture = ExtResource("1_wu7r5")
@@ -34,7 +33,6 @@ height = 0.15
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6k2wf"]
 albedo_color = Color(1, 0, 0, 1)
-albedo_texture = ExtResource("2_asx8f")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_u5f1n"]
 material = SubResource("StandardMaterial3D_6k2wf")
