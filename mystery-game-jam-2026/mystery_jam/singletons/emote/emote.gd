@@ -10,13 +10,13 @@ var exit_queue : Dictionary[Node, float] = {}
 ## The sprite will stay in the tree until despawnDelay seconds pass, or never, if despawnDelay is -1.
 ## It will then have to be freed by something else.
 ## You can also pass a modulate to apply to the sprite.
-func spawn_emote(emoteName : String, referenceNode : Node3D, despawnDelay : float = 0.0, modulate_ : Color = Color(1.0, 1.0, 1.0, 1.0)):
+func spawn_emote(emoteName : String, referenceNode : Node3D, despawnDelay : float = 0.0, initialModulate : Color = Color(1.0, 1.0, 1.0, 1.0)):
 	if not emoteLibrary.has(emoteName): return
 	
 	var new_emote = AnimatedSprite3D.new()
 	referenceNode.add_child(new_emote)
 	new_emote.sprite_frames = emoteLibrary[emoteName]
-	new_emote.modulate = modulate_
+	new_emote.modulate = initialModulate
 	new_emote.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	new_emote.global_position = referenceNode.global_position
 	new_emote.render_priority = 10

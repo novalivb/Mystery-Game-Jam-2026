@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bm5t53kxi6dbu" path="res://dungeon map/Tiles_scene/jail_gate.tscn" id="5_jklc8"]
 [ext_resource type="MeshLibrary" uid="uid://bsbvrefnav6a2" path="res://dungeon map/tilemap.tres" id="6_5fy7m"]
 [ext_resource type="PackedScene" uid="uid://dsbtxcbq4q7x6" path="res://enemies/guards/behaviors/guard_path.tscn" id="7_fgccm"]
+[ext_resource type="PackedScene" uid="uid://t2v05j5jenmt" path="res://levels/useful-objects/level_end_trigger.tscn" id="8_a1gvy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iqts5"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -22,9 +23,6 @@ ambient_light_color = Color(1, 1, 1, 1)
 tonemap_mode = 2
 glow_enabled = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_lmwtp"]
-size = Vector3(1.9002686, 1, 4.0114746)
-
 [sub_resource type="Curve3D" id="Curve3D_lmwtp"]
 closed = true
 _data = {
@@ -32,6 +30,9 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 9
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rmflk"]
+radius = 1.565
 
 [node name="level 1" type="Node3D" unique_id=964185030]
 script = ExtResource("1_0cyxu")
@@ -55,12 +56,6 @@ transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 3)
 prompt_message = "open"
 
-[node name="end" type="Area3D" parent="Interactables" unique_id=1522623568]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/end" unique_id=476004329]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.059849, 0, 2.346565)
-shape = SubResource("BoxShape3D_lmwtp")
-
 [node name="GridMap" type="GridMap" parent="." unique_id=698610124]
 mesh_library = ExtResource("6_5fy7m")
 collision_layer = 2
@@ -82,8 +77,13 @@ collision_layer = 5
 path = NodePath("../../GuardPath")
 guard = NodePath("..")
 
-[connection signal="body_entered" from="Interactables/end" to="." method="end_game"]
-[connection signal="body_shape_entered" from="Interactables/end" to="." method="end_game"]
+[node name="LevelEndTrigger" parent="." unique_id=1886029501 instance=ExtResource("8_a1gvy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.679396, 0, 1.5034924)
+levelPathOrUID = &"uid://73t277e27ygs"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelEndTrigger" unique_id=1724675969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6311865, 0, 0.7692654)
+shape = SubResource("CylinderShape3D_rmflk")
 
 [editable path="Interactables/gate"]
 [editable path="GuardBasic"]

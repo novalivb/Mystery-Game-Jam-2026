@@ -3,7 +3,7 @@ class_name Player extends CharacterBody3D
 #interation list
 var i_list : Array
 const SPEED = 2.0 ## default speed value
-var sprint_apeed_mult : float = 1 ## multiplied with speed value, boosted when sprinting
+var sprint_speed_mult : float = 1 ## multiplied with speed value, boosted when sprinting
 const JUMP_VELOCITY = 4.5 ## default jump velocity value
 @onready var body = %body
 @onready var prompt = %Prompt
@@ -23,9 +23,9 @@ func _physics_process(delta: float) -> void:
 	
 	# Handle sprint.
 	if Input.is_action_pressed("sprint") and is_on_floor():
-		sprint_apeed_mult = 1.5
+		sprint_speed_mult = 1.5
 	if Input.is_action_just_released("sprint"):
-		sprint_apeed_mult = 1
+		sprint_speed_mult = 1
 
 
 	# Get the input direction and handle the movement/deceleration.
@@ -33,8 +33,8 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
-		velocity.x = direction.x * SPEED * sprint_apeed_mult
-		velocity.z = direction.z * SPEED * sprint_apeed_mult
+		velocity.x = direction.x * SPEED * sprint_speed_mult
+		velocity.z = direction.z * SPEED * sprint_speed_mult
 		
 		var tempVector = to_global(Vector3(velocity.x, body.position.y, velocity.z))
 		body.look_at(tempVector)
@@ -99,4 +99,6 @@ func _on_enemy_tracker_enemy_distance_changed(distance: float) -> void:
 		AudioManager.set_enemy_nearby_volume(0)
 		return
 		
-	AudioManager.set_enemy_nearby_volume(1 - (distance / 10.5))
+	var volume = clampf(1 - (distance / 10), 0, 1)
+	
+	AudioManager.set_enemy_nearby_volume(volume)

@@ -40,6 +40,7 @@ folder_colors={
 "res://debug-tools/": "gray",
 "res://enemies/": "red",
 "res://levels/": "green",
+"res://levels/useful-objects/": "yellow",
 "res://main/": "gray",
 "res://resources/": "pink",
 "res://singletons/": "gray"
