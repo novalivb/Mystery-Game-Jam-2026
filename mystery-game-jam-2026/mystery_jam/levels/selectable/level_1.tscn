@@ -44,6 +44,16 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1720275635]
 environment = SubResource("Environment_2nkx4")
 
+[node name="Enemies" type="Node3D" parent="." unique_id=841196494]
+
+[node name="GuardBasic" parent="Enemies" unique_id=110385996 instance=ExtResource("3_rmflk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8701763, -0.8999996, 2.8301907)
+collision_layer = 5
+
+[node name="FollowPathBehavior" parent="Enemies/GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("4_qnhbr")]
+path = NodePath("../../../GuardPath")
+guard = NodePath("..")
+
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=225163738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4053645, -0.8778621, -16.037008)
 
@@ -69,14 +79,6 @@ metadata/_editor_floor_ = Vector3(0, -1, 0)
 transform = Transform3D(-0.9999924, 0, 0.0039094905, 0, 1, 0, -0.0039094905, 0, -0.9999924, 3.8438787, -0.88193846, 5.122103)
 curve = SubResource("Curve3D_lmwtp")
 
-[node name="GuardBasic" parent="." unique_id=110385996 instance=ExtResource("3_rmflk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8701763, -0.8999996, 2.8301907)
-collision_layer = 5
-
-[node name="FollowPathBehavior" parent="GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("4_qnhbr")]
-path = NodePath("../../GuardPath")
-guard = NodePath("..")
-
 [node name="LevelEndTrigger" parent="." unique_id=1886029501 instance=ExtResource("8_a1gvy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.679396, 0, 1.5034924)
 levelPathOrUID = &"uid://73t277e27ygs"
@@ -85,5 +87,5 @@ levelPathOrUID = &"uid://73t277e27ygs"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6311865, 0, 0.7692654)
 shape = SubResource("CylinderShape3D_rmflk")
 
+[editable path="Enemies/GuardBasic"]
 [editable path="Interactables/gate"]
-[editable path="GuardBasic"]

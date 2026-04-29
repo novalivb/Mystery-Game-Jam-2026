@@ -12,6 +12,8 @@ signal targetTimeout(target)
 @onready var refocusTimer : Timer = $RefocusTimer
 @onready var sightCheck : RayCast3D = $DetectionArea/SightCheck
 
+var active := true
+
 var target : Node3D
 var canSeeTarget : bool = false
 var timeDetected : float = 0
@@ -21,7 +23,7 @@ var targetCaught : bool = false
 const MAX_TIME_DETECTED : float = 5
 
 func _physics_process(delta: float) -> void:
-	if target:
+	if target and active:
 		set_target_spotted(check_target_sight())
 		
 		if canSeeTarget and not targetCaught:
@@ -79,17 +81,19 @@ func lose_target():
 	target = null
 	
 func catch_target():
+	active = false
 	targetCaught = true
-	targetTimeout.emit(target)
 	kill_emotes()
 	await emoteMarker.get_child(0).tree_exited
 	Emote.spawn_emote(
-		"exclaimation_appear",
+		"exclaimation",
 		emoteMarker,
 		-1,
-		Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1), 1.0))
-	await get_tree().create_timer(2).timeout
-	get_tree().quit()
+		Color(1.0, 0.0, 0.0, 1.0)
+	)
+	
+	targetTimeout.emit(target)
+	
 
 func kill_emotes():
 	for child in emoteMarker.get_children():

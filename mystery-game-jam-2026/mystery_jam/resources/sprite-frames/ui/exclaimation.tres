@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cr0tbtp8y2dtg"]
+
+[ext_resource type="Texture2D" uid="uid://djqmohkmj3cc5" path="res://assets/UI/exclamation_appears.png" id="1_7o3hl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxyjc"]
+atlas = ExtResource("1_7o3hl")
+region = Rect2(768, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxyjc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
