@@ -90,6 +90,9 @@ text = "TEST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=731967801]
+unique_name_in_owner = true
+
 [connection signal="body_entered" from="EnemyTracker" to="EnemyTracker" method="_on_body_entered"]
 [connection signal="body_exited" from="EnemyTracker" to="EnemyTracker" method="_on_body_exited"]
 [connection signal="enemy_distance_changed" from="EnemyTracker" to="." method="_on_enemy_tracker_enemy_distance_changed"]

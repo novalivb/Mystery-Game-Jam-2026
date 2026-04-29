@@ -9,10 +9,12 @@ var camera : Camera3D
 
 @onready var body = %body
 @onready var prompt = %Prompt
+@onready var listener : AudioListener3D = %AudioListener3D
 @onready var action_timer = HUD.interactionBar
 
 func _ready():
 	AudioManager.enemyNearbyMusic.play()
+	listener.make_current()
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

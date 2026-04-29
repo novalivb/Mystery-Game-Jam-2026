@@ -1,5 +1,6 @@
 extends Interactable
 @onready var playback : AnimationPlayer = $AnimationPlayer
+@onready var openSFX : AudioStreamPlayer3D = $GateOpenSFX
 @onready var action_timer : TimedCircularProgressBar = HUD.interactionBar
 @onready var open := false
 @export var locked := true
@@ -20,10 +21,12 @@ func unlock():
 	action_timer.activate()
 
 func _opened():
+	openSFX.play(0.3)
 	action_timer.hide()
 	locked = false
 	open = true
 	playback.play("gate_open", 0 , speed_open)
+	
 
 func connect_signals():
 	if action_timer.filled.is_connected(_opened): return

@@ -4,6 +4,7 @@
 [ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="2_lwgm5"]
 [ext_resource type="Material" uid="uid://fjvfu243math" path="res://dungeon map/textures/brass.tres" id="4_4sj8v"]
 [ext_resource type="Script" uid="uid://caqeg0757k6wa" path="res://dungeon map/door.gd" id="4_e68yx"]
+[ext_resource type="AudioStream" uid="uid://cuuneqvdd2qpv" path="res://assets/SFX/freesound_community-gate-latch-90988.mp3" id="5_3me5f"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_tvxkc"]
 size = Vector3(2, 0.2, 2)
@@ -316,3 +317,6 @@ transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 1
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D/StaticBody3D" unique_id=1995380412]
 shape = SubResource("ConvexPolygonShape3D_08n22")
+
+[node name="GateOpenSFX" type="AudioStreamPlayer3D" parent="." unique_id=1276320294]
+stream = ExtResource("5_3me5f")
