@@ -8,6 +8,8 @@ class_name Level extends Node3D
 @onready var playerSpawnPoint : Marker3D = $SpawnPoint
 @onready var enemies : Node3D = $Enemies
 
+var currentScenario = 0
+
 func _ready() -> void:
 	AudioManager.bgMusic.stop()
 	if music:
@@ -47,3 +49,19 @@ func _on_guard_target_timeout(_target):
 	AudioManager.bgMusic.stop()
 	await get_tree().create_timer(2).timeout
 	get_tree().quit()
+
+
+## Add 1 to scenario count, and then call the scenario
+func advance_scenario():
+	currentScenario += 1
+	currentScenario = clamp(currentScenario, 0, 3)
+	Callable(self, "setup_scenario_%d" %currentScenario).call()
+
+func setup_scenario_1():
+	pass
+
+func setup_scenario_2():
+	pass
+
+func setup_scenario_3():
+	pass

@@ -17,18 +17,27 @@ var active := true
 var target : Node3D
 var canSeeTarget : bool = false
 var timeDetected : float = 0
-var timeOutOfSight : float = 0
+#var timeOutOfSight : float = 0
 var targetCaught : bool = false
 
+var guardAwarenessPenalty : float = 0 ## applied to MAX TIME DETECTED while the interaction bar is active or the player is too close
+
+const AWARENESS_DISTANCE_THRESHOLD : float = 3
 const MAX_TIME_DETECTED : float = 5
 
 func _physics_process(delta: float) -> void:
 	if target and active:
+		if target_in_awareness_range() or HUD.interactionBar.active:
+			guardAwarenessPenalty = 3
+		else: guardAwarenessPenalty = 0
+		
+		
+		
 		set_target_spotted(check_target_sight())
 		
 		if canSeeTarget and not targetCaught:
 			timeDetected += delta
-			if timeDetected >= MAX_TIME_DETECTED:
+			if timeDetected >= MAX_TIME_DETECTED - guardAwarenessPenalty:
 				catch_target()
 			lerp_point_at(target.global_transform.origin, delta)
 		
@@ -36,7 +45,9 @@ func _physics_process(delta: float) -> void:
 			timeDetected = 0
 		
 		
-		
+
+func target_in_awareness_range():
+	return target.global_position.distance_squared_to(global_position) < pow(AWARENESS_DISTANCE_THRESHOLD, 2)
 
 func check_target_sight():
 	sightCheck.target_position = sightCheck.to_local(target.global_transform.origin + Vector3(0, 1, 0))
