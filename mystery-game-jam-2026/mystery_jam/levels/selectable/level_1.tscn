@@ -27,10 +27,10 @@ glow_enabled = true
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_rmflk"]
 radius = 1.565
 
-[sub_resource type="Curve3D" id="Curve3D_lmwtp"]
+[sub_resource type="Curve3D" id="Curve3D_qnhbr"]
 closed = true
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.2418866, 0.9100616, 4.325459, 0, 0, 0, 0, 0, 0, 0.87096405, 1.3416286, 12.103964, 0, 0, 0, 0, 0, 0, 0.7962549, 1.2567077, 16.224552, 0, 0, 0, 0, 0, 0, 0.8863542, 1.2567077, 19.987234, 0, 0, 0, 0, 0, 0, -0.8460481, 0.39334726, 21.251488, 0, 0, 0, 0, 0, 0, -0.8599012, 0.4499612, 15.845895, 0, 0, 0, 0, 0, 0, -0.8506539, 0.5065751, 11.405093, 0, 0, 0, 0, 0, 0, -1.2707517, 0.35088682, 7.135462, 0, 0, 0, 0, 0, 0, -1.2177439, 0.7172904, 1.5766871, 0, 0, 0, 0, 0, 0, 1.0786309, 1.1349937, 2.1217058),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 1.242, 0, 4.325, 0, 0, 0, 0, 0, 0, 0.871, 0, 12.104, 0, 0, 0, 0, 0, 0, 0.796, 0, 16.225, 0, 0, 0, 0, 0, 0, 0.886, 0, 19.987, 0, 0, 0, 0, 0, 0, -0.846, 0, 21.251, 0, 0, 0, 0, 0, 0, -0.86, 0, 15.846, 0, 0, 0, 0, 0, 0, -0.851, 0, 11.405, 0, 0, 0, 0, 0, 0, -1.271, 0, 7.135, 0, 0, 0, 0, 0, 0, -1.218, 0, 1.577, 0, 0, 0, 0, 0, 0, 1.079, 0, 2.122),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 10
@@ -48,8 +48,7 @@ environment = SubResource("Environment_2nkx4")
 [node name="Enemies" type="Node3D" parent="." unique_id=841196494]
 
 [node name="GuardBasic" parent="Enemies" unique_id=110385996 instance=ExtResource("3_rmflk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8701763, -0.8999996, 2.8301907)
-collision_layer = 5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4197984, 0, 15.106098)
 
 [node name="FollowPathBehavior" parent="Enemies/GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("4_qnhbr")]
 path = NodePath("../../../GuardPath")
@@ -121,10 +120,9 @@ data = {
 metadata/_editor_floor_ = Vector3(0, -1, 0)
 
 [node name="GuardPath" parent="." unique_id=1263143409 instance=ExtResource("7_fgccm")]
-transform = Transform3D(0.9999924, 8.742278e-08, -0.0039094905, 8.742211e-08, -1, -3.4177852e-10, -0.0039094905, 0, -0.9999924, 4.61689, 0.74380636, 5.122103)
-curve = SubResource("Curve3D_lmwtp")
+transform = Transform3D(-0.9999939, 0, -0.003490592, 0, 1, 0, 0.003490592, 0, -0.9999939, 3.8914948, -0.8796464, 4.9023004)
+curve = SubResource("Curve3D_qnhbr")
 
-[editable path="Enemies/GuardBasic"]
 [editable path="Interactables/exit"]
 [editable path="Interactables/cell_door"]
 [editable path="Interactables/cell_door2"]
