@@ -4,12 +4,23 @@ extends Interactable
 @onready var open := false
 @export var locked := true
 @export var speed_open : float = 1
-
+@export var need_key : bool
+@export var key_id : int = 69
 func _ready() -> void:
 	pass
 
 func interact():
 	if locked:
+		if need_key:
+			if Inven.inventory and Inven.inventory.size() != 0:
+				for item in Inven.inventory:
+					if Inven.inventory[item] == key_id:
+						_opened()
+			else:
+				prompt_message = "Key needed"
+		else:
+			unlock()
+	else:	
 		unlock()
 
 

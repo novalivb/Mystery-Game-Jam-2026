@@ -13,7 +13,8 @@ var camera : Camera3D
 
 func _ready():
 	AudioManager.enemyNearbyMusic.play()
-	
+	$"/root/Global".register_player(self)
+	print(Global.Player)
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -22,8 +23,8 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-	
-	# Handle sprint.
+		Inven.add_item("res://resources/items/Key.tres")
+	# Handle sprint. 
 	if Input.is_action_pressed("sprint") and is_on_floor():
 		sprint_speed_mult = 1.5
 	if Input.is_action_just_released("sprint"):

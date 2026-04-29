@@ -13,14 +13,15 @@ func interact():
 	if locked == false:
 		if open == false:
 			playback.play("box_open", 0 , speed_open)
-			open = !open
+			open = true
 			return
 		if open == true:
 			playback.play("box_open", 0, -speed_open, true)
-			open = !open
+			open = false
 			return
 	if locked == true:
 			locked = false
 			playback.play("box_open",0 , 1)
-			open = !open
+			open = true
+			Inven.add_item("res://resources/items/Key.tres")
 			return
