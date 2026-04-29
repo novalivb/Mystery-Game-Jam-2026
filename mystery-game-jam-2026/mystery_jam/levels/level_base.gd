@@ -1,11 +1,20 @@
 class_name Level extends Node3D
 
+@export var music : AudioStream
+@export var musicVolLinear : float  = 0.1
+
 @onready var mainCamera : TrackingCamera = $TrackingCamera
 @onready var player : Player = $Player
 @onready var playerSpawnPoint : Marker3D = $SpawnPoint
 @onready var enemies : Node3D = $Enemies
 
 func _ready() -> void:
+	AudioManager.bgMusic.stop()
+	if music:
+		AudioManager.bgMusicBaseVolDB = linear_to_db(musicVolLinear)
+		AudioManager.fadeInBGTrack(music)
+		
+	
 	if not player:
 		var playerScenePath = ResourceUID.uid_to_path("uid://dubs0v7h0efme")
 		var playerScene = load(playerScenePath)
@@ -35,5 +44,6 @@ func _ready() -> void:
 
 ## triggered whenever a guard captures a player
 func _on_guard_target_timeout(_target):
+	AudioManager.bgMusic.stop()
 	await get_tree().create_timer(2).timeout
 	get_tree().quit()

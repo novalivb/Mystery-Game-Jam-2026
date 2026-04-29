@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+@export var music : AudioStream
 @export var sceneCollection : Array[StringName]
 
 @onready var circleTimer : TimedCircularProgressBar = %CircleTimer
@@ -8,6 +9,9 @@ extends CanvasLayer
 var timerTime : float
 
 func _ready() -> void:
+	if music:
+		AudioManager.fadeInBGTrack(music)
+	
 	if circleTimer:
 		timerTime = circleTimer.timeToFill
 		circleTimer.activate()

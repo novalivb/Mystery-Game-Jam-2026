@@ -105,8 +105,12 @@ func sort_distance(a, b):
 func _on_enemy_tracker_enemy_distance_changed(distance: float) -> void:
 	if distance == -1:
 		AudioManager.set_enemy_nearby_volume(0)
+		AudioManager.bgMusicVol = AudioManager.bgMusicBaseVolDB
 		return
 		
 	var volume = clampf(1 - (distance / 10), 0, 1)
 	
 	AudioManager.set_enemy_nearby_volume(volume)
+	
+	var inverseVolumeDB =  linear_to_db(1 - volume) 
+	AudioManager.bgMusicVol = inverseVolumeDB + AudioManager.bgMusicBaseVolDB

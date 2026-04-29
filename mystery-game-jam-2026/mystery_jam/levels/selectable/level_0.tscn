@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://73t277e27ygs"]
 
 [ext_resource type="PackedScene" uid="uid://hh2musn2oksu" path="res://levels/novas_testing_level.tscn" id="1_5uo8d"]
+[ext_resource type="AudioStream" uid="uid://dthfp30fd2i3w" path="res://resources/music/bombinsound-looped.wav" id="2_b28n6"]
 
 [node name="Level0" type="Node3D" unique_id=1014574684]
 
 [node name="NovasTestingLevel" parent="." unique_id=964185030 instance=ExtResource("1_5uo8d")]
-
-[editable path="NovasTestingLevel"]
+music = ExtResource("2_b28n6")

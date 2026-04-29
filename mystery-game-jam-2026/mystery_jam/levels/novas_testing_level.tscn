@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hh2musn2oksu"]
 
 [ext_resource type="Script" uid="uid://dmhenwpht1wjb" path="res://levels/level_base.gd" id="1_2nkx4"]
+[ext_resource type="AudioStream" uid="uid://dthfp30fd2i3w" path="res://resources/music/bombinsound-looped.wav" id="2_c8wfk"]
 [ext_resource type="MeshLibrary" uid="uid://bsbvrefnav6a2" path="res://dungeon map/tilemap.tres" id="2_fqu5b"]
 [ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="3_iqts5"]
 [ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="4_s23ke"]
@@ -32,6 +33,7 @@ point_count = 4
 
 [node name="NovasTestingLevel" type="Node3D" unique_id=964185030]
 script = ExtResource("1_2nkx4")
+music = ExtResource("2_c8wfk")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=877251966]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 4.703622, 0)
@@ -39,6 +41,15 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1720275635]
 environment = SubResource("Environment_2nkx4")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1345742796]
+
+[node name="GuardBasic" parent="Enemies" unique_id=110385996 instance=ExtResource("4_s23ke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.627956, 0, -18.848185)
+
+[node name="FollowPathBehavior" parent="Enemies/GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("6_b4e73")]
+path = NodePath("../../../GuardPath")
+guard = NodePath("..")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1499358071]
 mesh_library = ExtResource("2_fqu5b")
@@ -54,15 +65,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4053645, -0.8778621, 3.962
 [node name="TrackingCamera" parent="." unique_id=2056178569 instance=ExtResource("3_iqts5")]
 transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.7071068, -0.6123725, 0.35355335, -8.241024, 125.050156, 24.894379)
 
-[node name="GuardBasic" parent="." unique_id=110385996 instance=ExtResource("4_s23ke")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.627956, 0, -18.848185)
-
-[node name="FollowPathBehavior" parent="GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("6_b4e73")]
-path = NodePath("../../GuardPath")
-guard = NodePath("..")
-
 [node name="GuardPath" parent="." unique_id=1263143409 instance=ExtResource("7_fqu5b")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.046734, -0.89999986, -14.468108)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.4472346, -0.89999986, -12.993533)
 curve = SubResource("Curve3D_b4e73")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1362581617]

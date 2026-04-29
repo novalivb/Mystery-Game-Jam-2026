@@ -3,22 +3,36 @@ extends Node
 @export var bgMusic : AudioStreamPlayer
 @export var enemyNearbyMusic : AudioStreamPlayer
 
-func _ready() -> void:
-	musicVol = -80
-	tween_volume_on()
+var bgMusicBaseVolDB : float = -20
 
-var musicVol : float = 0 :
+
+
+var bgMusicVol : float = 0 :
 	set(value):
-		musicVol = value
-		set_music_bus_volume(value)
+		bgMusicVol = value
+		bgMusic.volume_db = value
 
 var volTween : Tween
 
-func tween_volume_on():
+
+func playBGTrack(track : AudioStream):
+	bgMusic.stream = track
+	bgMusic.play()
+
+
+func fadeInBGTrack(track : AudioStream, endVolumeDB : float = bgMusicBaseVolDB):
+	bgMusicVol = -80
+	playBGTrack(track)
+	tween_volume_on(endVolumeDB)
+
+
+
+
+func tween_volume_on(endVolumeDB : float = 0):
 	if volTween: volTween.kill()
 	
 	volTween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
-	volTween.tween_property(self, "musicVol", 0, 2)
+	volTween.tween_property(self, "bgMusicVol", endVolumeDB, 2)
 	
 
 func set_music_bus_volume(dB : float):

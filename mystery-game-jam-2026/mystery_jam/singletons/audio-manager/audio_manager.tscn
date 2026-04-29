@@ -11,8 +11,7 @@ enemyNearbyMusic = NodePath("EnemyNearbyMusic")
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1942942960]
 stream = ExtResource("2_ctm0w")
-volume_db = -10.0
-autoplay = true
+volume_db = -20.0
 bus = &"Music"
 
 [node name="EnemyNearbyMusic" type="AudioStreamPlayer" parent="." unique_id=1636395476]

@@ -3,9 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="1_uukp7"]
 [ext_resource type="PackedScene" uid="uid://kogdhckuwy" path="res://components/UI/level_button.tscn" id="1_wf7gx"]
 [ext_resource type="Script" uid="uid://comsicju81dkq" path="res://components/UI/start_menu.gd" id="1_ym5fb"]
+[ext_resource type="AudioStream" uid="uid://c0n08jba6e3d8" path="res://resources/music/WahWah_BG_Loop_Short.wav" id="2_ginxk"]
 
 [node name="StartMenu" type="CanvasLayer" unique_id=1774489312]
 script = ExtResource("1_ym5fb")
+music = ExtResource("2_ginxk")
 sceneCollection = Array[StringName]([&"uid://hh2musn2oksu", &"uid://phyr5xjkwx76"])
 
 [node name="ScreenEdge" type="MarginContainer" parent="." unique_id=218770115]
