@@ -24,6 +24,9 @@ func _ready() -> void:
 	if playerSpawnPoint:
 		player.global_transform = playerSpawnPoint.global_transform
 	
+	if mainCamera:
+		player.camera = mainCamera
+	
 	# scan enemies node for guards and connect their player captured signal
 	if enemies:
 		for child in enemies.get_children():

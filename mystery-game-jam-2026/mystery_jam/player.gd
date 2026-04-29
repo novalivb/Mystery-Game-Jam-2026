@@ -5,6 +5,8 @@ var i_list : Array
 const SPEED = 2.0 ## default speed value
 var sprint_speed_mult : float = 1 ## multiplied with speed value, boosted when sprinting
 const JUMP_VELOCITY = 4.5 ## default jump velocity value
+var camera : Camera3D
+
 @onready var body = %body
 @onready var prompt = %Prompt
 @onready var action_timer = HUD.interactionBar
@@ -32,6 +34,12 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
+	# Add camera's y rotation to direction to feel more natural
+	if camera:
+		direction = direction.rotated(Vector3.UP, camera.global_rotation.y)
+		pass
+	
 	if direction:
 		velocity.x = direction.x * SPEED * sprint_speed_mult
 		velocity.z = direction.z * SPEED * sprint_speed_mult
