@@ -43,8 +43,8 @@ mesh = SubResource("BoxMesh_4flbx")
 
 [node name="Area3D" type="Area3D" parent="body2/body" unique_id=1659711168]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.18113916, -1, 0.18113913)
-collision_layer = 2
-collision_mask = 2
+collision_layer = 0
+collision_mask = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="body2/body/Area3D" unique_id=466204261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.637282, 1, -0.21455956)

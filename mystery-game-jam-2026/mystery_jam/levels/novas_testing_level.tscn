@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://n4acvp2nsdw1" path="res://enemies/guards/behaviors/follow_path_behavior.tscn" id="6_b4e73"]
 [ext_resource type="PackedScene" uid="uid://bm5t53kxi6dbu" path="res://dungeon map/Tiles_scene/jail_gate.tscn" id="7_c8wfk"]
 [ext_resource type="PackedScene" uid="uid://dsbtxcbq4q7x6" path="res://enemies/guards/behaviors/guard_path.tscn" id="7_fqu5b"]
+[ext_resource type="PackedScene" uid="uid://dt61xe8u4l3us" path="res://levels/useful-objects/safe_area.tscn" id="9_pmdw1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iqts5"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -30,6 +31,9 @@ _data = {
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wdpuv"]
+size = Vector3(13.942627, 3, 7.8026123)
 
 [node name="NovasTestingLevel" type="Node3D" unique_id=964185030]
 script = ExtResource("1_2nkx4")
@@ -73,3 +77,11 @@ curve = SubResource("Curve3D_b4e73")
 
 [node name="gate" parent="Interactables" unique_id=1633410963 instance=ExtResource("7_c8wfk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0928164, -1.0018253, 2.9784644)
+
+[node name="SafeArea" parent="." unique_id=1672659817 instance=ExtResource("9_pmdw1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0250936, 0, 1.8459877)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeArea" unique_id=535698059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02746582, 0, 0.14593506)
+shape = SubResource("BoxShape3D_wdpuv")
+debug_color = Color(1, 1, 0, 0.41960785)

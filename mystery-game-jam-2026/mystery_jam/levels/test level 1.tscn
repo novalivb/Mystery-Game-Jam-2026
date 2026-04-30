@@ -64,30 +64,6 @@ metadata/_editor_floor_ = Vector3(0, -1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 3)
 prompt_message = "open"
 
-[node name="gate2" parent="Interactables" unique_id=1688046852 instance=ExtResource("5_87tiu")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7, -1, -7)
-prompt_message = "open"
-
-[node name="gate3" parent="Interactables" unique_id=1821026136 instance=ExtResource("5_87tiu")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7, -1, -11)
-prompt_message = "open"
-
-[node name="gate4" parent="Interactables" unique_id=2147000353 instance=ExtResource("5_87tiu")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7, -1, -15)
-prompt_message = "open"
-
-[node name="gate5" parent="Interactables" unique_id=1972719978 instance=ExtResource("5_87tiu")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 1.0000005, -1, -15)
-prompt_message = "open"
-
-[node name="gate6" parent="Interactables" unique_id=134030920 instance=ExtResource("5_87tiu")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 1, -1, -11)
-prompt_message = "open"
-
-[node name="gate7" parent="Interactables" unique_id=293470024 instance=ExtResource("5_87tiu")]
-transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0.9999995, -1, -7)
-prompt_message = "open"
-
 [node name="end" type="Area3D" parent="Interactables" unique_id=1522623568]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/end" unique_id=476004329]
@@ -110,11 +86,4 @@ curve = SubResource("Curve3D_lmwtp")
 
 [connection signal="body_entered" from="Interactables/end" to="." method="end_game"]
 
-[editable path="Interactables/exit"]
-[editable path="Interactables/gate2"]
-[editable path="Interactables/gate3"]
-[editable path="Interactables/gate4"]
-[editable path="Interactables/gate5"]
-[editable path="Interactables/gate6"]
-[editable path="Interactables/gate7"]
 [editable path="Guards/GuardBasic"]

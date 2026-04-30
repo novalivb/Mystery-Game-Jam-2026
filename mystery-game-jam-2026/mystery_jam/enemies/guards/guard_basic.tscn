@@ -31,6 +31,7 @@ debug_color = Color(0.9268471, 0.27106476, 0, 0.41960785)
 [node name="SightCheck" type="RayCast3D" parent="DetectionArea" unique_id=1856328597]
 transform = Transform3D(1, 0, 0, 0, 0.9977748, -0.06667443, 0, 0.06667443, 0.9977748, 0, 0, 0)
 collision_mask = 7
+collide_with_areas = true
 
 [node name="EmoteMarker" type="Marker3D" parent="." unique_id=783571725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1389537, -1.0782478)

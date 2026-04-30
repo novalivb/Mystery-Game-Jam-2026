@@ -32,7 +32,7 @@ func unlock():
 	action_timer.activate()
 
 func _opened():
-	openSFX.play(0.3)
+	openSFX.play()
 	action_timer.hide()
 	locked = false
 	open = true

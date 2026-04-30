@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://cr8wgw3pxkvge" path="res://singletons/audio-manager/audio_manager.gd" id="1_12qs0"]
 [ext_resource type="AudioStream" uid="uid://c0n08jba6e3d8" path="res://resources/music/WahWah_BG_Loop_Short.wav" id="2_ctm0w"]
 [ext_resource type="AudioStream" uid="uid://got5glhtysv4" path="res://resources/music/enemy_nearby.mp3" id="3_tm7hg"]
+[ext_resource type="AudioStream" uid="uid://dp6chf523cv14" path="res://assets/SFX/ui_accept.wav" id="4_22ped"]
 
-[node name="AudioManager" type="Node" unique_id=327852624 node_paths=PackedStringArray("bgMusic", "enemyNearbyMusic")]
+[node name="AudioManager" type="Node" unique_id=327852624 node_paths=PackedStringArray("bgMusic", "enemyNearbyMusic", "uiAcceptSound")]
 script = ExtResource("1_12qs0")
 bgMusic = NodePath("BGMusic")
 enemyNearbyMusic = NodePath("EnemyNearbyMusic")
+uiAcceptSound = NodePath("SFX/UIAccept")
 
 [node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1942942960]
 stream = ExtResource("2_ctm0w")
@@ -19,3 +21,9 @@ stream = ExtResource("3_tm7hg")
 volume_db = -80.0
 bus = &"Music"
 parameters/looping = true
+
+[node name="SFX" type="Node" parent="." unique_id=1221572317]
+
+[node name="UIAccept" type="AudioStreamPlayer" parent="SFX" unique_id=1361612167]
+stream = ExtResource("4_22ped")
+volume_db = -10.0
