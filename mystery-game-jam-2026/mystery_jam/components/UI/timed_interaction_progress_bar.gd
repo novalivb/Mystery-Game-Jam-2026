@@ -35,6 +35,11 @@ func _physics_process(delta: float) -> void:
 func activate():
 	active = true
 
+func deactivate():
+	active = false
+	reset()
+	hide()
+
 func reset():
 	if reverse:
 		value = max_value

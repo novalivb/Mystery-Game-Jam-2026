@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://hh2musn2oksu"]
 
 [ext_resource type="Script" uid="uid://dmhenwpht1wjb" path="res://levels/level_base.gd" id="1_2nkx4"]
-[ext_resource type="AudioStream" uid="uid://dthfp30fd2i3w" path="res://resources/music/bombinsound-looped.wav" id="2_c8wfk"]
 [ext_resource type="MeshLibrary" uid="uid://bsbvrefnav6a2" path="res://dungeon map/tilemap.tres" id="2_fqu5b"]
+[ext_resource type="AudioStream" uid="uid://selywfu02ubx" path="res://assets/music/pietix-dark-deep-house-514954.mp3" id="2_pmdw1"]
 [ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="3_iqts5"]
 [ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="4_s23ke"]
 [ext_resource type="PackedScene" uid="uid://n4acvp2nsdw1" path="res://enemies/guards/behaviors/follow_path_behavior.tscn" id="6_b4e73"]
@@ -37,7 +37,8 @@ size = Vector3(13.942627, 3, 7.8026123)
 
 [node name="NovasTestingLevel" type="Node3D" unique_id=964185030]
 script = ExtResource("1_2nkx4")
-music = ExtResource("2_c8wfk")
+music = ExtResource("2_pmdw1")
+musicVolLinear = 0.7
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=877251966]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 4.703622, 0)

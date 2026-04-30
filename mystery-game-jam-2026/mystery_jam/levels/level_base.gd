@@ -11,6 +11,8 @@ class_name Level extends Node3D
 var currentScenario = 0
 
 func _ready() -> void:
+	HUD.interactionBar.deactivate()
+	
 	AudioManager.bgMusic.stop()
 	if music:
 		AudioManager.bgMusicBaseVolDB = linear_to_db(musicVolLinear)
@@ -46,9 +48,10 @@ func _ready() -> void:
 
 ## triggered whenever a guard captures a player
 func _on_guard_target_timeout(_target):
+	player.process_mode = Node.PROCESS_MODE_DISABLED
 	AudioManager.bgMusic.stop()
 	await get_tree().create_timer(2).timeout
-	get_tree().quit()
+	Global.return_to_start_menu()
 
 
 ## Add 1 to scenario count, and then call the scenario

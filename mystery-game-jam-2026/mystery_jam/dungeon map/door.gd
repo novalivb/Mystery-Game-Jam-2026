@@ -37,6 +37,7 @@ func _opened():
 	locked = false
 	open = true
 	playback.play("gate_open", 0 , speed_open)
+	HUD.interactionBar.reset()
 	
 
 func connect_signals():

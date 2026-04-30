@@ -15,19 +15,18 @@ var bgMusicVol : float = 0 :
 
 var volTween : Tween
 
+func kill_music():
+	bgMusic.stop()
+	enemyNearbyMusic.stop()
 
 func playBGTrack(track : AudioStream):
 	bgMusic.stream = track
 	bgMusic.play()
 
-
 func fadeInBGTrack(track : AudioStream, endVolumeDB : float = bgMusicBaseVolDB):
 	bgMusicVol = -80
 	playBGTrack(track)
 	tween_volume_on(endVolumeDB)
-
-
-
 
 func tween_volume_on(endVolumeDB : float = 0):
 	if volTween: volTween.kill()

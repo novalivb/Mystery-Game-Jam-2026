@@ -9,6 +9,7 @@ extends CanvasLayer
 var timerTime : float
 
 func _ready() -> void:
+	AudioManager.kill_music()
 	if music:
 		AudioManager.fadeInBGTrack(music)
 	
