@@ -6,10 +6,20 @@ signal selectionMade
 var popup = get_popup()
 
 func _ready() -> void:
+	focus_mode = Control.FOCUS_ALL
+	
 	popup.id_pressed.connect(_on_id_pressed)
 	selectionMade.connect(AudioManager.on_ui_button_accepted)
 	pressed.connect(AudioManager.on_ui_button_accepted)
-	
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
+
+func _on_mouse_entered():
+	grab_focus()
+
+func _on_mouse_exited():
+	release_focus()
+
 
 func _on_id_pressed(id: int) -> void:
 	var i = popup.get_item_id(id)
