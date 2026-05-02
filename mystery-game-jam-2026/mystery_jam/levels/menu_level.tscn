@@ -74,6 +74,6 @@ travelSpeed = 1.165
 guard = NodePath("..")
 
 [node name="GuardPath" parent="." unique_id=1263143409 instance=ExtResource("4_8j7fq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19563138, -1.4577363, -7.2668495)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19563138, -1.4577363, -7.5352025)
 curve = SubResource("Curve3D_k01ix")
 stops = Array[Vector2]([Vector2(0.5, 7), Vector2(4.97, 0.3), Vector2(11.17, 2), Vector2(17.27, 0.3)])

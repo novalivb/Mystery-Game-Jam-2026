@@ -6,6 +6,9 @@ var popup = get_popup()
 
 func _ready() -> void:
 	popup.id_pressed.connect(_on_id_pressed)
+	popup.id_pressed.connect(AudioManager.on_ui_button_accepted)
+	pressed.connect(AudioManager.on_ui_button_accepted)
+	
 
 func _on_id_pressed(id: int) -> void:
 	var i = popup.get_item_id(id)

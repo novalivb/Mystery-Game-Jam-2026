@@ -2,6 +2,7 @@ extends Node
 
 @export var bgMusic : AudioStreamPlayer
 @export var enemyNearbyMusic : AudioStreamPlayer
+@export var uiAcceptSound : AudioStreamPlayer
 
 var bgMusicBaseVolDB : float = -20
 
@@ -41,3 +42,6 @@ func set_music_bus_volume(dB : float):
 
 func set_enemy_nearby_volume(linear: float):
 	enemyNearbyMusic.volume_linear = linear
+
+func on_ui_button_accepted():
+	uiAcceptSound.play()
