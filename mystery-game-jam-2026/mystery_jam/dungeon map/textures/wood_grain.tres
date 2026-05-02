@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d0nyfsaq1d4mu"]
+
+[ext_resource type="Texture2D" uid="uid://dkn3ccmdddimu" path="res://assets/Wood_grain.jpg" id="1_fg8ps"]
+
+[resource]
+albedo_color = Color(0.3854925, 0.3854925, 0.38549235, 1)
+albedo_texture = ExtResource("1_fg8ps")
+uv1_scale = Vector3(2.955, 5, 5)
+uv1_offset = Vector3(1.035, -0.025, 0)

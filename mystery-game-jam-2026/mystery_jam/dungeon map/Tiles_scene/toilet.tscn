@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://drykkcab7srlg"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_1thka"]
+[ext_resource type="Material" uid="uid://dct1v86cp780b" path="res://dungeon map/textures/concrete.tres" id="2_1yt1v"]
+[ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="3_ryeh3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8jeui"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sys3k"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8qi51"]
+size = Vector3(0.2, 2, 2)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3yo76"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_u2w8o"]
+
+[node name="toilet" type="CSGMesh3D" unique_id=139934865]
+mesh = SubResource("BoxMesh_8jeui")
+material = ExtResource("1_1thka")
+
+[node name="toilet" type="CSGMesh3D" parent="." unique_id=475212043]
+transform = Transform3D(0.5024441, 0, 0, 0, -0.23205593, -3.6241772e-08, 0, 2.0286976e-08, -0.41455755, 0.4401368, 0.2117546, 0.0018615332)
+mesh = SubResource("CylinderMesh_sys3k")
+material = ExtResource("2_1yt1v")
+
+[node name="toilet2" type="CSGMesh3D" parent="." unique_id=911201778]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.99456453, 1.0111861, 0.005074501)
+mesh = SubResource("BoxMesh_8qi51")
+material = ExtResource("3_ryeh3")
+
+[node name="toilet3" type="CSGMesh3D" parent="." unique_id=1174055219]
+transform = Transform3D(-1.4828096e-08, 0.491928, 0, -0.3392273, -2.1502856e-08, 0, 0, 0, 0.50207, 0.3824606, 0.5122293, 0.028368512)
+mesh = SubResource("CapsuleMesh_3yo76")
+material = ExtResource("2_1yt1v")
+
+[node name="toilet" type="CSGMesh3D" parent="toilet3" unique_id=1014774712]
+transform = Transform3D(1.0000006, 1.7763568e-14, 0, 7.1054274e-15, 1, 0, 0, 0, 0.7083874, -0.3222239, -0.38582557, 0)
+operation = 2
+mesh = SubResource("SphereMesh_u2w8o")
+material = ExtResource("2_1yt1v")

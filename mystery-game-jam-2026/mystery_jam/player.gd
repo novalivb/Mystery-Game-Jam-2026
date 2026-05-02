@@ -6,7 +6,6 @@ const SPEED = 2.0 ## default speed value
 var sprint_speed_mult : float = 1 ## multiplied with speed value, boosted when sprinting
 const JUMP_VELOCITY = 4.5 ## default jump velocity value
 var camera : Camera3D
-var isInSafeArea : bool = false
 
 @onready var body = %body
 @onready var prompt = %Prompt
@@ -51,7 +50,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction.x * SPEED * sprint_speed_mult
 		velocity.z = direction.z * SPEED * sprint_speed_mult
 		
-		var tempVector = to_global(Vector3(velocity.x, body.position.y, velocity.z))
+		var tempVector = to_global(Vector3(-velocity.x, body.position.y, -velocity.z))
 		body.look_at(tempVector)
 		
 		#if direction.x == 1:
@@ -107,12 +106,6 @@ func sort_distance(a, b):
 	if c < d:
 		return true
 	return false
-
-func enter_safe_area():
-	isInSafeArea = true
-
-func exit_safe_area():
-	isInSafeArea = false
 
 
 func _on_enemy_tracker_enemy_distance_changed(distance: float) -> void:

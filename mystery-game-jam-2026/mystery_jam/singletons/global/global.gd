@@ -11,9 +11,6 @@ func _input(event: InputEvent) -> void:
 func register_player(player_):
 	player = player_
 	
-func return_to_start_menu():
-	SceneManager.load_scene("uid://c78sjn87knnwu")
-	HUD.interactionBar.deactivate()
 	
 	
 	

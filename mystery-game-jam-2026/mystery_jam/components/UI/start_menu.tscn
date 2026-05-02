@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://kogdhckuwy" path="res://components/UI/level_button.tscn" id="1_wf7gx"]
 [ext_resource type="Script" uid="uid://comsicju81dkq" path="res://components/UI/start_menu.gd" id="1_ym5fb"]
 [ext_resource type="AudioStream" uid="uid://c0n08jba6e3d8" path="res://resources/music/WahWah_BG_Loop_Short.wav" id="2_ginxk"]
-[ext_resource type="Script" uid="uid://cckk2wtwh4f4x" path="res://components/UI/ui_sound_button.gd" id="4_11gey"]
 
 [node name="StartMenu" type="CanvasLayer" unique_id=1774489312]
 script = ExtResource("1_ym5fb")
@@ -61,7 +60,6 @@ theme_override_font_sizes/font_size = 32
 text = "START"
 flat = true
 alignment = 2
-script = ExtResource("4_11gey")
 
 [node name="LevelButton" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=93187398 instance=ExtResource("1_wf7gx")]
 layout_mode = 2
@@ -76,7 +74,6 @@ theme_override_font_sizes/font_size = 32
 text = "SETTINGS"
 flat = true
 alignment = 2
-script = ExtResource("4_11gey")
 
 [node name="QuitButton" type="Button" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1963425076]
 layout_mode = 2
@@ -86,7 +83,6 @@ text = "QUIT
 "
 flat = true
 alignment = 2
-script = ExtResource("4_11gey")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=562259330]
 layout_mode = 2
@@ -99,7 +95,6 @@ layout_mode = 2
 [node name="ExportedSceneButton" type="Button" parent="ScreenEdge/HBoxContainer/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1568260985]
 layout_mode = 2
 text = "Load From Exported Scene Collection"
-script = ExtResource("4_11gey")
 
 [node name="TeamNameLabel" type="Label" parent="ScreenEdge/HBoxContainer/VBoxContainer" unique_id=174102729]
 layout_mode = 2

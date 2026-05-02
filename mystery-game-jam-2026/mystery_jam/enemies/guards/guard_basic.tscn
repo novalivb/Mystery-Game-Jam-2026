@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://by8dhvalroi3p" path="res://enemies/guards/guard_basic.gd" id="1_y0kdu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y0kdu"]
+radius = 0.82958984
+height = 2.3154297
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3up7a"]
 points = PackedVector3Array(-6, -3, -7, 6, -3, -7, -6, 3, -7, 6, 3, -7, 0, 0, 0)
@@ -14,10 +16,10 @@ collision_mask = 3
 script = ExtResource("1_y0kdu")
 
 [node name="GuardModel" parent="." unique_id=40400045 instance=ExtResource("1_3up7a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.56602216, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=494558195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.181962, 0)
 shape = SubResource("CapsuleShape3D_y0kdu")
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=989754966]
@@ -31,7 +33,6 @@ debug_color = Color(0.9268471, 0.27106476, 0, 0.41960785)
 [node name="SightCheck" type="RayCast3D" parent="DetectionArea" unique_id=1856328597]
 transform = Transform3D(1, 0, 0, 0, 0.9977748, -0.06667443, 0, 0.06667443, 0.9977748, 0, 0, 0)
 collision_mask = 7
-collide_with_areas = true
 
 [node name="EmoteMarker" type="Marker3D" parent="." unique_id=783571725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1389537, -1.0782478)

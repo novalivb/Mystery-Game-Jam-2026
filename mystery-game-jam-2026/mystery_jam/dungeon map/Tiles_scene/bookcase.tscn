@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bg1twa1d3gspt"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_be2oc"]
+[ext_resource type="Material" uid="uid://d0nyfsaq1d4mu" path="res://dungeon map/textures/wood_grain.tres" id="2_m5x42"]
+[ext_resource type="ArrayMesh" uid="uid://lx4o4nfp1q5g" path="res://dungeon map/Meshs/books.tres" id="3_oge3c"]
+[ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="8_m5x42"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pt3fa"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ojl7b"]
+material = ExtResource("2_m5x42")
+size = Vector3(2, 1.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_phaqo"]
+size = Vector3(1.8, 0.5, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_svk0s"]
+material = ExtResource("8_m5x42")
+size = Vector3(2, 2, 0.2)
+
+[node name="bookcase" type="CSGMesh3D" unique_id=1336790069]
+mesh = SubResource("BoxMesh_pt3fa")
+material = ExtResource("1_be2oc")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=781983871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.6)
+mesh = SubResource("BoxMesh_ojl7b")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="CSGMesh3D" unique_id=2034426383]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 0, 0.40000004, -0.11399999)
+operation = 2
+mesh = SubResource("BoxMesh_phaqo")
+material = ExtResource("2_m5x42")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="CSGMesh3D" unique_id=288660279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.1)
+operation = 2
+mesh = SubResource("BoxMesh_phaqo")
+material = ExtResource("2_m5x42")
+
+[node name="books2" type="MeshInstance3D" parent="." unique_id=2129871193]
+transform = Transform3D(1, -1.9841906e-09, 0, 1.9841906e-09, 1, 0, 0, 0, 1, 0, -0.017987847, 0)
+mesh = ExtResource("3_oge3c")
+
+[node name="books" type="MeshInstance3D" parent="." unique_id=1240512472]
+transform = Transform3D(-1, 8.940697e-08, 0, -8.940697e-08, -1, 0, 0, 0, 1, 0, 1.6707344, 0)
+mesh = ExtResource("3_oge3c")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=1532125051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+mesh = SubResource("BoxMesh_svk0s")

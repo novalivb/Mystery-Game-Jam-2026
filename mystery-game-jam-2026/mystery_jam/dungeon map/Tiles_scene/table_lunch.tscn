@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://0xirasq2p82q"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_smi0s"]
+[ext_resource type="Material" uid="uid://dct1v86cp780b" path="res://dungeon map/textures/concrete.tres" id="2_qnq7v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ftwmb"]
+material = ExtResource("1_smi0s")
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ol0ur"]
+size = Vector3(1.25, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_euot7"]
+size = Vector3(0.5, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2h01m"]
+size = Vector3(0.5, 0.4, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_luu02"]
+albedo_color = Color(0.16206557, 0.1620656, 0.16206557, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pvat3"]
+size = Vector3(1.5, 0.4, 0.1)
+
+[node name="Table_lunch" type="CSGMesh3D" unique_id=1184342324]
+mesh = SubResource("BoxMesh_ftwmb")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1436554623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_ol0ur")
+material = ExtResource("2_qnq7v")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=456854214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.4, 0)
+mesh = SubResource("BoxMesh_euot7")
+material = ExtResource("2_qnq7v")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=1298182405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.4, 0)
+mesh = SubResource("BoxMesh_euot7")
+material = ExtResource("2_qnq7v")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="." unique_id=1883344425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5734972, 0.6)
+mesh = SubResource("BoxMesh_2h01m")
+material = SubResource("StandardMaterial3D_luu02")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=1037838999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.201, 0.6)
+mesh = SubResource("BoxMesh_pvat3")
+material = SubResource("StandardMaterial3D_luu02")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="." unique_id=1303303023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5734972, -0.6416025)
+mesh = SubResource("BoxMesh_2h01m")
+material = SubResource("StandardMaterial3D_luu02")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="." unique_id=1447953269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.201, -0.6416025)
+mesh = SubResource("BoxMesh_pvat3")
+material = SubResource("StandardMaterial3D_luu02")

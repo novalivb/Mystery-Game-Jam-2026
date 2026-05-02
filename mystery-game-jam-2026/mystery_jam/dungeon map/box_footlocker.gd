@@ -3,7 +3,6 @@ extends Interactable
 @onready var open := false
 @export var locked : bool = false
 @export var speed_open : float
-
 func _process(_delta):
 	if locked == false and open == false or locked == true:
 		prompt_message = "open"
