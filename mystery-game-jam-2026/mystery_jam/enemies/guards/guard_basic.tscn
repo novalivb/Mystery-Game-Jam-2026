@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://brscushsvou5n" path="res://enemies/guards/guard_model.tscn" id="1_3up7a"]
 [ext_resource type="Script" uid="uid://by8dhvalroi3p" path="res://enemies/guards/guard_basic.gd" id="1_y0kdu"]
+[ext_resource type="AudioStream" uid="uid://mxdqqb402met" path="res://assets/SFX/guard_alert.mp3" id="3_v71do"]
+[ext_resource type="AudioStream" uid="uid://dvmww4vgkvmke" path="res://assets/SFX/freesound_community-alarm-sfx-42564.mp3" id="4_kl5ki"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y0kdu"]
 radius = 0.82958984
@@ -10,10 +12,12 @@ height = 2.3154297
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3up7a"]
 points = PackedVector3Array(-6, -3, -7, 6, -3, -7, -6, 3, -7, 6, 3, -7, 0, 0, 0)
 
-[node name="GuardBasic" type="CharacterBody3D" unique_id=110385996]
+[node name="GuardBasic" type="CharacterBody3D" unique_id=110385996 node_paths=PackedStringArray("alertSound", "catchSound")]
 collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_y0kdu")
+alertSound = NodePath("AlertSound")
+catchSound = NodePath("CatchSound")
 
 [node name="GuardModel" parent="." unique_id=40400045 instance=ExtResource("1_3up7a")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0.56602216, 0)
@@ -41,6 +45,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1389537, -1.0782478)
 wait_time = 3.0
 
 [node name="RefocusTimer" type="Timer" parent="." unique_id=1827441172]
+
+[node name="AlertSound" type="AudioStreamPlayer3D" parent="." unique_id=1083238865]
+stream = ExtResource("3_v71do")
+volume_db = -15.0
+
+[node name="CatchSound" type="AudioStreamPlayer3D" parent="." unique_id=1105414691]
+stream = ExtResource("4_kl5ki")
+volume_db = 10.0
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

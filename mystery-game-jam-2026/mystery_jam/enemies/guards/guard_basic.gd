@@ -5,6 +5,9 @@ signal lostTarget
 signal targetTimeout(target)
 
 @export var debug : bool = false
+@export var alertSound : AudioStreamPlayer3D
+@export var catchSound : AudioStreamPlayer3D
+
 
 @onready var model : Node3D = $GuardModel
 @onready var emoteMarker : Marker3D = $EmoteMarker
@@ -80,6 +83,7 @@ func spot_target():
 	emoteDespawnTimer.start()
 	detectedTarget.emit(target)
 	if emoteMarker.get_children().size() == 0:
+		alertSound.play()
 		Emote.spawn_emote(
 			"question_appear",
 			emoteMarker,
@@ -96,6 +100,8 @@ func catch_target():
 	targetCaught = true
 	kill_emotes()
 	await emoteMarker.get_child(0).tree_exited
+	catchSound.play()
+	AudioManager.kill_music()
 	Emote.spawn_emote(
 		"exclaimation",
 		emoteMarker,

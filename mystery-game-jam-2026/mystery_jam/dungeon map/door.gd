@@ -37,7 +37,7 @@ func _opened():
 	locked = false
 	open = true
 	playback.play("door_open", 0 , speed_open)
-	
+	HUD.interactionBar.deactivate()
 
 func connect_signals():
 	if action_timer.filled.is_connected(_opened): return

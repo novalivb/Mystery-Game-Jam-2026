@@ -1,7 +1,7 @@
 class_name Level extends Node3D
 
 @export var music : AudioStream
-@export var musicVolLinear : float  = 0.1
+@export var musicVolLinear : float  = 0.5
 
 @onready var mainCamera : TrackingCamera = $TrackingCamera
 @onready var player : Player = $Player
@@ -11,6 +11,7 @@ class_name Level extends Node3D
 var currentScenario = 0
 
 func _ready() -> void:
+	HUD.interactionBar.deactivate()
 	AudioManager.bgMusic.stop()
 	if music:
 		AudioManager.bgMusicBaseVolDB = linear_to_db(musicVolLinear)
@@ -46,9 +47,10 @@ func _ready() -> void:
 
 ## triggered whenever a guard captures a player
 func _on_guard_target_timeout(_target):
-	AudioManager.bgMusic.stop()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	AudioManager.kill_music()
 	await get_tree().create_timer(2).timeout
-	get_tree().quit()
+	Global.return_to_start_menu()
 
 
 ## Add 1 to scenario count, and then call the scenario

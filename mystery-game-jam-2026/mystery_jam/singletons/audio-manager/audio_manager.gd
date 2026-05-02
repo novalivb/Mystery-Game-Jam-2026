@@ -27,14 +27,16 @@ func fadeInBGTrack(track : AudioStream, endVolumeDB : float = bgMusicBaseVolDB):
 	tween_volume_on(endVolumeDB)
 
 
-
-
 func tween_volume_on(endVolumeDB : float = 0):
 	if volTween: volTween.kill()
 	
 	volTween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
 	volTween.tween_property(self, "bgMusicVol", endVolumeDB, 2)
 	
+func kill_music():
+	bgMusic.stop()
+	enemyNearbyMusic.stop()
+
 
 func set_music_bus_volume(dB : float):
 	var musicBusIndex = AudioServer.get_bus_index("Music")
