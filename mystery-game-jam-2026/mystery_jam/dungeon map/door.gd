@@ -22,7 +22,7 @@ func interact():
 		else:
 			unlock()
 	else:	
-		unlock()
+		_opened()
 
 
 func unlock():
@@ -32,12 +32,11 @@ func unlock():
 	action_timer.activate()
 
 func _opened():
-	openSFX.play()
+	openSFX.play(0.3)
 	action_timer.hide()
 	locked = false
 	open = true
-	playback.play("gate_open", 0 , speed_open)
-	HUD.interactionBar.reset()
+	playback.play("door_open", 0 , speed_open)
 	
 
 func connect_signals():

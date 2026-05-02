@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cbht4jfwshb0l"]
+
+[ext_resource type="Texture2D" uid="uid://k26akwpxsdfa" path="res://assets/doors/door_2.jpg" id="1_8o8v5"]
+
+[resource]
+albedo_texture = ExtResource("1_8o8v5")
+uv1_scale = Vector3(2.675, 1.965, 0.835)
+uv1_offset = Vector3(0.035, -0.95, -0.16)

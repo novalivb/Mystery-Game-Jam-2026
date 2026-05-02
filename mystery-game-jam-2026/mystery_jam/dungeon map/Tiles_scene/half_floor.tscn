@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://toxeif36chw6"]
+
+[ext_resource type="BoxMesh" uid="uid://c1pathirvea55" path="res://dungeon map/textures/origin_tile.tres" id="1_jhd0j"]
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="2_kk08e"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qe2hf"]
+size = Vector3(2, 0.2, 2)
+
+[node name="half_floor" type="CSGMesh3D" unique_id=1935510654]
+mesh = ExtResource("1_jhd0j")
+
+[node name="half_floor" type="CSGMesh3D" parent="." unique_id=1547939040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_qe2hf")
+material = ExtResource("2_kk08e")

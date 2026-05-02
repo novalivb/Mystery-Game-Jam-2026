@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://lntdw0mwhfj3"]
+
+[ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="1_5722l"]
+[ext_resource type="Script" uid="uid://dmhenwpht1wjb" path="res://levels/level_base.gd" id="1_ilhis"]
+[ext_resource type="MeshLibrary" uid="uid://e3rqdw1xvw1t" path="res://dungeon map/tile_map.tres" id="2_ilhis"]
+[ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="3_ep78u"]
+[ext_resource type="PackedScene" uid="uid://t2v05j5jenmt" path="res://levels/useful-objects/level_end_trigger.tscn" id="4_at1ld"]
+[ext_resource type="PackedScene" uid="uid://n4acvp2nsdw1" path="res://enemies/guards/behaviors/follow_path_behavior.tscn" id="4_dfjjl"]
+[ext_resource type="Script" uid="uid://c4v2kqffhkgm0" path="res://enemies/guards/behaviors/guard_path.gd" id="5_at1ld"]
+[ext_resource type="Material" uid="uid://cbht4jfwshb0l" path="res://dungeon map/textures/door_2.tres" id="5_sd18g"]
+[ext_resource type="ArrayMesh" uid="uid://lx4o4nfp1q5g" path="res://dungeon map/Meshs/books.tres" id="7_5orea"]
+[ext_resource type="PackedScene" uid="uid://cl2sxx734ykc8" path="res://dungeon map/door.tscn" id="7_ep78u"]
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="8_0ourt"]
+[ext_resource type="Material" uid="uid://d0nyfsaq1d4mu" path="res://dungeon map/textures/wood_grain.tres" id="9_w200a"]
+[ext_resource type="Material" uid="uid://chges4m4f5u52" path="res://dungeon map/textures/door.tres" id="10_uo0vl"]
+[ext_resource type="Material" uid="uid://bkiookv2vom7i" path="res://dungeon map/textures/bars.tres" id="11_k2aru"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iqts5"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_08mmt"]
+sky_material = SubResource("ProceduralSkyMaterial_iqts5")
+
+[sub_resource type="Environment" id="Environment_sd18g"]
+background_mode = 2
+sky = SubResource("Sky_08mmt")
+ambient_light_color = Color(1, 1, 1, 1)
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sd18g"]
+radius = 1.565
+
+[sub_resource type="Curve3D" id="Curve3D_vm7no"]
+
+[node name="level_2" type="Node3D" unique_id=937603079]
+script = ExtResource("1_ilhis")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=383444095]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 4.703622, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=182495902]
+environment = SubResource("Environment_sd18g")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1939408171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.289396, 0.36921722, -6.32915)
+
+[node name="TrackingCamera" parent="." unique_id=2056178569 instance=ExtResource("1_5722l")]
+transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.7071068, -0.6123725, 0.35355335, -11.241024, 25.395197, 13.894379)
+
+[node name="GridMap" type="GridMap" parent="." unique_id=757468038]
+mesh_library = ExtResource("2_ilhis")
+data = {
+"cells": PackedInt32Array(0, 65532, 1441813, 0, 65533, 1441813, 0, 65534, 1441813, 65533, 65534, 1441813, 65533, 65533, 1441813, 65533, 65532, 1441813, 65534, 65532, 1441815, 65534, 65533, 1441815, 65534, 65534, 1441815, 1, 65534, 1441815, 1, 65533, 1441815, 1, 65532, 1441815, 65535, 65532, 1441797, 65535, 65533, 1441797, 65535, 65534, 1441797, 65535, 65535, 1441797, 2, 65532, 1048579, 2, 65533, 1048579, 2, 65534, 1048579, 65532, 65534, 1441795, 65532, 65533, 1441795, 65532, 65532, 1441795, 65532, 65535, 1441795, 65532, 1, 1441795, 65532, 0, 1441795, 2, 65535, 1048579, 2, 0, 1048579, 2, 1, 1048579, 65533, 65535, 1441813, 0, 65535, 1441813, 65534, 65535, 1441815, 1, 65535, 1441815, 1, 1, 1048603, 1, 2, 1048603, 2, 2, 1048579, 1, 3, 1441808, 0, 4, 1048597, 0, 5, 1441814, 65533, 5, 1441814, 65535, 5, 1441814, 65534, 5, 1441814, 65533, 4, 1441812, 65533, 2, 1441812, 65533, 1, 1441812, 65533, 0, 1441813, 65534, 0, 1441815, 1, 0, 1441797, 0, 0, 1441797, 65535, 0, 1441797, 65534, 1, 1441797, 65534, 2, 1441797, 65535, 3, 1441797, 0, 3, 1441797, 0, 2, 1441797, 65535, 2, 1441797, 0, 1, 1441797, 65535, 1, 1441797, 65534, 4, 1048599, 65535, 4, 1048598, 1, 4, 1048579, 65534, 3, 1048581, 65533, 3, 1048581, 0, 6, 3, 65535, 6, 3, 65534, 6, 3, 65533, 6, 3, 65532, 5, 1441795, 65532, 4, 3, 1, 5, 1048579, 1, 65531, 16, 65533, 65531, 1048592, 65534, 65531, 1048581, 65535, 65531, 1048581, 0, 65531, 1048581, 65535, 65530, 1048581, 65535, 65529, 1048581, 65535, 65528, 1048581, 65535, 65527, 1048581, 0, 65527, 655380, 1, 65527, 655380, 1, 65528, 1048581, 0, 65528, 1048581, 65534, 65528, 1048581, 65533, 65528, 1048581, 65533, 65527, 1048592, 65534, 65527, 1048581, 65534, 65529, 1048581, 65534, 65530, 1048581, 0, 65530, 1048581, 0, 65529, 1048581, 65533, 65529, 20, 1, 65529, 1441808, 65533, 65530, 1441795, 1, 65530, 1048579, 65532, 65529, 20, 65531, 65529, 20, 65530, 65529, 20, 65529, 65529, 20, 65528, 65529, 20, 65532, 65528, 655380, 65531, 65528, 655380, 65530, 65528, 655380, 65529, 65528, 655380, 65528, 65528, 655380, 65534, 65526, 1441812, 65534, 65525, 1441812, 65534, 65524, 1441812, 65535, 65526, 1048596, 65535, 65525, 1048596, 65535, 65524, 1048596, 2, 65528, 20, 3, 65528, 20, 2, 65527, 655380, 3, 65527, 655380, 65532, 3, 655385, 65531, 3, 655377, 65531, 5, 1441808, 65531, 4, 1048596, 65530, 4, 655365, 65529, 3, 655377, 65529, 4, 1441812, 65529, 5, 655376, 65528, 3, 1441795, 65529, 2, 1048592, 65531, 2, 16, -6, 3, 9, -6, 2, 8, -5, 2, 1048579, -5, 3, 1048579, -7, 2, 1441795, -7, 3, 1441795, -5, 1, 1048579, -5, 0, 1048579, -5, 65535, 1048579, -6, 1, 7, -6, 0, 7, -6, 65535, 7, -7, 65534, 1441795, -5, 65534, 1048579)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1360299720]
+
+[node name="Door" parent="Interactables" unique_id=2003778650 instance=ExtResource("7_ep78u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 7)
+need_key = true
+
+[node name="Door" parent="Interactables/Door/Door/Door" parent_id_path=PackedInt32Array(2003778650, 453882225) index="0" unique_id=1400848503]
+material = null
+
+[node name="Door" parent="Interactables/Door/Door/Door2" parent_id_path=PackedInt32Array(2003778650, 549078673) index="0" unique_id=1557640775]
+material = ExtResource("5_sd18g")
+
+[node name="Door2" parent="Interactables" unique_id=1633410963 instance=ExtResource("7_ep78u")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -11, 1, 11)
+need_key = true
+key_id = 404
+
+[node name="Door" parent="Interactables/Door2/Door/Door" parent_id_path=PackedInt32Array(1633410963, 453882225) index="0" unique_id=1400848503]
+material = null
+
+[node name="Door" parent="Interactables/Door2/Door/Door2" parent_id_path=PackedInt32Array(1633410963, 549078673) index="0" unique_id=1557640775]
+material = ExtResource("5_sd18g")
+
+[node name="Door3" parent="Interactables" unique_id=765300326 instance=ExtResource("7_ep78u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, -1, -3)
+need_key = true
+key_id = 404
+
+[node name="LevelEndTrigger" parent="Interactables" unique_id=1886029501 instance=ExtResource("4_at1ld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.627743, 0, -3.9015937)
+levelPathOrUID = &"uid://73t277e27ygs"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/LevelEndTrigger" unique_id=1939120315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6311865, 0, 0.7692654)
+shape = SubResource("CylinderShape3D_sd18g")
+
+[node name="Node3D" type="Node3D" parent="Interactables" unique_id=487176822]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Interactables/Node3D" unique_id=113289634]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.0064, 0.4147451, 2.996721)
+mesh = ExtResource("7_5orea")
+surface_material_override/0 = ExtResource("5_sd18g")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Interactables/Node3D" unique_id=961117241]
+transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, 3.6570623, 0.9785292, 2.996721)
+mesh = ExtResource("7_5orea")
+surface_material_override/1 = ExtResource("8_0ourt")
+surface_material_override/2 = ExtResource("9_w200a")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Interactables/Node3D" unique_id=271610230]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.0064, 0.4147451, 4.9967213)
+mesh = ExtResource("7_5orea")
+surface_material_override/0 = ExtResource("5_sd18g")
+surface_material_override/2 = ExtResource("10_uo0vl")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Interactables/Node3D" unique_id=281192831]
+transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, 3.6570623, 0.9785292, 4.9967213)
+mesh = ExtResource("7_5orea")
+surface_material_override/1 = ExtResource("11_k2aru")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1825285680]
+
+[node name="GuardBasic" parent="Enemies" unique_id=110385996 instance=ExtResource("3_ep78u")]
+transform = Transform3D(0, 0, -1.0000001, 0, 1, 0, 1.0000001, 0, 0, -12.119191, 1.1826172, -0.299623)
+collision_layer = 5
+
+[node name="FollowPathBehavior" parent="Enemies/GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("guard") instance=ExtResource("4_dfjjl")]
+guard = NodePath("..")
+
+[node name="GuardPath" type="Path3D" parent="." unique_id=1082185486]
+curve = SubResource("Curve3D_vm7no")
+script = ExtResource("5_at1ld")
+metadata/_custom_type_script = "uid://c4v2kqffhkgm0"
+
+[editable path="Interactables/Door"]
+[editable path="Interactables/Door2"]
+[editable path="Enemies/GuardBasic"]

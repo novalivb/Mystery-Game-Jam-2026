@@ -3,25 +3,25 @@
 [ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_quh8t"]
 [ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="2_pdx41"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_msp2c"]
-material = ExtResource("1_quh8t")
+[sub_resource type="BoxMesh" id="BoxMesh_h5mwu"]
 size = Vector3(2, 0.2, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_3xt2e"]
+[sub_resource type="BoxMesh" id="BoxMesh_x2g5k"]
+size = Vector3(0.2, 1, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_quh8t"]
+size = Vector3(2, 1, 0.2)
+
+[node name="double_halfwall" type="CSGMesh3D" unique_id=1175496866]
+mesh = SubResource("BoxMesh_h5mwu")
+material = ExtResource("1_quh8t")
+
+[node name="double_halfwall" type="CSGMesh3D" parent="." unique_id=1944308543]
+transform = Transform3D(0.9999999, 0, 0, 0, -0.9999999, -8.742277e-08, 0, 8.742277e-08, -1, 1, 0.5, 0.05)
+mesh = SubResource("BoxMesh_x2g5k")
 material = ExtResource("2_pdx41")
-size = Vector3(2.1, 1, 0.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_mdgq1"]
+[node name="double_halfwall2" type="CSGMesh3D" parent="." unique_id=1199643019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+mesh = SubResource("BoxMesh_quh8t")
 material = ExtResource("2_pdx41")
-size = Vector3(0.2, 1, 2)
-
-[node name="double_half_wall" type="MeshInstance3D" unique_id=560497020]
-mesh = SubResource("BoxMesh_msp2c")
-
-[node name="double_half_wall2" type="MeshInstance3D" parent="." unique_id=435299828]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.4, 1)
-mesh = SubResource("BoxMesh_3xt2e")
-
-[node name="double_half_wall3" type="MeshInstance3D" parent="." unique_id=1512701766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.4, 0)
-mesh = SubResource("BoxMesh_mdgq1")

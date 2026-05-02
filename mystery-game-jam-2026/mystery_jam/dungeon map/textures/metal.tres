@@ -5,4 +5,5 @@
 [resource]
 albedo_color = Color(0.25490198, 0.25490198, 0.24313726, 1)
 albedo_texture = ExtResource("1_2xsee")
-metallic = 0.05
+metallic = 1.0
+metallic_specular = 1.0
