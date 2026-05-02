@@ -28,6 +28,7 @@ SceneManager="*uid://bg8uveltdyllh"
 Emote="*uid://po7mkcnt6van"
 HUD="*uid://crjq5erslsd4s"
 Inven="*uid://bsymaqccwyj4k"
+ConfigManager="*uid://dxcn0hy7sh02b"
 
 [display]
 

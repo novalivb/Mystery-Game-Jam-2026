@@ -8,7 +8,7 @@ signal crossedStop(waitTime : float)
 @export var loop : bool = true : ## Set loop value of pathFollow child
 	set(value):
 		loop = value
-		if pathFollow:
+		if not pathFollow:
 			await ready
 		pathFollow.loop = value
 

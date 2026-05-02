@@ -33,7 +33,7 @@ func _ready() -> void:
 		await path.ready
 	
 	path.remoteTransform.remote_path = guard.get_path()
-	timer.start()
+	timer.start(0)
 
 func _physics_process(delta: float) -> void: 
 	if not guard or not path or paused: return
