@@ -1,4 +1,5 @@
 class_name LevelButton extends MenuButton
+signal selectionMade
 
 @export var levelsFolderPath : StringName
 
@@ -6,7 +7,7 @@ var popup = get_popup()
 
 func _ready() -> void:
 	popup.id_pressed.connect(_on_id_pressed)
-	popup.id_pressed.connect(AudioManager.on_ui_button_accepted)
+	selectionMade.connect(AudioManager.on_ui_button_accepted)
 	pressed.connect(AudioManager.on_ui_button_accepted)
 	
 
@@ -18,3 +19,4 @@ func _on_id_pressed(id: int) -> void:
 		#LoadingScreen.load(levelPath)
 	SceneManager.load_scene(levelPath)
 	AudioManager.bgMusic.stop()
+	selectionMade.emit()
