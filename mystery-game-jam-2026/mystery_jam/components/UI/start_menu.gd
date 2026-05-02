@@ -15,6 +15,7 @@ func _ready() -> void:
 	if mainMenu:
 		mainMenu.get_child(0).grab_focus()
 	
+	AudioManager.kill_music()
 	if music:
 		AudioManager.fadeInBGTrack(music)
 	
