@@ -14,3 +14,11 @@ func _ready() -> void:
 
 func _on_value_changed(value_):
 	AudioServer.set_bus_volume_linear(busIndex, value_)
+
+
+func _on_mouse_entered() -> void:
+	grab_focus()
+
+
+func _on_mouse_exited() -> void:
+	release_focus()

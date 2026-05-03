@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dubqoe4ax4spo" path="res://components/UI/hud.gd" id="1_kqs8s"]
 [ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="2_0bv5s"]
+[ext_resource type="PackedScene" uid="uid://6hagl5yedwiw" path="res://components/text-popups/text_popup.tscn" id="3_0bv5s"]
 
 [node name="HUD" type="CanvasLayer" unique_id=660210025]
 script = ExtResource("1_kqs8s")
@@ -43,5 +44,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.15, 0.15)
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="TextPopup" parent="." unique_id=1068850453 instance=ExtResource("3_0bv5s")]
 
 [connection signal="drained" from="MarginContainer/CenterContainer/Control/InteractionBar" to="." method="_on_interaction_bar_drained"]

@@ -1,6 +1,6 @@
 class_name Level extends Node3D
 
-@export var music : AudioStream
+@export var levelMusic : AudioStream
 @export var musicVolLinear : float  = 0.5
 
 @onready var mainCamera : TrackingCamera = $TrackingCamera
@@ -13,9 +13,9 @@ var currentScenario = 0
 func _ready() -> void:
 	HUD.interactionBar.deactivate()
 	AudioManager.bgMusic.stop()
-	if music:
+	if levelMusic:
 		AudioManager.bgMusicBaseVolDB = linear_to_db(musicVolLinear)
-		AudioManager.fadeInBGTrack(music)
+		AudioManager.fadeInBGTrack(levelMusic)
 		
 	
 	if not player:

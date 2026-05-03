@@ -7,15 +7,18 @@ extends CanvasLayer
 @onready var sceneCollectionSpinbox : SpinBox = %SceneCollectionSpinbox
 @onready var debugLevelSelect : HBoxContainer = %DebugLevelSelect
 @onready var mainMenu = %MainMenu
-@onready var settingsMenu = %Settings
+@onready var settingsMenu = %SettingsMenu
 
 var timerTime : float
+var currentMenu : Menu
 
 func _ready() -> void:
 	if mainMenu:
 		mainMenu.get_child(0).grab_focus()
+		currentMenu = mainMenu
 	
-	AudioManager.kill_music()
+	Global.reset_singletons()
+	
 	if music:
 		AudioManager.fadeInBGTrack(music)
 	
@@ -23,12 +26,25 @@ func _ready() -> void:
 		timerTime = circleTimer.timeToFill
 		circleTimer.activate()
 	
-	if sceneCollectionSpinbox:
-		sceneCollectionSpinbox.max_value = sceneCollection.size() - 1
-	
+
 	if debugLevelSelect:
 		if not OS.is_debug_build():
 			debugLevelSelect.hide()
+		elif sceneCollectionSpinbox:
+			sceneCollectionSpinbox.max_value = sceneCollection.size() - 1
+
+# check for controller inputs, in case no button is focused
+func _input(event: InputEvent) -> void:
+	var focusOwner = get_viewport().gui_get_focus_owner()
+	if focusOwner == null:
+		for direction in ["ui_up", "ui_down", "ui_left", "ui_right"]:
+			if event.is_action_pressed(direction):
+				get_viewport().set_input_as_handled()
+				focus()
+				break
+
+func focus():
+	currentMenu.defaultFocus.grab_focus()
 
 func return_to_main_menu():
 	if settingsMenu:
@@ -36,6 +52,8 @@ func return_to_main_menu():
 	
 	if mainMenu:
 		mainMenu.show()
+		mainMenu.get_child(0).grab_focus()
+		currentMenu = mainMenu
 	
 
 func show_settings_menu():
@@ -44,6 +62,8 @@ func show_settings_menu():
 		
 	if settingsMenu:
 		settingsMenu.show()
+		settingsMenu.get_child(0).get_child(1).grab_focus()
+		currentMenu = settingsMenu
 
 
 
