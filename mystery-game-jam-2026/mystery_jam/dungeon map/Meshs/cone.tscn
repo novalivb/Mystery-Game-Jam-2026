@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c7isf4epda1mt"]
+
+[ext_resource type="Material" uid="uid://chges4m4f5u52" path="res://dungeon map/textures/door.tres" id="1_0x5hx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_btsdv"]
+size = Vector3(0.4, 0.05, 0.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ygpkf"]
+top_radius = 0.05
+bottom_radius = 0.2
+height = 0.6
+
+[node name="cone" type="CSGMesh3D" unique_id=1236522531]
+mesh = SubResource("BoxMesh_btsdv")
+material = ExtResource("1_0x5hx")
+
+[node name="cone2" type="CSGMesh3D" parent="." unique_id=979542333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30520073, -0.0035372972)
+mesh = SubResource("CylinderMesh_ygpkf")
+material = ExtResource("1_0x5hx")

@@ -38,8 +38,54 @@ radius = 1.565
 script = ExtResource("1_edhey")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=383444095]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 4.703622, 0)
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, -0.66598606, 4.60117, 0)
+light_energy = 0.0
 shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="DirectionalLight3D" unique_id=379304878]
+transform = Transform3D(1, 0, -4.4703484e-08, 0, 1, 2.9802322e-08, 4.4703484e-08, 0, 1, -2.4659317, 5.1652946, -2.982184)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="DirectionalLight3D" unique_id=306479576]
+transform = Transform3D(1, -2.9802322e-08, -4.4703484e-08, 2.9802322e-08, 1, 2.9802322e-08, 7.4505806e-08, 5.9604645e-08, 1, 3.5732293, 10.76902, -3.3615067)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1167773781]
+transform = Transform3D(1, -2.9802322e-08, -4.4703484e-08, 2.9802322e-08, 1, 2.9802322e-08, 4.4703484e-08, 2.9802322e-08, 1, 0.710923, 0.40001345, -0.23094773)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1207388052]
+transform = Transform3D(1, -2.9802322e-08, -4.4703484e-08, 2.9802322e-08, 1, 2.9802322e-08, 5.9604645e-08, 5.9604645e-08, 1, 4.670986, -5.540081, 3.198567)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="DirectionalLight3D" unique_id=539583666]
+transform = Transform3D(1, -2.9802322e-08, -4.4703484e-08, 2.9802322e-08, 1, 2.9802322e-08, 7.4505806e-08, 5.9604645e-08, 1, 7.879679, -10.353119, 5.9773765)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1860621303]
+transform = Transform3D(1.0000001, 5.9604645e-08, -8.940697e-08, 0, 1, -2.9802322e-08, 1.0430813e-07, 5.9604645e-08, 0.99999994, 10.485811, -14.948125, 8.630304)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1390783163]
+transform = Transform3D(1.0000001, -2.9802322e-08, -8.940697e-08, 2.9802322e-08, 1, -2.9802322e-08, 1.0430813e-07, 5.9604645e-08, 0.99999994, 2.1302056, -13.457484, 7.7696834)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1570815377]
+transform = Transform3D(1.0000001, 5.9604645e-08, -8.940697e-08, 0, 1, -2.9802322e-08, 1.0430813e-07, 5.9604645e-08, 0.99999994, 14.807882, -6.889016, 3.977377)
+light_energy = 3.376
+omni_range = 9.12
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1973616022]
+transform = Transform3D(1.0000001, -2.9802322e-08, -8.940697e-08, 2.9802322e-08, 1, -2.9802322e-08, 1.0430813e-07, 5.9604645e-08, 0.99999994, 14.807884, -6.889015, 3.9773774)
+light_energy = 3.376
+omni_range = 9.12
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=182495902]
 environment = SubResource("Environment_sd18g")

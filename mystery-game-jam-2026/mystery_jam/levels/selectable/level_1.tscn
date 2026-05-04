@@ -13,12 +13,32 @@
 [ext_resource type="PackedScene" uid="uid://c2e47spqa57u8" path="res://assets/Models/npc_4.tscn" id="7_qwp6s"]
 [ext_resource type="PackedScene" uid="uid://3lj3ds8nvai2" path="res://assets/Models/npc_5.tscn" id="8_vq4y4"]
 [ext_resource type="PackedScene" uid="uid://h73y82egrg25" path="res://dungeon map/box_footlocker.tscn" id="9_rmflk"]
+[ext_resource type="Material" uid="uid://chges4m4f5u52" path="res://dungeon map/textures/door.tres" id="12_4ppoy"]
+[ext_resource type="PackedScene" uid="uid://buw2bk47qgsvb" path="res://resources/items/lock_pick.tscn" id="13_vq4y4"]
+[ext_resource type="Script" uid="uid://dtoxn7fxwcivx" path="res://resources/items/lock_pick.gd" id="15_0wmlj"]
+[ext_resource type="PackedScene" uid="uid://t2v05j5jenmt" path="res://levels/useful-objects/level_end_trigger.tscn" id="15_qwp6s"]
+[ext_resource type="PackedScene" uid="uid://dt61xe8u4l3us" path="res://levels/useful-objects/safe_area.tscn" id="16_qwp6s"]
 
 [sub_resource type="Environment" id="Environment_a1gvy"]
+background_mode = 1
+background_energy_multiplier = 2.0
+ambient_light_color = Color(0.7320909, 0.75927395, 0.5695969, 1)
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_rmflk"]
 
 [sub_resource type="Compositor" id="Compositor_qnhbr"]
+
+[sub_resource type="TextMesh" id="TextMesh_vq4y4"]
+text = "Under 
+Construction"
+font_size = 32
+
+[sub_resource type="TextMesh" id="TextMesh_qwp6s"]
+text = "EXIT"
+font_size = 54
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vq4y4"]
+albedo_color = Color(1, 0.2454274, 0.1860829, 1)
 
 [sub_resource type="Curve3D" id="Curve3D_qnhbr"]
 closed = true
@@ -28,12 +48,84 @@ _data = {
 }
 point_count = 10
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwgl6"]
+size = Vector3(4.336792, 2.3770752, 4.850586)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vq4y4"]
+size = Vector3(5.7419434, 2.468628, 3.75)
+
 [node name="level 1" type="Node3D" unique_id=964185030]
 script = ExtResource("1_0cyxu")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=877251966]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 6.0659738, 0)
+transform = Transform3D(0.70264786, 0.7095077, -0.05371067, -0.47682923, 0.52555627, 0.704574, 0.5281286, -0.46945658, 0.707595, 8.545607, 12.235138, -2.5063515)
+light_energy = 0.0
 shadow_enabled = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1765835282]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, -4.6567807, -1.9020586, -17.184372)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="DirectionalLight3D" unique_id=372256773]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, -2.1607852, -4.120246, -13.840577)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1462547878]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, 0.7444657, -6.7032576, -9.947693)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="DirectionalLight3D" unique_id=905897765]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, -1.7232364, 1.0601263, -17.408611)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1123177266]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, 0.77276003, -1.158062, -14.064817)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="DirectionalLight3D" unique_id=820546297]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, 2.9998827, -3.1382809, -11.0805)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="DirectionalLight3D" unique_id=526722503]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, -8.493809, -5.7765446, -16.891066)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1728031680]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, -5.9978123, -7.9947324, -13.547272)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1209907172]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, -3.6858888, -10.050331, -10.449336)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1877596369]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, 3.9830227, -9.58203, -5.608617)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="DirectionalLight3D" unique_id=1686967118]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, 1.1440626, -14.10737, -4.1543646)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="DirectionalLight3D" unique_id=724503346]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, 9.535432, -6.227127, -4.3534355)
+light_energy = 1.95
+omni_range = 10.492
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="DirectionalLight3D" unique_id=31494134]
+transform = Transform3D(0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 5.9604645e-08, 0, -5.9604645e-08, 1, 13.094285, -2.6335306, -4.625476)
+light_energy = 1.95
+omni_range = 10.492
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1720275635]
 environment = SubResource("Environment_a1gvy")
@@ -45,12 +137,15 @@ compositor = SubResource("Compositor_qnhbr")
 [node name="GuardBasic" parent="Enemies" unique_id=110385996 instance=ExtResource("3_rmflk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4197984, 0, 15.106098)
 
+[node name="SightCheck" parent="Enemies/GuardBasic/DetectionArea" parent_id_path=PackedInt32Array(110385996, 989754966) index="1" unique_id=1856328597]
+collide_with_areas = true
+
 [node name="FollowPathBehavior" parent="Enemies/GuardBasic" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("4_qnhbr")]
 path = NodePath("../../../GuardPath")
 guard = NodePath("..")
 
 [node name="npc" parent="Enemies" unique_id=1809490929 instance=ExtResource("4_fgccm")]
-transform = Transform3D(1, 0, 0, 0, 0.8315472, -0.55545413, 0, 0.55545413, 0.8315472, -1, -1, -6.4085426)
+transform = Transform3D(0.18301272, -0.9607227, -0.20861045, 0.9659258, 0.21522026, -0.14376211, 0.18301271, -0.17519191, 0.9673749, -0.48683453, 0, -4.4432173)
 
 [node name="npc2" parent="Enemies" unique_id=694144926 instance=ExtResource("5_i8ui2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9343143, -0.7177501, -13.293928)
@@ -73,7 +168,7 @@ transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660
 [node name="Interactables" type="Node3D" parent="." unique_id=1664601658]
 
 [node name="box" parent="Interactables" unique_id=1812976032 instance=ExtResource("9_rmflk")]
-transform = Transform3D(-1.1920929e-07, 0, 0.7863947, 0, 1, 0, -1, 0, -7.4505806e-08, 1.316616, -0.87914336, 1.8492827)
+transform = Transform3D(-1.1920929e-07, 0, 0.7863947, 0, 1, 0, -1, 0, -7.4505806e-08, 1.4375596, -1.1805536, 1.8492827)
 locked = true
 speed_open = 1.0
 prompt_message = "pick lock"
@@ -112,19 +207,53 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.00
 need_key = true
 prompt_message = "open"
 
+[node name="construction" type="MeshInstance3D" parent="Interactables" unique_id=1231861456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.975027, 0.19565022, -17.92337)
+mesh = SubResource("TextMesh_vq4y4")
+surface_material_override/0 = ExtResource("12_4ppoy")
+
+[node name="construction2" type="MeshInstance3D" parent="Interactables" unique_id=762812978]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.893089, 1.4868416, 2.995161)
+mesh = SubResource("TextMesh_qwp6s")
+surface_material_override/0 = SubResource("StandardMaterial3D_vq4y4")
+
+[node name="lock_pick" parent="Interactables" unique_id=1077707584 instance=ExtResource("13_vq4y4")]
+transform = Transform3D(-7.5497894e-08, -1, 1.509958e-07, -1, 7.54979e-08, 4.3711385e-08, -4.3711395e-08, -1.509958e-07, -1, -1.426323, -0.17168617, -17.430773)
+script = ExtResource("15_0wmlj")
+prompt_message = "Grab Lockpick"
+
+[node name="Area3D2" type="Area3D" parent="Interactables/lock_pick" unique_id=1796591649]
+
 [node name="GridMap" type="GridMap" parent="." unique_id=698610124]
 mesh_library = ExtResource("7_a1gvy")
 collision_layer = 2
 collision_mask = 2
 data = {
-"cells": PackedInt32Array(-65533, 2, 1441808, -65534, 2, 1048581, -65535, 2, 1048581, -65534, 3, 4, -65536, 3, 4, -65535, 3, 3, -65536, 2, 20, -65533, 65534, 16, -65533, 65535, 1048581, -65533, 0, 1048596, -65534, 65533, 655365, -65534, 65532, 655365, -65534, 65531, 655365, -65536, 65533, 15, -65534, 65530, 655365, -65534, 65529, 655365, -65534, 65528, 655365, -65536, 65534, 1048592, -65536, 65535, 23, -65536, 0, 22, -65534, 1, 1048581, -65535, 0, 1048581, -65535, 1, 1048581, -65534, 0, 1048581, -65535, 65535, 1048581, -65535, 65534, 1048581, -65534, 65534, 1048581, -65534, 65535, 1048581, -65532, 65535, 1048579, -65536, 1, 21, -65533, 65533, 655374, -65535, 65533, 655365, -65535, 65532, 655365, -65535, 65531, 655365, -65535, 65530, 655365, -65535, 65529, 655365, -65535, 65528, 655365, -65536, 65531, 14, -65536, 65529, 14, -65536, 65527, 14, -65533, 65527, 655375, -65533, 65529, 655375, -65533, 65531, 655375, -1, 65533, 1048578, -1, 65531, 1441794, -1, 65529, 1441794, -1, 65527, 1441794, -65532, 65527, 1441794, -65532, 65529, 1441794, -65532, 65531, 1441794, -65532, 65533, 1048578, -65532, 65528, 1048581, -65532, 65530, 1048581, -65532, 65532, 1048581, -1, 65532, 1048581, -1, 65530, 1048581, -1, 65528, 1048581, -65531, 65527, 1048604, -65531, 65530, 1441793, -65531, 65533, 1048578, -65531, 65532, 1441793, -2, 65532, 1048577, -2, 65530, 1048577, -2, 65528, 1048577, -2, 65529, 1048604, -2, 65531, 1048604, -2, 65533, 1048578, -2, 65527, 1048604, -65534, 65527, 655365, -65534, 65526, 655364, -65535, 65526, 655364, -65535, 65527, 655365, -3, 65529, 1441795, -1, 2, 20, -1, 65535, 32, -2, 1, 1441796, -2, 65535, 1441796, -2, 0, 1441796, -1, 1, 1048577, -1, 0, 1048577, -65532, 1, 25, -65531, 1, 25, -65531, 0, 655385, -65530, 1, 1048594, -65530, 0, 1048595, -65532, 0, 1048592, -65531, 65531, 1048604, -65531, 65528, 1441793, -65531, 65529, 1048604, -65533, 65532, 5, -65533, 65530, 5, -65533, 65528, 5, -65536, 65528, 5, -65536, 65530, 5, -65536, 65532, 5, -3, 65533, 1441795, -65530, 65533, 1048579, -3, 65531, 1441795, -3, 65527, 1441795, -65530, 65531, 1048579, -65530, 65529, 1048579, -65530, 65527, 1048579, -2, 2, 1441795)
+"cells": PackedInt32Array(-65533, 2, 1441808, -65534, 2, 1048581, -65535, 2, 1048581, -65534, 3, 4, -65536, 3, 4, -65535, 3, 3, -65536, 2, 20, -65533, 65534, 16, -65533, 65535, 1048581, -65533, 0, 1048596, -65534, 65533, 655365, -65534, 65532, 655365, -65534, 65531, 655365, -65536, 65533, 15, -65534, 65530, 655365, -65534, 65529, 655365, -65534, 65528, 655365, -65536, 65534, 1048592, -65536, 65535, 23, -65536, 0, 22, -65534, 1, 1048581, -65535, 0, 1048581, -65535, 1, 1048581, -65534, 0, 1048581, -65535, 65535, 1048581, -65535, 65534, 1048581, -65534, 65534, 1048581, -65534, 65535, 1048581, -65532, 65535, 1048579, -65536, 1, 21, -65533, 65533, 655374, -65535, 65533, 655365, -65535, 65532, 655365, -65535, 65531, 655365, -65535, 65530, 655365, -65535, 65529, 655365, -65535, 65528, 655365, -65536, 65531, 14, -65536, 65529, 14, -65536, 65527, 14, -65533, 65527, 655375, -65533, 65529, 655375, -65533, 65531, 655375, -1, 65533, 1048578, -1, 65531, 1441794, -1, 65529, 1441794, -1, 65527, 1441794, -65532, 65527, 1441794, -65532, 65529, 1441794, -65532, 65531, 1441794, -65532, 65533, 1048578, -65532, 65528, 1048581, -65532, 65530, 1048581, -65532, 65532, 1048581, -1, 65532, 1048581, -1, 65530, 1048581, -1, 65528, 1048581, -65531, 65527, 1048604, -65531, 65530, 1441793, -65531, 65533, 1048578, -65531, 65532, 1441793, -2, 65532, 1048577, -2, 65530, 1048577, -2, 65528, 1048577, -2, 65529, 1048604, -2, 65531, 1048604, -2, 65533, 1048578, -2, 65527, 1048604, -65534, 65527, 1441825, -65534, 65526, 655361, -65535, 65526, 655361, -65535, 65527, 1441825, -3, 65529, 1441795, -1, 2, 20, -1, 65535, 32, -2, 1, 1441796, -2, 65535, 1441796, -2, 0, 1441796, -1, 1, 1048577, -1, 0, 1048577, -65532, 1, 25, -65531, 1, 25, -65531, 0, 655385, -65530, 1, 20, -65530, 0, 655380, -65532, 0, 1048592, -65531, 65531, 1048604, -65531, 65528, 1441793, -65531, 65529, 1048604, -65533, 65532, 5, -65533, 65530, 5, -65533, 65528, 5, -65536, 65528, 5, -65536, 65530, 5, -65536, 65532, 5, -3, 65533, 1441795, -65530, 65533, 1048579, -3, 65531, 1441795, -3, 65527, 1441795, -65530, 65531, 1048579, -65530, 65529, 1048579, -65530, 65527, 1048579, -2, 2, 1441795, -65529, 0, 655380, -65528, 0, 655380, -65527, 0, 1048593, -65529, 1, 20, -65528, 1, 20, -65527, 1, 17, -65526, 1, 1048594, -65526, 0, 1048595, -65527, 2, 3, -65527, 65535, 655363, -65534, 65525, 655368, -65535, 65525, 655368, -65533, 65524, 1048579, -65533, 65525, 1048579, -65536, 65525, 1441795, -65535, 65524, 655369, -65534, 65524, 655369, -65536, 65524, 1441795, -65536, 65526, 1441795, -65533, 65526, 1048579, 65535, 65529, 655394, 65534, 65529, 655394, 65535, 65531, 655394, 0, 65531, 655394, 65534, 65531, 655394, 65534, 65534, 655394, 65535, 65534, 655394, 0, 65534, 35, 65535, 65535, 655394, 65535, 3, 655394, 0, 3, 655394, 1, 3, 655394, 2, 3, 655394, 3, 1, 1048610, 3, 0, 1048610, 3, 65535, 1048610, 5, 65533, 1048610, 5, 65532, 1048610, 5, 65531, 1048610, 5, 65530, 34, 6, 65530, 1441826, 5, 65529, 1048610, 5, 65528, 34, 5, 65527, 1048610, 5, 65526, 34, 4, 65526, 34, 3, 65526, 34, 2, 65526, 34, 1, 65526, 34, 0, 65526, 34, 65535, 65526, 34, 4, 65528, 34, 3, 65528, 34, 3, 65530, 34, 4, 65530, 34, 6, 65528, 1441826, 4, 65534, 655394, 5, 65534, 655394, 3, 65534, 1441827, 3, 65533, 34, 65535, 0, 1441826, 65535, 1, 1441826, 65535, 2, 1441826, 65534, 65535, 1048610, 65534, 65527, 655394, 65533, 65527, 1048610, 65533, 65528, 1048610, 65533, 65529, 1048610, 65533, 65530, 1048610, 65533, 65531, 1048610, 65533, 65532, 1048610, 65533, 65533, 1048610, 0, 65529, 655394, 3, 2, 35, 0, 65533, 34)
 }
-metadata/_editor_floor_ = Vector3(0, -1, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="GuardPath" parent="." unique_id=1263143409 instance=ExtResource("7_fgccm")]
 transform = Transform3D(-0.9999939, 0, -0.003490592, 0, 1, 0, 0.003490592, 0, -0.9999939, 3.8914948, -0.8796464, 4.9023004)
 curve = SubResource("Curve3D_qnhbr")
 
+[node name="LevelEndTrigger" parent="." unique_id=1886029501 instance=ExtResource("15_qwp6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, -1, 2)
+levelPathOrUID = &"res://levels/selectable/level_1.tscn"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelEndTrigger" unique_id=1421929601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6190376, 0.6885376, -0.08169031)
+shape = SubResource("BoxShape3D_vwgl6")
+
+[node name="SafeArea" parent="." unique_id=1672659817 instance=ExtResource("16_qwp6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.376347, -0.8999977, -15.828692)
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeArea" unique_id=219783128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425415, 0.73431396, -0.17871189)
+shape = SubResource("BoxShape3D_vq4y4")
+
+[editable path="Enemies/GuardBasic"]
 [editable path="Interactables/exit"]
 [editable path="Interactables/cell_door"]
 [editable path="Interactables/cell_door2"]
@@ -132,3 +261,4 @@ curve = SubResource("Curve3D_qnhbr")
 [editable path="Interactables/cell_door4"]
 [editable path="Interactables/cell_door5"]
 [editable path="Interactables/cell_door6"]
+[editable path="Interactables/lock_pick"]
