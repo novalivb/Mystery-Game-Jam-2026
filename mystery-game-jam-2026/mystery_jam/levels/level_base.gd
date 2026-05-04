@@ -11,6 +11,7 @@ class_name Level extends Node3D
 var currentScenario = 0
 
 func _ready() -> void:
+	ScoreTracker.start_timer()
 	HUD.interactionBar.deactivate()
 	AudioManager.bgMusic.stop()
 	if levelMusic:
@@ -44,6 +45,19 @@ func _ready() -> void:
 		for child in enemies.get_children():
 			if child is Guard:
 				child.targetTimeout.connect(_on_guard_target_timeout)
+
+## disables player processing and score penalty timer to display dialog
+func pause_for_dialog(messages_ : Array[String] = [""]):
+	ScoreTracker.timeFrozen = true
+	HUD.pop_up_messages(messages_)
+	HUD.textPopup.exited.connect(dialog_ended, CONNECT_ONE_SHOT)
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	
+## returns player processing and score penalty timer
+func dialog_ended():
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	ScoreTracker.timeFrozen = false
+
 
 ## triggered whenever a guard captures a player
 func _on_guard_target_timeout(_target):

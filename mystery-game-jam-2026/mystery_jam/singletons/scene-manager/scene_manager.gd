@@ -11,6 +11,7 @@ func _ready() -> void:
 
 # enable load processing
 func load_scene(path: StringName) -> void:
+	ScoreTracker.inLoading = true
 	LoadingScreen.process_mode = Node.PROCESS_MODE_ALWAYS
 	LoadingScreen.show()
 	LoadingScreen.load(path)
@@ -39,5 +40,7 @@ func _on_loading_screen_loaded(path: StringName):
 	# hide and disable loading screen again
 	LoadingScreen.hide()
 	LoadingScreen.process_mode = Node.PROCESS_MODE_DISABLED
+	
+	ScoreTracker.inLoading = false
 	
 	finishedLoading.emit()

@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @export var music : AudioStream
+@export var startLevelPath : StringName
 @export var sceneCollection : Array[StringName]
 
 @onready var circleTimer : TimedCircularProgressBar = %CircleTimer
@@ -98,3 +99,11 @@ func _on_settings_button_pressed() -> void:
 
 func _on_settings_back_button_pressed() -> void:
 	return_to_main_menu()
+
+
+func _on_start_button_pressed() -> void:
+	ScoreTracker.reset()
+	
+	# load start level
+	if startLevelPath:
+		SceneManager.load_scene(startLevelPath)

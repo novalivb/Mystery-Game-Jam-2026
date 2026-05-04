@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dr6ivhy7oabq3"]
+
+[ext_resource type="Script" uid="uid://dhhgn8h46mcn1" path="res://singletons/score-tracker/score_tracker.gd" id="1_4t3m3"]
+
+[node name="ScoreTracker" type="Node" unique_id=2016921557 node_paths=PackedStringArray("levelGraceTimer")]
+script = ExtResource("1_4t3m3")
+debug = true
+levelGraceTimer = NodePath("LevelGraceTime")
+
+[node name="LevelGraceTime" type="Timer" parent="." unique_id=612420118]
+wait_time = 10.0
+
+[connection signal="timeout" from="LevelGraceTime" to="." method="_on_level_grace_time_timeout"]

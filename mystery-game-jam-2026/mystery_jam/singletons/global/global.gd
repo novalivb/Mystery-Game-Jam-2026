@@ -23,6 +23,7 @@ func register_player(player_):
 func reset_singletons():
 	HUD.hide_all()
 	AudioManager.kill_music()
+	ScoreTracker.reset()
 	
 	
 	

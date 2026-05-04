@@ -7,18 +7,18 @@ extends Level
 func _ready() -> void:
 	super._ready()
 	
+	
+	# show first dialog immediately
 	if not howToMove.is_empty():
 		pause_for_dialog(howToMove)
 
-func pause_for_dialog(messages_ : Array[String] = [""]):
-	HUD.pop_up_messages(messages_)
-	HUD.textPopup.exited.connect(dialog_ended, CONNECT_ONE_SHOT)
-	player.process_mode = Node.PROCESS_MODE_DISABLED
-	
 
-func dialog_ended():
-	player.process_mode = Node.PROCESS_MODE_ALWAYS
 
+
+
+
+
+# level specific
 func _on_interact_tutorial_trigger_body_entered(body: Node3D) -> void:
 	if body is Player:
 		pause_for_dialog(howToInteract)

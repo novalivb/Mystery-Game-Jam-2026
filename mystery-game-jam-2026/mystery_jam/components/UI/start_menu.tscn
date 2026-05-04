@@ -14,6 +14,7 @@
 [node name="StartMenu" type="CanvasLayer" unique_id=1774489312]
 script = ExtResource("1_ym5fb")
 music = ExtResource("2_ginxk")
+startLevelPath = &"uid://c3lg3tnumoglc"
 sceneCollection = Array[StringName]([&"uid://hh2musn2oksu", &"uid://phyr5xjkwx76"])
 
 [node name="ScreenEdge" type="MarginContainer" parent="." unique_id=218770115]
@@ -196,6 +197,7 @@ text = "Team Name"
 [connection signal="drained" from="ScreenEdge/LeftHalf/CenterContainer/CircleTimer" to="." method="_on_circle_timer_drained"]
 [connection signal="filled" from="ScreenEdge/LeftHalf/CenterContainer/CircleTimer" to="." method="_on_circle_timer_filled"]
 [connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/SettingsMenu/VBoxContainer/SettingsBackButton" to="." method="_on_settings_back_button_pressed"]
+[connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/DebugLevelSelect/ExportedSceneButton" to="." method="_on_exported_scene_button_pressed"]
