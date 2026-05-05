@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://xbvuhuxt2qxp"]
+
+[ext_resource type="Script" uid="uid://cqnlvye1xo0r0" path="res://components/UI/end_screen.gd" id="1_mrjul"]
+[ext_resource type="Texture2D" uid="uid://dtscwjl6wlmmn" path="res://assets/UI/end_screen.png" id="2_upvno"]
+[ext_resource type="Theme" uid="uid://iikeb0tdoycn" path="res://assets/UI/menu_theme.tres" id="3_e82q6"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_32k4f"]
+
+[node name="EndScreen" type="Control" unique_id=1781351099]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mrjul")
+headlineText = "MULTIPLE PRISONERS REPORTEDLY MISSING"
+bodyTextA = "Amidst an ongoing investigation, authorities have discovered no less than five escaped convicts, all from different facilities."
+bodyTextB = "According to a whistleblower, someone has made $%d by training an ai to escape for them. However, there is very little evidence to support this claim."
+
+[node name="BG" type="TextureRect" parent="." unique_id=1004532026]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_32k4f")
+
+[node name="Paper" type="TextureRect" parent="." unique_id=1583798720]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -600.0
+offset_right = 500.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_upvno")
+
+[node name="Headline" type="Label" parent="Paper" unique_id=63222645]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -277.0
+offset_top = 23.0
+offset_right = 340.0
+offset_bottom = 126.0
+grow_horizontal = 2
+theme = ExtResource("3_e82q6")
+theme_override_colors/font_color = Color(0.95546883, 0.82489944, 0.6983932, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 53
+text = "MULTIPLE CONVICTS
+REPORTEDLY MISSING"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Paper" unique_id=1803197079]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -130.0
+offset_right = 318.0
+offset_bottom = 289.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_e82q6")
+theme_override_colors/font_color = Color(0.9529412, 0.8235294, 0.69803923, 1)
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 2
+
+[node name="WaitTime" type="Timer" parent="." unique_id=1922593232]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="timeout" from="WaitTime" to="." method="_on_wait_time_timeout"]

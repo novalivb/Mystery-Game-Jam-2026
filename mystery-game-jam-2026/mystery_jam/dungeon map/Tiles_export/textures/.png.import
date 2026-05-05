@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhjye53tuo15b"
 path.s3tc="res://.godot/imported/.png-7fb6dbcfc441b591cd9315bb47b80fb2.s3tc.ctex"
+path.etc2="res://.godot/imported/.png-7fb6dbcfc441b591cd9315bb47b80fb2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://dungeon map/Tiles_export/textures/.png"
-dest_files=["res://.godot/imported/.png-7fb6dbcfc441b591cd9315bb47b80fb2.s3tc.ctex"]
+dest_files=["res://.godot/imported/.png-7fb6dbcfc441b591cd9315bb47b80fb2.s3tc.ctex", "res://.godot/imported/.png-7fb6dbcfc441b591cd9315bb47b80fb2.etc2.ctex"]
 
 [params]
 

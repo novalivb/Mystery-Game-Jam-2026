@@ -7,6 +7,7 @@ signal targetTimeout(target)
 @export var debug : bool = false
 @export var alertSound : AudioStreamPlayer3D
 @export var catchSound : AudioStreamPlayer3D
+@export var visionTimeout : bool = false
 
 
 @onready var model : Node3D = $GuardModel
@@ -46,6 +47,9 @@ func _physics_process(delta: float) -> void:
 		
 		if not canSeeTarget:
 			timeDetected = 0
+			if not visionTimeout:
+				emoteDespawnTimer.stop()
+				kill_emotes()
 		
 		
 
@@ -91,6 +95,7 @@ func spot_target():
 			Color(randf_range(0, 1), randf_range(0, 1), randf_range(0, 1), 1.0))
 
 func lose_target():
+	emoteDespawnTimer.stop()
 	lostTarget.emit()
 	set_target_spotted(false)
 	target = null

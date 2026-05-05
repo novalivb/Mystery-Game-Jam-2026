@@ -12,14 +12,16 @@ func _ready() -> void:
 		prompt_message = "key needed"
 	else:
 		if locked:
-			prompt_message = "its locked"
+			prompt_message = "locked"
+		else:
+			prompt_message = "open?"
 func _physics_process(delta: float) -> void:
 	if need_key == true and Inven.inventory.has(key_id) == false:
 		prompt_message = "key needed"
 	else:
 		if locked:
 			if Inven.inventory.has(key_id):
-				prompt_message = "unlock"
+				prompt_message = "unlock?"
 			elif Inven.inventory.has("Lockpick"):
 				prompt_message = "pick lock? "
 func interact():
@@ -33,7 +35,7 @@ func interact():
 			if Inven.inventory.has("Lockpick"):
 				unlock()
 			else:	
-				prompt_message = "if only you has someway to unlock it.."
+				prompt_message = "if only you had some way to pick it.."
 	else:
 		_opened()
 

@@ -47,3 +47,7 @@ func set_enemy_nearby_volume(linear: float):
 
 func on_ui_button_accepted():
 	uiAcceptSound.play()
+
+
+func _on_bg_music_finished() -> void:
+	bgMusic.play()

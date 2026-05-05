@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dju0qhjxs4bkb"
 path.s3tc="res://.godot/imported/rocky_terrain_02_spec_4k.png-963c6541dbf3f2c06f743ed1dcdec954.s3tc.ctex"
+path.etc2="res://.godot/imported/rocky_terrain_02_spec_4k.png-963c6541dbf3f2c06f743ed1dcdec954.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://dungeon map/textures/rocky_terrain_02_spec_4k.png"
-dest_files=["res://.godot/imported/rocky_terrain_02_spec_4k.png-963c6541dbf3f2c06f743ed1dcdec954.s3tc.ctex"]
+dest_files=["res://.godot/imported/rocky_terrain_02_spec_4k.png-963c6541dbf3f2c06f743ed1dcdec954.s3tc.ctex", "res://.godot/imported/rocky_terrain_02_spec_4k.png-963c6541dbf3f2c06f743ed1dcdec954.etc2.ctex"]
 
 [params]
 

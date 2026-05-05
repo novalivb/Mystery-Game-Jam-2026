@@ -14,7 +14,7 @@
 [node name="StartMenu" type="CanvasLayer" unique_id=1774489312]
 script = ExtResource("1_ym5fb")
 music = ExtResource("2_ginxk")
-startLevelPath = &"uid://c3lg3tnumoglc"
+startLevelPath = &"uid://msf1lic6jq2s"
 sceneCollection = Array[StringName]([&"uid://hh2musn2oksu", &"uid://phyr5xjkwx76"])
 
 [node name="ScreenEdge" type="MarginContainer" parent="." unique_id=218770115]
@@ -150,6 +150,16 @@ flat = true
 alignment = 2
 script = ExtResource("4_11gey")
 
+[node name="ControlsButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=13559961]
+visible = false
+layout_mode = 2
+theme = ExtResource("5_iq4bd")
+text = "CONTROLS
+"
+flat = true
+alignment = 2
+script = ExtResource("4_11gey")
+
 [node name="QuitButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=1963425076]
 layout_mode = 2
 size_flags_vertical = 3
@@ -188,7 +198,7 @@ offset_right = 1136.0
 offset_bottom = -40.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 18
-text = "Team Name"
+text = "Harambe Games"
 
 [node name="BG" type="Node3D" parent="." unique_id=618946691]
 

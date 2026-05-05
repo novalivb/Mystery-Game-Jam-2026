@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct3mbunkss31t"
-path.bptc="res://.godot/imported/wood_inlaid_stone_wall_rough_4k.exr-b49da3a7a09ea6b62b7d323c0ad35682.bptc.ctex"
+path="res://.godot/imported/wood_inlaid_stone_wall_rough_4k.exr-b49da3a7a09ea6b62b7d323c0ad35682.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/wood_inlaid_stone_wall_4k.blend/textures/wood_inlaid_stone_wall_rough_4k.exr"
-dest_files=["res://.godot/imported/wood_inlaid_stone_wall_rough_4k.exr-b49da3a7a09ea6b62b7d323c0ad35682.bptc.ctex"]
+dest_files=["res://.godot/imported/wood_inlaid_stone_wall_rough_4k.exr-b49da3a7a09ea6b62b7d323c0ad35682.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

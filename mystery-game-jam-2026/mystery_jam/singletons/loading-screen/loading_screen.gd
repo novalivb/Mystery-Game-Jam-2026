@@ -9,9 +9,20 @@ var progressValue: float = 0.0
 @export var barFillSpeed : int = 20
 @export var barFinishSpeed : int = 150
 
+@export var indicator : TimedCircularProgressBar
+
 # hide loading screen at start
 func _ready() -> void:
+	#if indicator:
+		#if indicator is TimedCircularProgressBar:
+			#indicator.activate()
+			#indicator.filled.connect(reverse_indicator)
+			#indicator.drained.connect(reverse_indicator)
 	hide()
+
+#func reverse_indicator():
+	#indicator.reverse_direction()
+	#indicator.activate_and_reset()
 
 func load(pathToLoad : StringName):
 	# set path and initiate load
@@ -23,6 +34,9 @@ func load(pathToLoad : StringName):
 func _process(delta: float) -> void:
 	if not path: return
 	
+	# indicate
+	
+	
 	# resource loader pushes progress values to the front
 	# of a supplied array
 	var progress := []
@@ -31,18 +45,16 @@ func _process(delta: float) -> void:
 	# if loading is in progress, slowly animate the bar filling
 	if status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_IN_PROGRESS:
 		progressValue = progress[0] * 100 # convert to percentage
-		progressBar.value = move_toward(progressBar.value, progressValue, delta * barFillSpeed)
+		indicator.value = move_toward(indicator.value, progressValue, delta * barFillSpeed)
 		
 	# if loading is complete, speed up the progress bar,
 	# then wait for it to finish filling, then signal
 	if status == ResourceLoader.ThreadLoadStatus.THREAD_LOAD_LOADED:
-		progressBar.value = move_toward(progressBar.value, 100.0, delta * barFinishSpeed)
+		indicator.value = move_toward(indicator.value, 100.0, delta * barFinishSpeed)
 		
 		
-		if progressBar.value >= 99.0:
+		if indicator.value >= 99.0:
 			scene_loaded.emit(path)
-			progressBar.value = 0
-		
-		
+			indicator.value = 0
 		
 		

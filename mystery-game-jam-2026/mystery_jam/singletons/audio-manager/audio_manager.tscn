@@ -26,3 +26,5 @@ parameters/looping = true
 stream = ExtResource("4_22ped")
 volume_db = -10.0
 bus = &"SFX"
+
+[connection signal="finished" from="BGMusic" to="." method="_on_bg_music_finished"]

@@ -13,10 +13,12 @@ var currentScenario = 0
 func _ready() -> void:
 	ScoreTracker.start_timer()
 	HUD.interactionBar.deactivate()
-	AudioManager.bgMusic.stop()
+	Inven.inventory.clear()
 	if levelMusic:
-		AudioManager.bgMusicBaseVolDB = linear_to_db(musicVolLinear)
-		AudioManager.fadeInBGTrack(levelMusic)
+		if not AudioManager.bgMusic.stream == levelMusic:
+			AudioManager.bgMusic.stop()
+			AudioManager.bgMusicBaseVolDB = linear_to_db(musicVolLinear)
+			AudioManager.fadeInBGTrack(levelMusic)
 		
 	
 	if not player:
@@ -39,6 +41,7 @@ func _ready() -> void:
 	
 	if mainCamera:
 		player.camera = mainCamera
+		mainCamera.target = player
 	
 	# scan enemies node for guards and connect their player captured signal
 	if enemies:
@@ -64,7 +67,7 @@ func _on_guard_target_timeout(_target):
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	AudioManager.kill_music()
 	await get_tree().create_timer(2).timeout
-	Global.return_to_start_menu()
+	SceneManager.load_scene(self.scene_file_path)
 
 
 ## Add 1 to scenario count, and then call the scenario

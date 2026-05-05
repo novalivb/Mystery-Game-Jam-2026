@@ -1,4 +1,7 @@
 extends Interactable
+
+signal item_collected
+
 @onready var playback : AnimationPlayer = $AnimationPlayer
 @onready var open := false
 @export var locked : bool = false
@@ -23,4 +26,5 @@ func interact():
 			playback.play("box_open",0 , 1)
 			open = true
 			Inven.add_item(Inven.Item_List["Brass Key"])
+			item_collected.emit()
 			return

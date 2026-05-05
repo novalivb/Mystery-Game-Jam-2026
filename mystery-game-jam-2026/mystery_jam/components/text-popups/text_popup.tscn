@@ -120,8 +120,7 @@ grow_vertical = 0
 theme = SubResource("Theme_8e4cp")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_jnfer")
 script = ExtResource("2_8e4cp")
-messageText = "THIS IS A TEST OF THE AUTOMATED MESSAGE ANIMATION SYSTEM. PLEASE TAKE NO ACTION."
-messages = Array[String](["Test: Message 1", "These messages are from...", "an exported array."])
+messageText = ""
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1226222090]
 layout_mode = 2
@@ -142,7 +141,6 @@ theme_override_constants/margin_bottom = 20
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 1
-text = "This is sample text. How does it look? Words and words and words and words and words and words and words and words and words and words and words and words..."
 vertical_alignment = 1
 autowrap_mode = 2
 clip_text = true

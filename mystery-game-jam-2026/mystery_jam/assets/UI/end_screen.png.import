@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dllomf5g2g522"
-valid=false
+uid="uid://dtscwjl6wlmmn"
+path="res://.godot/imported/end_screen.png-851c0805f8ac847e2aef890d2a6ecb41.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://assets/wood_inlaid_stone_wall_4k.blend/textures/wood_inlaid_stone_wall_nor_gl_4k.exr"
+source_file="res://assets/UI/end_screen.png"
+dest_files=["res://.godot/imported/end_screen.png-851c0805f8ac847e2aef890d2a6ecb41.ctex"]
 
 [params]
 

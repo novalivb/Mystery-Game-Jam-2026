@@ -6,6 +6,10 @@ signal selectionMade
 var popup = get_popup()
 
 func _ready() -> void:
+	if not OS.is_debug_build():
+		hide()
+		queue_free()
+	
 	focus_mode = Control.FOCUS_ALL
 	
 	popup.id_pressed.connect(_on_id_pressed)

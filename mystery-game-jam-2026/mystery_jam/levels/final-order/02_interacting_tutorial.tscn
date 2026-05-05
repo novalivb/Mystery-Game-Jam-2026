@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://ciql8mukiwklt"]
+
+[ext_resource type="Script" uid="uid://deb468k2t0nxo" path="res://levels/level-scripts/interacting_tutorial.gd" id="1_yw5af"]
+[ext_resource type="AudioStream" uid="uid://bdlp5i3gvc1wf" path="res://assets/music/mondamusic-dark-trap-512860.mp3" id="2_nby2l"]
+[ext_resource type="MeshLibrary" uid="uid://bsbvrefnav6a2" path="res://dungeon map/tilemap.tres" id="2_yw5af"]
+[ext_resource type="PackedScene" uid="uid://bm5t53kxi6dbu" path="res://dungeon map/Tiles_scene/jail_gate.tscn" id="3_2xqe0"]
+[ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="4_nby2l"]
+[ext_resource type="PackedScene" uid="uid://dubs0v7h0efme" path="res://player.tscn" id="5_ca5on"]
+[ext_resource type="Script" uid="uid://b24226ukas7w" path="res://levels/useful-objects/trigger_area.gd" id="6_2xqe0"]
+[ext_resource type="PackedScene" uid="uid://h73y82egrg25" path="res://dungeon map/box_footlocker.tscn" id="9_8vnci"]
+[ext_resource type="PackedScene" uid="uid://t2v05j5jenmt" path="res://levels/useful-objects/level_end_trigger.tscn" id="9_njf12"]
+
+[sub_resource type="Environment" id="Environment_yw5af"]
+background_mode = 1
+background_energy_multiplier = 2.0
+ambient_light_color = Color(0.7320909, 0.75927395, 0.5695969, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_2xqe0"]
+
+[sub_resource type="Compositor" id="Compositor_nby2l"]
+
+[sub_resource type="TextMesh" id="TextMesh_njf12"]
+text = "EXIT"
+font_size = 54
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vnci"]
+albedo_color = Color(1, 0.2454274, 0.1860829, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nby2l"]
+size = Vector3(1.4384766, 1.3339844, 3.1503906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vnci"]
+size = Vector3(3.0794678, 2.8892822, 5.640381)
+
+[node name="InteractingTutorial" type="Node3D" unique_id=659252820]
+script = ExtResource("1_yw5af")
+playerSpawnDialog = Array[String](["Another one?", "Why is there no security?", "I'll keep looking around."])
+openGateDialog = Array[String](["There's a gate here.", "Maybe if I interact with it..?
+(E/X/Sq)"])
+lockedDoorDialog = Array[String](["This gate doesn't look quite so easy..."])
+keyCollectDialog = Array[String](["I found an old brass key!"])
+levelMusic = ExtResource("2_nby2l")
+metadata/_custom_type_script = "uid://dmhenwpht1wjb"
+
+[node name="GridMap" type="GridMap" parent="." unique_id=810683506]
+mesh_library = ExtResource("2_yw5af")
+data = {
+"cells": PackedInt32Array(-65536, 0, 1048581, -65536, 65535, 1048581, -1, 65535, 1048581, -1, 0, 1048581, -65535, 0, 1048581, -65535, 65535, 10, -65535, 65534, 1441802, -65536, 65534, 1441802, -1, 65534, 1441802, -2, 65534, 1441807, -2, 65535, 2, -2, 0, 1048606, -2, 1, 2, -1, 1, 1048581, -65536, 1, 1048581, -65535, 1, 10, -65534, 1, 1048581, -65534, 0, 1048581, -65534, 65535, 1048581, -65534, 65534, 1048581, -2, 2, 1048590, -1, 2, 1048586, -65536, 2, 1048586, -65535, 2, 1048586, -65534, 2, 1048581, -65533, 2, 1048581, -65532, 2, 1048596, -65532, 1, 1048581, -65532, 0, 1048581, -65533, 0, 1048581, -65533, 65535, 1048581, -65533, 65534, 1048581, -65533, 65533, 655386, -65532, 65533, 1048600, -65532, 65534, 1048596, -65532, 65535, 1048581, -2, 65533, 655384, -1, 65533, 655386, -65536, 65533, 655386, -65535, 65533, 1, -65534, 65533, 655386, -65533, 1, 1048581, -2, 3, 1441816, -1, 3, 26, -65536, 3, 26, -65535, 3, 655361, -65534, 3, 26, -65533, 3, 26, -65532, 3, 24, 65534, 65535, 1441827, 65534, 0, 1441827, 65534, 1, 1441827, -65531, 0, 1441797, -65531, 65535, 1048577, -65531, 1, 1048577, -65530, 1, 24, -65530, 0, 1048596, -65530, 65535, 1048600, -65531, 2, 3, -65531, 65534, 655363, 6, 1, 1441795, 6, 2, 3, 5, 2, 3, 5, 65534, 655363, 6, 65534, 655363, 7, 65535, 1048579, 6, 0, 1441795, 4, 65535, 1441795, 4, 0, 1441795, 4, 1, 1441795, 65541, 1, 1441797, 65542, 1, 1441797, 65542, 0, 1441797, 65542, 65535, 1441797, 65541, 65535, 1441797, 65541, 0, 1441797)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1610152719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8718376, -1, 1.0621872)
+
+[node name="TrackingCamera" parent="." unique_id=2056178569 node_paths=PackedStringArray("target") instance=ExtResource("4_nby2l")]
+transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.7071068, -0.6123725, 0.35355335, 0, 11.278955, -8.901146)
+target = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1975686271 instance=ExtResource("5_ca5on")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9015975, 0, -57.330418)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=65917094]
+environment = SubResource("Environment_yw5af")
+camera_attributes = SubResource("CameraAttributesPractical_2xqe0")
+compositor = SubResource("Compositor_nby2l")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=764767493]
+transform = Transform3D(-0.24396648, -0.6713819, 0.6998048, -0.18530585, 0.7405862, 0.6459055, -0.95191497, 0.027901348, -0.3050892, 7.1901894, 12.235138, 4.6651583)
+light_energy = 1.345
+shadow_enabled = true
+
+[node name="EXIT" type="MeshInstance3D" parent="." unique_id=969339985]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.879798, 1.4868417, 0.99516106)
+mesh = SubResource("TextMesh_njf12")
+surface_material_override/0 = SubResource("StandardMaterial3D_8vnci")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="EXIT" unique_id=444473853]
+transform = Transform3D(1, 1.5514374e-08, -2.8458835e-09, -1.5514374e-08, 0.93489385, -0.35492748, -2.84588e-09, 0.35492748, 0.93489385, -1.1920929e-07, -0.63757634, 0.89376163)
+
+[node name="Interactables" type="Node3D" parent="." unique_id=438300238]
+
+[node name="gate" parent="Interactables" unique_id=1469523177 instance=ExtResource("3_2xqe0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -1, 1)
+locked = false
+prompt_message = "open? (E/X/Sq)"
+
+[node name="box" parent="Interactables" unique_id=1812976032 instance=ExtResource("9_8vnci")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3, -1, -5.262268)
+locked = true
+
+[node name="gate2" parent="Interactables" unique_id=1633410963 instance=ExtResource("3_2xqe0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -1, 1)
+need_key = true
+key_id = "Brass Key"
+
+[node name="Lights" type="Node3D" parent="." unique_id=592303709]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1857514149]
+transform = Transform3D(1.9106855e-15, -1, -4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -1, 0, -4.371139e-08, -0.24855614, 3.1994345, 1.3799684)
+light_color = Color(1, 0.81960785, 0.75686276, 1)
+spot_range = 6.585
+spot_attenuation = -0.85
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Lights" unique_id=1249871379]
+transform = Transform3D(1.9106855e-15, -1, -4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -1, 0, -4.371139e-08, 2.7372031, 3.1994345, -4.0950603)
+light_color = Color(1, 0.81960785, 0.75686276, 1)
+spot_range = 6.585
+spot_attenuation = -0.85
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="Lights" unique_id=2034995204]
+transform = Transform3D(1.9106855e-15, -1, -4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -1, 0, -4.371139e-08, 3.061326, 3.1994345, 6.2759)
+light_color = Color(1, 0.81960785, 0.75686276, 1)
+spot_range = 6.585
+spot_attenuation = -0.85
+
+[node name="SpotLight3D4" type="SpotLight3D" parent="Lights" unique_id=58048227]
+transform = Transform3D(1.9106855e-15, -1, -4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -1, 0, -4.371139e-08, 7.160339, 3.1994345, 1.137752)
+light_color = Color(1, 0.81960785, 0.75686276, 1)
+spot_range = 6.585
+spot_attenuation = -0.85
+
+[node name="SpotLight3D5" type="SpotLight3D" parent="Lights" unique_id=1311213954]
+transform = Transform3D(1.9106855e-15, -1, -4.371139e-08, -4.371139e-08, -4.371139e-08, 1, -1, 0, -4.371139e-08, 3.995154, 3.1994345, 1.137752)
+light_color = Color(0.827451, 0.70980394, 0.90588236, 1)
+spot_range = 6.585
+spot_attenuation = -2.1
+spot_angle = 23.0
+
+[node name="Triggers" type="Node3D" parent="." unique_id=2001430674]
+
+[node name="GateDialogTrigger" type="Area3D" parent="Triggers" unique_id=1878609373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
+script = ExtResource("6_2xqe0")
+metadata/_custom_type_script = "uid://b24226ukas7w"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/GateDialogTrigger" unique_id=1186829975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4980874, -0.16699219, 0)
+shape = SubResource("BoxShape3D_nby2l")
+debug_color = Color(10.581538, 11.14497, 0, 0.41960785)
+
+[node name="DoorDialogTrigger" type="Area3D" parent="Triggers" unique_id=2115122242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 1)
+script = ExtResource("6_2xqe0")
+metadata/_custom_type_script = "uid://b24226ukas7w"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/DoorDialogTrigger" unique_id=49195556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4980874, -0.16699219, 0)
+shape = SubResource("BoxShape3D_nby2l")
+debug_color = Color(10.581538, 11.14497, 0, 0.41960785)
+
+[node name="LevelEndTrigger" parent="Triggers" unique_id=1886029501 instance=ExtResource("9_njf12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 1)
+levelPathOrUID = &"uid://bwcngh2ewf6gp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Triggers/LevelEndTrigger" unique_id=84327953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3595581, -0.3258667, 0)
+shape = SubResource("BoxShape3D_8vnci")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Triggers/LevelEndTrigger/CollisionShape3D" unique_id=903587019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4204979, 0, 0)
+light_color = Color(6.776692, 6.776692, 6.776692, 1)
+light_energy = 10.0
+light_bake_mode = 1
+omni_range = 4.365
+omni_attenuation = -1.3
+
+[connection signal="item_collected" from="Interactables/box" to="." method="_on_box_item_collected"]
+[connection signal="body_entered" from="Triggers/GateDialogTrigger" to="." method="_on_trigger_area_body_entered"]
+[connection signal="body_entered" from="Triggers/DoorDialogTrigger" to="." method="_on_door_dialog_trigger_body_entered"]

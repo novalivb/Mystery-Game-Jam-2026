@@ -4,7 +4,7 @@ class_name Player extends CharacterBody3D
 var i_list : Array
 const SPEED = 2.0 ## default speed value
 var sprint_speed_mult : float = 1 ## multiplied with speed value, boosted when sprinting
-const JUMP_VELOCITY = 4.5 ## default jump velocity value
+const JUMP_VELOCITY = 4 ## default jump velocity value
 var camera : Camera3D
 
 @onready var body = %body
@@ -13,13 +13,14 @@ var camera : Camera3D
 @onready var action_timer = HUD.interactionBar
 
 func _ready():
+	prompt.text = ""
+	
 	AudioManager.enemyNearbyMusic.play()
 	if listener:
 		listener.make_current()
 	
 	
 	Global.register_player(self)
-	print(Global.player)
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():

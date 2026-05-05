@@ -8,6 +8,6 @@ debug = true
 levelGraceTimer = NodePath("LevelGraceTime")
 
 [node name="LevelGraceTime" type="Timer" parent="." unique_id=612420118]
-wait_time = 10.0
+wait_time = 60.0
 
 [connection signal="timeout" from="LevelGraceTime" to="." method="_on_level_grace_time_timeout"]

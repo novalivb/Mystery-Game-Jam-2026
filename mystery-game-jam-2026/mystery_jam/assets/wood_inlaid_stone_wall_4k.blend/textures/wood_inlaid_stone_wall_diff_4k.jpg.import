@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nlm8xrph2hhs"
-path.s3tc="res://.godot/imported/wood_inlaid_stone_wall_diff_4k.jpg-010a3fea6fffcafd9683cf0fa10a7627.s3tc.ctex"
+path="res://.godot/imported/wood_inlaid_stone_wall_diff_4k.jpg-010a3fea6fffcafd9683cf0fa10a7627.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/wood_inlaid_stone_wall_4k.blend/textures/wood_inlaid_stone_wall_diff_4k.jpg"
-dest_files=["res://.godot/imported/wood_inlaid_stone_wall_diff_4k.jpg-010a3fea6fffcafd9683cf0fa10a7627.s3tc.ctex"]
+dest_files=["res://.godot/imported/wood_inlaid_stone_wall_diff_4k.jpg-010a3fea6fffcafd9683cf0fa10a7627.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=1
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

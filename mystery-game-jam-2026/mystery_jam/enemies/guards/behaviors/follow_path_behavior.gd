@@ -28,6 +28,7 @@ func _ready() -> void:
 	
 	guard.detectedTarget.connect(_on_guard_detected_target)
 	guard.lostTarget.connect(_on_guard_lost_target)
+	guard.visionTimeout = true
 	
 	if not path.remoteTransform:
 		await path.ready
