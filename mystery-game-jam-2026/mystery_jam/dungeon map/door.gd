@@ -8,20 +8,27 @@ extends Interactable
 @export var need_key : bool
 @export var key_id : int = 69
 func _ready() -> void:
-	pass
-
+	if locked:
+		prompt_message = "pick lock ?"
+func _physics_process(delta: float) -> void:
+	if locked:
+		if Inven.inventory.has("Lockpick"):
+			prompt_message = "pick lock ? "
+		if Inven.inventory.has("Brass Key"):
+			prompt_message = "unlock"
 func interact():
 	if locked:
 		if need_key:
-			if Inven.inventory and Inven.inventory.size() != 0:
-				for item in Inven.inventory:
-					if Inven.inventory[item] == key_id:
-						_opened()
+			if Inven.inventory.has("Brass Key"):
+				_opened()
 			else:
 				prompt_message = "Key needed"
 		else:
-			unlock()
-	else:	
+			if Inven.inventory.has("Lockpick"):
+				unlock()
+			else:	
+				prompt_message = "if only you has someway to unlock it.."
+	else:
 		_opened()
 
 
@@ -40,8 +47,8 @@ func _opened():
 	HUD.interactionBar.deactivate()
 
 func connect_signals():
-	if action_timer.filled.is_connected(_opened): return
-	
+	if action_timer.filled.is_connected(_opened): 
+		return
 	action_timer.filled.connect(_opened, CONNECT_ONE_SHOT)
 	action_timer.drained.connect(_disconnect, CONNECT_ONE_SHOT)
 	

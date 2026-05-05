@@ -83,7 +83,7 @@ collision_mask = 2
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="body/Area3D" unique_id=466204261]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.637282, 1, -0.21455956)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7190486, 1, -0.21455954)
 shape = SubResource("BoxShape3D_onrkg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=341576937]

@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_ns7jp")
 name = "Brass Key"
-type = "Key"
+type = "key"
 id = 69
 metadata/_custom_type_script = "uid://n61jwsbow1y3"

@@ -22,5 +22,5 @@ func interact():
 			locked = false
 			playback.play("box_open",0 , 1)
 			open = true
-			Inven.add_item("res://resources/items/Key.tres")
+			Inven.add_item(Inven.Item_List["Brass Key"])
 			return

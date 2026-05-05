@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dleewas4f1iyw"]
+
+[ext_resource type="Script" uid="uid://n61jwsbow1y3" path="res://Item.gd" id="1_kp10q"]
+
+[resource]
+script = ExtResource("1_kp10q")
+name = "Lockpick"
+metadata/_custom_type_script = "uid://n61jwsbow1y3"
