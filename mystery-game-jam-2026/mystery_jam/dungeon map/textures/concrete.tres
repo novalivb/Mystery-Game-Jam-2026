@@ -3,5 +3,5 @@
 [ext_resource type="Texture2D" uid="uid://7tlh8kd0moev" path="res://assets/Concrete.jpg" id="1_eqpml"]
 
 [resource]
-albedo_color = Color(0.7253418, 0.7154505, 0.7831545, 1)
+albedo_color = Color(0.6321526, 0.67013115, 0.68048894, 1)
 albedo_texture = ExtResource("1_eqpml")

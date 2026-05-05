@@ -8,3 +8,5 @@ class_name Item
 @export_category("Visual Settings")
 @export var icon : Texture2D
 @export var mesh : Mesh
+@export_category("Lore")
+@export var story : String

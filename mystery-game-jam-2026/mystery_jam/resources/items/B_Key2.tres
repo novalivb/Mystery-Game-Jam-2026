@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bpi4t716181n3"]
+
+[ext_resource type="Script" uid="uid://n61jwsbow1y3" path="res://Item.gd" id="1_f7308"]
+
+[resource]
+script = ExtResource("1_f7308")
+name = "Brass Key2"
+type = "key"
+id = 67
+metadata/_custom_type_script = "uid://n61jwsbow1y3"

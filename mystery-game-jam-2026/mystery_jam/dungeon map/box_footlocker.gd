@@ -5,7 +5,7 @@ extends Interactable
 @export var speed_open : float
 func _process(_delta):
 	if locked == false and open == false or locked == true:
-		prompt_message = "open"
+		prompt_message = "search"
 	if locked == false and open == true:
 		prompt_message = "close"
 func interact():

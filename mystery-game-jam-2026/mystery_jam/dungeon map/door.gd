@@ -6,23 +6,29 @@ extends Interactable
 @export var locked := true
 @export var speed_open : float = 1
 @export var need_key : bool
-@export var key_id : int = 69
+@export var key_id : String
 func _ready() -> void:
-	if locked:
-		prompt_message = "pick lock ?"
+	if need_key:
+		prompt_message = "key needed"
+	else:
+		if locked:
+			prompt_message = "its locked"
 func _physics_process(delta: float) -> void:
-	if locked:
-		if Inven.inventory.has("Lockpick"):
-			prompt_message = "pick lock ? "
-		if Inven.inventory.has("Brass Key"):
-			prompt_message = "unlock"
+	if need_key == true and Inven.inventory.has(key_id) == false:
+		prompt_message = "key needed"
+	else:
+		if locked:
+			if Inven.inventory.has(key_id):
+				prompt_message = "unlock"
+			elif Inven.inventory.has("Lockpick"):
+				prompt_message = "pick lock? "
 func interact():
 	if locked:
 		if need_key:
-			if Inven.inventory.has("Brass Key"):
+			if Inven.inventory.has(key_id):
 				_opened()
 			else:
-				prompt_message = "Key needed"
+				prompt_message = "key needed"
 		else:
 			if Inven.inventory.has("Lockpick"):
 				unlock()

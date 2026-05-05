@@ -182,7 +182,6 @@ prompt_message = "open"
 [node name="cell_door" parent="Interactables" unique_id=1304880410 instance=ExtResource("5_jklc8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -1, -15)
 collision_mask = 2
-prompt_message = "Open Cell"
 
 [node name="StaticBody3D" parent="Interactables/cell_door" index="3" unique_id=1653101250]
 collision_layer = 8

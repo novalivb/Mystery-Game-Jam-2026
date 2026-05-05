@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dl84wiihiuec7"]
 
 [ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_23hwd"]
+[ext_resource type="Script" uid="uid://bm4usj0qfc5mn" path="res://search_box.gd" id="1_82cnl"]
 [ext_resource type="Material" uid="uid://d0nyfsaq1d4mu" path="res://dungeon map/textures/wood_grain.tres" id="2_duf6h"]
 [ext_resource type="Material" uid="uid://cbht4jfwshb0l" path="res://dungeon map/textures/door_2.tres" id="3_82cnl"]
 [ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="4_duf6h"]
@@ -18,44 +19,119 @@ add_uv2 = true
 uv2_padding = 8.1
 size = Vector3(1.5, 1.65, 0.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_t3y72"]
-size = Vector3(0.75, 1.7, 0.05)
-
 [sub_resource type="BoxMesh" id="BoxMesh_82cnl"]
 size = Vector3(2, 2, 0.2)
 
-[node name="lockerfs" type="CSGMesh3D" unique_id=391559657]
+[sub_resource type="BoxMesh" id="BoxMesh_t3y72"]
+size = Vector3(0.75, 1.7, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_duf6h"]
+size = Vector3(1.7885742, 1.921814, 0.86083984)
+
+[sub_resource type="Animation" id="Animation_7ptqd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lockerfs/RH door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lockerfs/LH door:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6iqkm"]
+resource_name = "locker_open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("lockerfs/RH door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.5235988, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lockerfs/LH door:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.5235988, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tnjjc"]
+_data = {
+&"RESET": SubResource("Animation_7ptqd"),
+&"locker_open": SubResource("Animation_6iqkm")
+}
+
+[node name="Locker" type="Area3D" unique_id=2074517184]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_82cnl")
+
+[node name="lockerfs" type="CSGMesh3D" parent="." unique_id=391559657]
 mesh = SubResource("BoxMesh_7ptqd")
 material = ExtResource("1_23hwd")
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1030529232]
+[node name="CSGMesh3D" type="CSGMesh3D" parent="lockerfs" unique_id=1030529232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.7979659)
 mesh = SubResource("BoxMesh_6iqkm")
 material = ExtResource("2_duf6h")
 
-[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=1397271802]
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="lockerfs" unique_id=1397271802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93875587, -0.7674254)
 operation = 2
 mesh = SubResource("BoxMesh_tnjjc")
 material = ExtResource("2_duf6h")
 
-[node name="LH door" type="CSGMesh3D" parent="." unique_id=956075383]
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="lockerfs" unique_id=1324288757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
+mesh = SubResource("BoxMesh_82cnl")
+material = ExtResource("4_duf6h")
+
+[node name="LH door" type="CSGMesh3D" parent="lockerfs" unique_id=956075383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030627728, 0.13063121, -0.59643096)
 
-[node name="CSGMesh3D4" type="CSGMesh3D" parent="LH door" unique_id=237510631]
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="lockerfs/LH door" unique_id=237510631]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36937228, 0.76542145, 0.0032356977)
 mesh = SubResource("BoxMesh_t3y72")
 material = ExtResource("3_82cnl")
 
-[node name="RH door" type="CSGMesh3D" parent="." unique_id=1518477660]
+[node name="RH door" type="CSGMesh3D" parent="lockerfs" unique_id=1518477660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77292526, 0.11409348, -0.5718963)
 
-[node name="CSGMesh3D3" type="CSGMesh3D" parent="RH door" unique_id=1111056993]
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="lockerfs/RH door" unique_id=1111056993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4005647, 0.7819592, -0.021298945)
 mesh = SubResource("BoxMesh_t3y72")
 material = ExtResource("3_82cnl")
 
-[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=1324288757]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
-mesh = SubResource("BoxMesh_82cnl")
-material = ExtResource("4_duf6h")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=26017945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022216797, 0.9256897, -0.79796517)
+shape = SubResource("BoxShape3D_duf6h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1882674425]
+libraries/ = SubResource("AnimationLibrary_tnjjc")
