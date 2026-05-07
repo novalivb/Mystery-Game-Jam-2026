@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://vsmapqh1uvwf"]
+
+[ext_resource type="MeshLibrary" uid="uid://bsbvrefnav6a2" path="res://dungeon map/tilemap.tres" id="1_8j7fq"]
+[ext_resource type="PackedScene" uid="uid://coqipjivsuvwl" path="res://enemies/guards/guard_basic.tscn" id="2_k01ix"]
+[ext_resource type="PackedScene" uid="uid://n4acvp2nsdw1" path="res://enemies/guards/behaviors/follow_path_behavior.tscn" id="3_ky86e"]
+[ext_resource type="PackedScene" uid="uid://dsbtxcbq4q7x6" path="res://enemies/guards/behaviors/guard_path.tscn" id="4_8j7fq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8j7fq"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+energy_multiplier = 0.6
+
+[sub_resource type="Sky" id="Sky_k01ix"]
+sky_material = SubResource("ProceduralSkyMaterial_8j7fq")
+
+[sub_resource type="Environment" id="Environment_ky86e"]
+background_mode = 2
+sky = SubResource("Sky_k01ix")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="Curve3D" id="Curve3D_k01ix"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5.075, 0, 0, 0, 0, 0, 0, 0, 0, -1.12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6.135, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1.12, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[node name="MenuLevel" type="Node3D" unique_id=177262786]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1698048255]
+environment = SubResource("Environment_ky86e")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=737661747]
+transform = Transform3D(1, 0, 0, 0, -0.25881907, 0.9659258, 0, -0.9659259, -0.25881907, -0.95499456, 6.5142365, -14.082895)
+light_color = Color(0.55409664, 0.3480645, 0.31863138, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1357750423]
+transform = Transform3D(1, 0, 0, 0, 0.9455981, -0.32533714, 0, 0.32533714, 0.9455981, -0.21749055, -0.91408324, 0.7393694)
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1004555830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0450054, -2.4857638, 1.9171047)
+mesh_library = ExtResource("1_8j7fq")
+data = {
+"cells": PackedInt32Array(0, 65534, 1441806, 65535, 65534, 1441802, 65534, 65534, 1441807, 0, 65533, 1048596, 0, 65532, 1048596, 0, 65531, 1048596, 0, 65530, 1048596, 0, 65529, 1048596, 0, 65528, 1048600, 65534, 65533, 1441812, 65534, 65532, 1441812, 65534, 65531, 1048581, 65534, 65530, 1441812, 65534, 65529, 1048607, 65534, 65528, 655384, 65535, 65533, 1441797, 65535, 65532, 1441797, 65535, 65531, 1441797, 65535, 65530, 1441797, 65535, 65529, 1441814, 65535, 65528, 655386, 65533, 65531, 1048581, 65533, 65530, 655361, 65533, 65532, 1048600, 131069, 65532, 1441795, 131069, 65533, 1441795, 131069, 65534, 1441795, 131069, 65530, 24, 131069, 65529, 1441795, 131069, 65531, 655363, 131071, 65527, 655363, 65537, 65529, 1048579, 65537, 65530, 1048579, 65537, 65531, 1048579, 65537, 65532, 1048579, 65537, 65533, 1048579, 65537, 65534, 1048579, 131072, 65528, 524312, 196606, 65528, 1179672, 196607, 65528, 1048581, 196606, 65529, 1048581, 196607, 65529, 1048581, 131072, 65529, 1048581, 131072, 65530, 1048581, 196607, 65530, 1048581, 196606, 65530, 1048581, 196606, 65531, 1048581, 196607, 65531, 1048581, 131072, 65531, 1048581, 131072, 65532, 1048581, 196607, 65532, 1048581, 196606, 65532, 1048581, 196606, 65533, 1048581, 196607, 65533, 1048581, 131072, 65533, 1048581, 131072, 65534, 1048581, 196607, 65534, 1048581, 196606, 65534, 1048581, 196605, 65530, 24)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1706091700]
+transform = Transform3D(-0.9366722, 0, 0.35020736, 0, 1, 0, -0.35020736, 0, -0.9366722, 2.756826, -0.5156522, -13.397073)
+light_color = Color(0.9836741, 0.76360375, 0.5705596, 1)
+light_energy = 15.685
+shadow_enabled = true
+spot_range = 15.595
+spot_attenuation = -0.8
+spot_angle = 34.7
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=1257237475]
+transform = Transform3D(0.9149104, 0, 0.40365708, 0, 1, 0, -0.40365708, 0, 0.9149104, 2.5800261, -0.5156522, -7.628995)
+light_color = Color(0.9836741, 0.76360375, 0.5705596, 1)
+light_energy = 15.685
+shadow_enabled = true
+spot_range = 15.595
+spot_attenuation = 0.05
+spot_angle = 82.35
+
+[node name="WalkingGuard" parent="." unique_id=110385996 instance=ExtResource("2_k01ix")]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, 0.03699076, -1.4670167, -6.856325)
+
+[node name="FollowPathBehavior" parent="WalkingGuard" unique_id=1597800021 node_paths=PackedStringArray("path", "guard") instance=ExtResource("3_ky86e")]
+path = NodePath("../../GuardPath")
+travelSpeed = 1.165
+guard = NodePath("..")
+
+[node name="GuardPath" parent="." unique_id=1263143409 instance=ExtResource("4_8j7fq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19563138, -1.4577363, -7.5352025)
+curve = SubResource("Curve3D_k01ix")
+stops = Array[Vector2]([Vector2(0.5, 7), Vector2(4.97, 0.3), Vector2(11.17, 2), Vector2(17.27, 0.3)])
+
+[node name="SittingGuard\'" parent="." unique_id=1847348009 instance=ExtResource("2_k01ix")]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, 0.2489134, -1.4670167, -12.336467)

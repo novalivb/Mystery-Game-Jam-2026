@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://be3i01pp7qa16"]
+
+[ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="1_uukp7"]
+[ext_resource type="PackedScene" uid="uid://kogdhckuwy" path="res://components/UI/level_button.tscn" id="1_wf7gx"]
+[ext_resource type="Script" uid="uid://comsicju81dkq" path="res://components/UI/start_menu.gd" id="1_ym5fb"]
+[ext_resource type="AudioStream" uid="uid://c0n08jba6e3d8" path="res://resources/music/WahWah_BG_Loop_Short.wav" id="2_ginxk"]
+[ext_resource type="Script" uid="uid://cckk2wtwh4f4x" path="res://components/UI/ui_sound_button.gd" id="4_11gey"]
+[ext_resource type="Texture2D" uid="uid://ultyjnf11hi5" path="res://assets/UI/ESCAIP_logo_1.png" id="4_ceihe"]
+[ext_resource type="Script" uid="uid://df7es0pmon845" path="res://components/UI/menu.gd" id="5_dd3d5"]
+[ext_resource type="Theme" uid="uid://iikeb0tdoycn" path="res://assets/UI/menu_theme.tres" id="5_iq4bd"]
+[ext_resource type="PackedScene" uid="uid://t31b6htglqf3" path="res://components/UI/settings_box.tscn" id="5_v5mcj"]
+[ext_resource type="PackedScene" uid="uid://vsmapqh1uvwf" path="res://levels/menu_level.tscn" id="8_wbn8n"]
+
+[node name="StartMenu" type="CanvasLayer" unique_id=1774489312]
+script = ExtResource("1_ym5fb")
+music = ExtResource("2_ginxk")
+startLevelPath = &"uid://msf1lic6jq2s"
+sceneCollection = Array[StringName]([&"uid://hh2musn2oksu", &"uid://phyr5xjkwx76"])
+
+[node name="ScreenEdge" type="MarginContainer" parent="." unique_id=218770115]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="LeftHalf" type="HBoxContainer" parent="ScreenEdge" unique_id=898709725]
+layout_mode = 2
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="ScreenEdge/LeftHalf" unique_id=763184192]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CircleTimer" parent="ScreenEdge/LeftHalf/CenterContainer" unique_id=135235360 instance=ExtResource("1_uukp7")]
+unique_name_in_owner = true
+layout_mode = 2
+timeToFill = 60.0
+reverse = true
+
+[node name="RightHalf" type="VBoxContainer" parent="ScreenEdge/LeftHalf" unique_id=1646925082]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 60
+
+[node name="Logo" type="Control" parent="ScreenEdge/LeftHalf/RightHalf" unique_id=315876074]
+custom_minimum_size = Vector2(0, 111.385)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ScreenEdge/LeftHalf/RightHalf/Logo" unique_id=343867243]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -272.0
+offset_right = 528.0
+offset_bottom = 200.0
+grow_horizontal = 2
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("4_ceihe")
+
+[node name="SettingsMenu" type="MarginContainer" parent="ScreenEdge/LeftHalf/RightHalf" unique_id=2002280155 node_paths=PackedStringArray("defaultFocus")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("5_dd3d5")
+defaultFocus = NodePath("VBoxContainer/SettingsBackButton")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScreenEdge/LeftHalf/RightHalf/SettingsMenu" unique_id=52936654]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 16
+
+[node name="SettingsBox" parent="ScreenEdge/LeftHalf/RightHalf/SettingsMenu/VBoxContainer" unique_id=560821864 instance=ExtResource("5_v5mcj")]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="MasterVolumeSlider" parent="ScreenEdge/LeftHalf/RightHalf/SettingsMenu/VBoxContainer/SettingsBox/VBoxContainer" parent_id_path=PackedInt32Array(560821864, 1081643659) index="1" unique_id=111952887]
+focus_neighbor_top = NodePath("../../../SettingsBackButton")
+focus_previous = NodePath("../../../SettingsBackButton")
+
+[node name="SFXVolumeSlider" parent="ScreenEdge/LeftHalf/RightHalf/SettingsMenu/VBoxContainer/SettingsBox/VBoxContainer3" parent_id_path=PackedInt32Array(560821864, 1457934072) index="1" unique_id=587906083]
+focus_neighbor_bottom = NodePath("../../../SettingsBackButton")
+focus_next = NodePath("../../../SettingsBackButton")
+
+[node name="SettingsBackButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/SettingsMenu/VBoxContainer" unique_id=816631350]
+layout_mode = 2
+focus_neighbor_top = NodePath("../SettingsBox/VBoxContainer3/SFXVolumeSlider")
+focus_neighbor_bottom = NodePath("../SettingsBox/VBoxContainer/MasterVolumeSlider")
+focus_next = NodePath("../SettingsBox/VBoxContainer/MasterVolumeSlider")
+focus_previous = NodePath("../SettingsBox/VBoxContainer3/SFXVolumeSlider")
+theme = ExtResource("5_iq4bd")
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
+text = "BACK"
+flat = true
+alignment = 2
+script = ExtResource("4_11gey")
+
+[node name="MainMenu" type="VBoxContainer" parent="ScreenEdge/LeftHalf/RightHalf" unique_id=1105408511 node_paths=PackedStringArray("defaultFocus")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+focus_mode = 2
+script = ExtResource("5_dd3d5")
+defaultFocus = NodePath("StartButton")
+
+[node name="StartButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=2137339712]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../LevelButton")
+focus_next = NodePath("../LevelButton")
+focus_previous = NodePath("../QuitButton")
+theme = ExtResource("5_iq4bd")
+text = "START"
+flat = true
+alignment = 2
+script = ExtResource("4_11gey")
+
+[node name="LevelButton" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=93187398 instance=ExtResource("1_wf7gx")]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../StartButton")
+focus_neighbor_bottom = NodePath("../SettingsButton")
+focus_next = NodePath("../SettingsButton")
+focus_previous = NodePath("../StartButton")
+theme = ExtResource("5_iq4bd")
+alignment = 2
+
+[node name="SettingsButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=240822723]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../LevelButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+focus_next = NodePath("../QuitButton")
+focus_previous = NodePath("../LevelButton")
+theme = ExtResource("5_iq4bd")
+text = "SETTINGS"
+flat = true
+alignment = 2
+script = ExtResource("4_11gey")
+
+[node name="ControlsButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=13559961]
+visible = false
+layout_mode = 2
+theme = ExtResource("5_iq4bd")
+text = "CONTROLS
+"
+flat = true
+alignment = 2
+script = ExtResource("4_11gey")
+
+[node name="QuitButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=1963425076]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../SettingsButton")
+focus_neighbor_bottom = NodePath("../StartButton")
+focus_next = NodePath("../StartButton")
+focus_previous = NodePath("../SettingsButton")
+theme = ExtResource("5_iq4bd")
+text = "QUIT
+"
+flat = true
+alignment = 2
+script = ExtResource("4_11gey")
+
+[node name="DebugLevelSelect" type="HBoxContainer" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu" unique_id=562259330]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+
+[node name="SceneCollectionSpinbox" type="SpinBox" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu/DebugLevelSelect" unique_id=791060446]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ExportedSceneButton" type="Button" parent="ScreenEdge/LeftHalf/RightHalf/MainMenu/DebugLevelSelect" unique_id=1568260985]
+layout_mode = 2
+text = "Load From Exported Scene Collection"
+script = ExtResource("4_11gey")
+
+[node name="TeamNameLabel" type="Label" parent="." unique_id=174102729]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 74.0
+offset_top = -66.0
+offset_right = 1136.0
+offset_bottom = -40.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "Harambe Games"
+
+[node name="BG" type="Node3D" parent="." unique_id=618946691]
+
+[node name="MenuLevel" parent="BG" unique_id=177262786 instance=ExtResource("8_wbn8n")]
+
+[connection signal="drained" from="ScreenEdge/LeftHalf/CenterContainer/CircleTimer" to="." method="_on_circle_timer_drained"]
+[connection signal="filled" from="ScreenEdge/LeftHalf/CenterContainer/CircleTimer" to="." method="_on_circle_timer_filled"]
+[connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/SettingsMenu/VBoxContainer/SettingsBackButton" to="." method="_on_settings_back_button_pressed"]
+[connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="ScreenEdge/LeftHalf/RightHalf/MainMenu/DebugLevelSelect/ExportedSceneButton" to="." method="_on_exported_scene_button_pressed"]
+
+[editable path="ScreenEdge/LeftHalf/RightHalf/SettingsMenu/VBoxContainer/SettingsBox"]

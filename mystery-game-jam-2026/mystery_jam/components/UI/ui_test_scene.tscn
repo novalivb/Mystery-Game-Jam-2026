@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://b3uoj43qo5mat"]
+
+[ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="1_d5je2"]
+[ext_resource type="PackedScene" uid="uid://di21e3amgti41" path="res://debug-tools/HUD/action-highlighter/common_buttons_overlay.tscn" id="2_1lvka"]
+
+[node name="UiTestScene" type="CanvasLayer" unique_id=1384851664]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=634466586]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+theme_override_constants/separation = 16
+
+[node name="TimedInteractionProgressBar" parent="VBoxContainer" unique_id=2052973774 instance=ExtResource("1_d5je2")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1885525152]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StartProgressBar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=979371235]
+layout_mode = 2
+text = "Start Bar"
+
+[node name="ReverseProgressBar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1522650534]
+layout_mode = 2
+text = "Reverse Bar"
+
+[node name="SpinBox" type="SpinBox" parent="VBoxContainer/HBoxContainer" unique_id=611145405]
+layout_mode = 2
+min_value = 0.2
+max_value = 60.0
+step = 0.2
+value = 2.0
+
+[node name="CommonButtonsOverlay" parent="." unique_id=1372241131 instance=ExtResource("2_1lvka")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -299.0
+offset_top = -448.0
+offset_right = -299.0
+offset_bottom = -448.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/StartProgressBar" to="VBoxContainer/TimedInteractionProgressBar" method="activate_and_reset"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ReverseProgressBar" to="VBoxContainer/TimedInteractionProgressBar" method="reverse_direction"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer/SpinBox" to="VBoxContainer/TimedInteractionProgressBar" method="set_fill_time"]

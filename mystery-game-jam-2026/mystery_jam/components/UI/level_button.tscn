@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://kogdhckuwy"]
+
+[ext_resource type="Script" uid="uid://bpp2pg5gehofo" path="res://components/UI/level_button.gd" id="1_0tpv7"]
+
+[node name="LevelButton" type="MenuButton" unique_id=93187398]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "JUMP TO LEVEL"
+item_count = 4
+popup/item_0/text = "Level 0"
+popup/item_0/id = 0
+popup/item_1/text = "Level 1"
+popup/item_1/id = 1
+popup/item_2/text = "Level 2"
+popup/item_2/id = 2
+popup/item_3/text = "Level 3"
+popup/item_3/id = 3
+script = ExtResource("1_0tpv7")
+levelsFolderPath = &"res://levels/selectable/"

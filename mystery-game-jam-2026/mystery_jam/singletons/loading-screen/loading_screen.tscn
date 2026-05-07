@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bwa6ly403wgao"]
+
+[ext_resource type="Script" uid="uid://2if5yjac8ssg" path="res://singletons/loading-screen/loading_screen.gd" id="1_4bccc"]
+[ext_resource type="PackedScene" uid="uid://ceqwdlvjj6xq4" path="res://components/UI/timed_interaction_progress_bar.tscn" id="2_mvmqs"]
+[ext_resource type="Texture2D" uid="uid://ultyjnf11hi5" path="res://assets/UI/ESCAIP_logo_1.png" id="3_41ofo"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_6ag2k"]
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=993094869 node_paths=PackedStringArray("progressBar", "indicator")]
+layer = 50
+script = ExtResource("1_4bccc")
+progressBar = NodePath("FullRect/ProgressBar")
+indicator = NodePath("FullRect/TimedInteractionProgressBar")
+
+[node name="FullRect" type="Control" parent="." unique_id=1978052516]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="TextureRect" parent="FullRect" unique_id=399347139]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_6ag2k")
+
+[node name="ProgressBar" type="ProgressBar" parent="FullRect" unique_id=1966853616]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TimedInteractionProgressBar" parent="FullRect" unique_id=135235360 instance=ExtResource("2_mvmqs")]
+z_index = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -101.0
+offset_top = -107.0
+offset_right = 155.0
+offset_bottom = 149.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.24362664, 0.24362664)
+max_value = 100.0
+step = 0.01
+value = 0.0
+timeToFill = 100.0
+metadata/_edit_group_ = true
+
+[node name="Logo" type="TextureRect" parent="FullRect" unique_id=305878191]
+layout_mode = 0
+offset_left = 36.000004
+offset_top = 546.0
+offset_right = 836.0
+offset_bottom = 746.0
+scale = Vector2(0.3223739, 0.3223739)
+texture = ExtResource("3_41ofo")

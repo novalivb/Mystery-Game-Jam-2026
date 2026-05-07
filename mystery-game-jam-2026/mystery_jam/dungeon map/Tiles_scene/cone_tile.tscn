@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cvs0crycdrasl"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_80alw"]
+[ext_resource type="PackedScene" uid="uid://c7isf4epda1mt" path="res://dungeon map/Meshs/cone.tscn" id="2_mxko7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrcj0"]
+material = ExtResource("1_80alw")
+size = Vector3(2, 0.2, 2)
+
+[node name="cone_tile" type="CSGMesh3D" unique_id=2097374261]
+mesh = SubResource("BoxMesh_xrcj0")
+
+[node name="cone" parent="." unique_id=1236522531 instance=ExtResource("2_mxko7")]
+transform = Transform3D(0.9932397, 0, 0.11608136, 0, 1, 0, -0.11608136, 0, 0.9932397, -0.5811325, 0.11694723, -0.7025779)
+
+[node name="cone2" parent="." unique_id=166169449 instance=ExtResource("2_mxko7")]
+transform = Transform3D(0.9341235, 0, 0.35694996, 0, 1, 0, -0.35694996, 0, 0.9341235, -0.5811325, 0.11694723, -0.2173565)
+
+[node name="cone3" parent="." unique_id=583732959 instance=ExtResource("2_mxko7")]
+transform = Transform3D(0.9820839, 0, -0.18844415, 0, 1, 0, 0.18844415, 0, 0.9820839, -0.75960076, 0.11694723, 0.7144549)
+
+[node name="cone4" parent="." unique_id=1298206191 instance=ExtResource("2_mxko7")]
+transform = Transform3D(0.9996899, 0, 0.024903268, 0, 1, 0, -0.024903268, 0, 0.9996899, -0.51121086, 0.11694723, 0.26686704)

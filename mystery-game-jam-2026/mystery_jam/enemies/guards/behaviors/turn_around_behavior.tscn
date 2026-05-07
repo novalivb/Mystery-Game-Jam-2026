@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b7qrryrcovxcb"]
+
+[ext_resource type="Script" uid="uid://d3qa8hrapyov2" path="res://enemies/guards/behaviors/turn_around_behavior.gd" id="1_r6hvw"]
+
+[node name="TurnAroundBehavior" type="Node3D" unique_id=836374524 node_paths=PackedStringArray("guard")]
+script = ExtResource("1_r6hvw")
+timerTime = 2.0
+guard = NodePath("")
+
+[node name="Timer" type="Timer" parent="." unique_id=1082399741]
+wait_time = 5.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

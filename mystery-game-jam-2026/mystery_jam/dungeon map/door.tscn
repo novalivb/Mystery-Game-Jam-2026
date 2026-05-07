@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://cl2sxx734ykc8"]
+
+[ext_resource type="Script" uid="uid://caqeg0757k6wa" path="res://dungeon map/door.gd" id="1_l48o8"]
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="2_gm1ry"]
+[ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="3_gm1ry"]
+[ext_resource type="Material" uid="uid://cbht4jfwshb0l" path="res://dungeon map/textures/door_2.tres" id="3_ryjfq"]
+[ext_resource type="Texture2D" uid="uid://k26akwpxsdfa" path="res://assets/doors/door_2.jpg" id="4_4hxi4"]
+[ext_resource type="AudioStream" uid="uid://cuuneqvdd2qpv" path="res://assets/SFX/freesound_community-gate-latch-90988.mp3" id="5_bvscb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_tvxkc"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryjfq"]
+lightmap_size_hint = Vector2i(13, 32)
+material = ExtResource("3_ryjfq")
+custom_aabb = AABB(1, 1, 0, 0, 0, 0)
+add_uv2 = true
+uv2_padding = 2.3
+size = Vector3(0.2, 1.8, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6wqj"]
+albedo_texture = ExtResource("4_4hxi4")
+uv1_scale = Vector3(2.165, 1.7, 3)
+uv1_offset = Vector3(-0.6, 0.08, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4hxi4"]
+size = Vector3(0.2, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6wqj"]
+size = Vector3(0.3, 1.8, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_im5bk"]
+size = Vector3(0.7, 1.858, 1.905)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_08n22"]
+points = PackedVector3Array(0.95801055, 0.099999994, 0.95801055, -1.0158731, -0.11585126, -1.0158731, -1.0158731, -0.11585126, 1.0158731, 1.0158731, -0.11585126, -1.0158731, -0.95801055, 0.099999994, -0.95801055, 1.0158731, -0.11585126, 1.0158731, -0.95801055, 0.099999994, 0.95801055, 0.95801055, 0.099999994, -0.95801055)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mja26"]
+size = Vector3(0.25408936, 1.7215576, 0.35220337)
+
+[sub_resource type="Animation" id="Animation_gm1ry"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Door/Door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="Animation" id="Animation_bvscb"]
+resource_name = "door_open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Door/Door:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.8325957, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.09),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [3, 2, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Door/Door:collision_layer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.09),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ryjfq"]
+_data = {
+&"RESET": SubResource("Animation_gm1ry"),
+&"door_open": SubResource("Animation_bvscb")
+}
+
+[node name="Door" type="Area3D" unique_id=1633410963 groups=["interactable"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_l48o8")
+prompt_message = "Pick Lock?"
+
+[node name="Door" type="MeshInstance3D" parent="." unique_id=524468072]
+mesh = SubResource("BoxMesh_tvxkc")
+surface_material_override/0 = ExtResource("2_gm1ry")
+
+[node name="Door" type="Area3D" parent="Door" unique_id=453882225]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0.94858634, 0, 0.6)
+collision_layer = 2
+collision_mask = 3
+
+[node name="Door" type="CSGMesh3D" parent="Door/Door" unique_id=1400848503]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.05630529, 1, -0.6054873)
+calculate_tangents = false
+mesh = SubResource("BoxMesh_ryjfq")
+material = SubResource("StandardMaterial3D_v6wqj")
+
+[node name="Door2" type="CSGMesh3D" parent="Door" unique_id=549078673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+mesh = SubResource("BoxMesh_4hxi4")
+material = ExtResource("3_gm1ry")
+
+[node name="Door" type="CSGMesh3D" parent="Door/Door2" unique_id=1557640775]
+operation = 2
+calculate_tangents = false
+mesh = SubResource("BoxMesh_v6wqj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1282955826]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.9695754, 1.0716908, -0.00086830556)
+shape = SubResource("BoxShape3D_im5bk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1653101250]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1995380412]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1.0269171, 1.0472902, 0)
+shape = SubResource("ConvexPolygonShape3D_08n22")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=1618246100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0192001, 1.0765297, 0.8721204)
+shape = SubResource("BoxShape3D_mja26")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=1588515248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0192001, 1.0765297, -0.78140616)
+shape = SubResource("BoxShape3D_mja26")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=785187766]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -0.009253144, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_08n22")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StaticBody3D" unique_id=1790394467]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 1, 1, 0)
+collision_layer = 0
+
+[node name="GateOpenSFX" type="AudioStreamPlayer3D" parent="." unique_id=1276320294]
+stream = ExtResource("5_bvscb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1836535745]
+libraries/ = SubResource("AnimationLibrary_ryjfq")

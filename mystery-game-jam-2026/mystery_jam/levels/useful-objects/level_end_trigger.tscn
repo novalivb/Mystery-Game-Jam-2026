@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://t2v05j5jenmt"]
+
+[ext_resource type="Script" uid="uid://bs03gx6ol02va" path="res://levels/useful-objects/level_end_trigger.gd" id="1_m6jp5"]
+
+[node name="LevelEndTrigger" type="Area3D" unique_id=1886029501]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_m6jp5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

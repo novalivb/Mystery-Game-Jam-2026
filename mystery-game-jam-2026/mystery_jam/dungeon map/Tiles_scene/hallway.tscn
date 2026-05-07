@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dk7w8txfx1uoc"]
+
+[ext_resource type="Material" uid="uid://cwox6xm41tt7p" path="res://dungeon map/textures/FLOOR_TEXTURE.tres" id="1_js3l4"]
+[ext_resource type="Material" uid="uid://dshuc0by37vok" path="res://dungeon map/textures/wall_texture.tres" id="2_axw42"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_axw42"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_msp2c"]
+size = Vector3(0.2, 2, 2)
+
+[node name="hallway" type="CSGMesh3D" unique_id=1098801433]
+use_collision = true
+mesh = SubResource("BoxMesh_axw42")
+material = ExtResource("1_js3l4")
+
+[node name="hallway2" type="CSGMesh3D" parent="." unique_id=113959623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_msp2c")
+material = ExtResource("2_axw42")
+
+[node name="hallway3" type="CSGMesh3D" parent="." unique_id=1775228824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_msp2c")
+material = ExtResource("2_axw42")

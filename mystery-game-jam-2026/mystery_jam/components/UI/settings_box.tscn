@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://t31b6htglqf3"]
+
+[ext_resource type="PackedScene" uid="uid://ce3ye2afanjij" path="res://components/UI/volume_slider.tscn" id="1_15b7v"]
+[ext_resource type="Theme" uid="uid://iikeb0tdoycn" path="res://assets/UI/menu_theme.tres" id="1_f5ssr"]
+[ext_resource type="Script" uid="uid://b1cc0ncnlht1x" path="res://components/UI/settings_box.gd" id="1_qedre"]
+
+[node name="SettingsBox" type="VBoxContainer" unique_id=560821864 node_paths=PackedStringArray("masterSlider", "musicSlider", "sfxSlider")]
+offset_right = 278.0
+offset_bottom = 158.0
+theme_override_constants/separation = 32
+script = ExtResource("1_qedre")
+masterSlider = NodePath("VBoxContainer/MasterVolumeSlider")
+musicSlider = NodePath("VBoxContainer2/MusicVolumeSlider")
+sfxSlider = NodePath("VBoxContainer3/SFXVolumeSlider")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1081643659]
+layout_mode = 2
+
+[node name="MasterVolume" type="Label" parent="VBoxContainer" unique_id=73576721]
+layout_mode = 2
+theme = ExtResource("1_f5ssr")
+text = "Master Volume"
+horizontal_alignment = 2
+
+[node name="MasterVolumeSlider" parent="VBoxContainer" unique_id=111952887 instance=ExtResource("1_15b7v")]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../../VBoxContainer2/MusicVolumeSlider")
+focus_next = NodePath("../../VBoxContainer2/MusicVolumeSlider")
+busName = "Master"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=139555791]
+layout_mode = 2
+
+[node name="MusicVolume" type="Label" parent="VBoxContainer2" unique_id=1621938239]
+layout_mode = 2
+theme = ExtResource("1_f5ssr")
+text = "Music Volume"
+horizontal_alignment = 2
+
+[node name="MusicVolumeSlider" parent="VBoxContainer2" unique_id=523522416 instance=ExtResource("1_15b7v")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../VBoxContainer/MasterVolumeSlider")
+focus_neighbor_bottom = NodePath("../../VBoxContainer3/SFXVolumeSlider")
+focus_next = NodePath("../../VBoxContainer3/SFXVolumeSlider")
+focus_previous = NodePath("../../VBoxContainer/MasterVolumeSlider")
+busName = "Music"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="." unique_id=1457934072]
+layout_mode = 2
+
+[node name="SFXVolume" type="Label" parent="VBoxContainer3" unique_id=1040558277]
+layout_mode = 2
+theme = ExtResource("1_f5ssr")
+text = "SFX Volume"
+horizontal_alignment = 2
+
+[node name="SFXVolumeSlider" parent="VBoxContainer3" unique_id=587906083 instance=ExtResource("1_15b7v")]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../VBoxContainer2/MusicVolumeSlider")
+focus_previous = NodePath("../../VBoxContainer2/MusicVolumeSlider")
+busName = "SFX"
+
+[connection signal="drag_ended" from="VBoxContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_drag_ended"]
+[connection signal="drag_ended" from="VBoxContainer2/MusicVolumeSlider" to="." method="_on_music_volume_slider_drag_ended"]
+[connection signal="drag_ended" from="VBoxContainer3/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_drag_ended"]

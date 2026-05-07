@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bkiookv2vom7i"]
+
+[ext_resource type="Texture2D" uid="uid://y6si3jot0pbv" path="res://assets/rocky_terrain_02_4k.blend/textures/rocky_terrain_02_spec_4k.png" id="1_l87w5"]
+
+[resource]
+albedo_color = Color(0.0142752165, 0.014275218, 0.014275218, 1)
+albedo_texture = ExtResource("1_l87w5")
+metallic_specular = 0.65

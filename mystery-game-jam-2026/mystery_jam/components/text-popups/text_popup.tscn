@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://6hagl5yedwiw"]
+
+[ext_resource type="FontFile" uid="uid://v1jl288wi1va" path="res://assets/fonts/VHS-Mono-Serif-Caps.ttf" id="1_jnfer"]
+[ext_resource type="Script" uid="uid://1yd5u5o8qb1s" path="res://components/text-popups/text_popup.gd" id="2_8e4cp"]
+[ext_resource type="Texture2D" uid="uid://ckkgjniophxo2" path="res://assets/UI/ninepatch_purple_flat.png" id="2_jnfer"]
+
+[sub_resource type="Theme" id="Theme_8e4cp"]
+Label/colors/font_color = Color(0.84705883, 0.79607844, 0.74509805, 1)
+Label/colors/font_outline_color = Color(0.15686275, 0.12156863, 0.047058824, 1)
+Label/constants/outline_size = 4
+Label/font_sizes/font_size = 24
+Label/fonts/font = ExtResource("1_jnfer")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jnfer"]
+
+[sub_resource type="Animation" id="Animation_8e4cp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(276, 361.93)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_si2rs"]
+resource_name = "bounce in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5),
+"transitions": PackedFloat32Array(5.856343, 0.5, 5),
+"update": 0,
+"values": [Vector2(276, 361.93), Vector2(276, 410.075), Vector2(276, 399.16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(6.2766724, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_jnfer"]
+resource_name = "bounce out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(0.2871746, 0.68301994, 0.13139006),
+"update": 0,
+"values": [Vector2(276, 400), Vector2(276, 390), Vector2(276, 460)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1.4142137, 2.7320805),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xrq1f"]
+_data = {
+&"RESET": SubResource("Animation_8e4cp"),
+&"bounce in": SubResource("Animation_si2rs"),
+&"bounce out": SubResource("Animation_jnfer")
+}
+
+[node name="TextPopup" type="PanelContainer" unique_id=1068850453]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(600, 150)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -286.07
+offset_right = 300.0
+offset_bottom = -136.0669
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_8e4cp")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jnfer")
+script = ExtResource("2_8e4cp")
+messageText = ""
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1226222090]
+layout_mode = 2
+texture = ExtResource("2_jnfer")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1725977324]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="Message" type="Label" parent="Margin" unique_id=1258053624]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+vertical_alignment = 1
+autowrap_mode = 2
+clip_text = true
+text_overrun_behavior = 2
+
+[node name="EnterExit" type="AnimationPlayer" parent="." unique_id=1779255739]
+libraries/ = SubResource("AnimationLibrary_xrq1f")

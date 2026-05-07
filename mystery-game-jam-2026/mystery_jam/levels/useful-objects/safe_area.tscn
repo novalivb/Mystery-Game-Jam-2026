@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://dt61xe8u4l3us"]
+
+[node name="SafeArea" type="Area3D" unique_id=1672659817]
+collision_layer = 2

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bnwuckfmn3rtt"]
+
+[ext_resource type="BoxMesh" uid="uid://c1pathirvea55" path="res://dungeon map/textures/origin_tile.tres" id="1_nhfre"]
+[ext_resource type="Material" uid="uid://8t5nhpbcaim" path="res://dungeon map/textures/invis.tres" id="2_rhhkx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_58l11"]
+size = Vector3(2, 2, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_klbr1"]
+top_radius = 1.75
+bottom_radius = 1.75
+height = 0.3
+
+[node name="thresh" type="CSGMesh3D" unique_id=1023048400]
+mesh = ExtResource("1_nhfre")
+material = ExtResource("2_rhhkx")
+
+[node name="thresh" type="CSGMesh3D" parent="." unique_id=834757715]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1, -1)
+mesh = SubResource("BoxMesh_58l11")
+
+[node name="thresh" type="CSGMesh3D" parent="thresh" unique_id=588782473]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1, -1, 0.020795345)
+operation = 2
+mesh = SubResource("CylinderMesh_klbr1")

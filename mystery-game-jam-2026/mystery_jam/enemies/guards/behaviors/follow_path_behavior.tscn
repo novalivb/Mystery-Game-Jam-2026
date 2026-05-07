@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://n4acvp2nsdw1"]
+
+[ext_resource type="Script" uid="uid://bx53nn7mkn8i2" path="res://enemies/guards/behaviors/follow_path_behavior.gd" id="1_85chm"]
+
+[node name="FollowPathBehavior" type="Node3D" unique_id=1597800021]
+script = ExtResource("1_85chm")
+
+[node name="Timer" type="Timer" parent="." unique_id=1685851334]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

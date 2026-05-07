@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://buw2bk47qgsvb"]
+
+[ext_resource type="Material" uid="uid://fjvfu243math" path="res://dungeon map/textures/brass.tres" id="1_t7h1n"]
+[ext_resource type="Material" uid="uid://bkiookv2vom7i" path="res://dungeon map/textures/bars.tres" id="1_v7ide"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v7ide"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_v8u1u"]
+size = Vector3(0.01, 0.5, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v7ide"]
+size = Vector3(0.01, 0.1, 0.03)
+
+[node name="lock_pick" type="Area3D" unique_id=975619131]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1968960549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.32032448)
+shape = SubResource("BoxShape3D_v7ide")
+
+[node name="lock_pick" type="MeshInstance3D" parent="." unique_id=1077707584]
+mesh = SubResource("BoxMesh_v8u1u")
+surface_material_override/0 = ExtResource("1_t7h1n")
+
+[node name="lock_pick2" type="MeshInstance3D" parent="lock_pick" unique_id=224720411]
+transform = Transform3D(-0.03905052, -0.9992373, 0, 0.9992373, -0.03905052, 0, 0, 0, 1, -0.044799462, 0.2464532, 0)
+mesh = SubResource("BoxMesh_v7ide")
+surface_material_override/0 = ExtResource("1_t7h1n")
+
+[node name="lock_pick" type="MeshInstance3D" parent="lock_pick" unique_id=247917231]
+transform = Transform3D(0.6, 0, 0, 0, 0.41971156, 0.13661931, 0, -0.15979399, 0.35884133, -0.025305808, -0.06452727, 3.167987e-05)
+mesh = SubResource("BoxMesh_v8u1u")
+surface_material_override/0 = ExtResource("1_t7h1n")
+
+[node name="lock_pick" type="MeshInstance3D" parent="lock_pick/lock_pick" unique_id=1890501147]
+transform = Transform3D(0.95508206, -0.29634157, 0, 0.2963416, 0.9550822, 0, 0, 0, 1, -0.014331792, 0.29784644, 0)
+mesh = SubResource("BoxMesh_v7ide")
+surface_material_override/0 = ExtResource("1_v7ide")
+
+[node name="lock_pick2" type="MeshInstance3D" parent="lock_pick/lock_pick" unique_id=1854739149]
+transform = Transform3D(-0.955082, 0.29634148, 8.742277e-08, 0.29634157, 0.955082, 0, -8.349593e-08, 2.5907e-08, -1, -0.014331792, 0.39131144, 0)
+mesh = SubResource("BoxMesh_v7ide")
+surface_material_override/0 = ExtResource("1_v7ide")
+
+[node name="lock_pick3" type="MeshInstance3D" parent="lock_pick/lock_pick" unique_id=1246239931]
+transform = Transform3D(0.955082, -0.29634148, 7.1054274e-15, 0.29634163, 0.955082, -3.9553597e-15, 1.4210855e-14, 0, 1, -0.014331792, 0.48308927, 0)
+mesh = SubResource("BoxMesh_v7ide")
+surface_material_override/0 = ExtResource("1_v7ide")
+
+[node name="lock_pick4" type="MeshInstance3D" parent="lock_pick/lock_pick" unique_id=1071688311]
+transform = Transform3D(-0.955082, 0.29634148, 8.742277e-08, 0.29634166, 0.955082, -3.95536e-15, -8.3495934e-08, 2.5906996e-08, -1, -0.014331792, 0.57537264, 0)
+mesh = SubResource("BoxMesh_v7ide")
+surface_material_override/0 = ExtResource("1_v7ide")
+
+[node name="lock_pick5" type="MeshInstance3D" parent="lock_pick/lock_pick" unique_id=850642489]
+transform = Transform3D(0.9550821, -0.2963415, -1.7484555e-07, 0.2963417, 0.955082, -7.910721e-15, 1.6699187e-07, -5.1813988e-08, 1, -0.014331792, 0.66826516, 0)
+mesh = SubResource("BoxMesh_v7ide")
+surface_material_override/0 = ExtResource("1_v7ide")

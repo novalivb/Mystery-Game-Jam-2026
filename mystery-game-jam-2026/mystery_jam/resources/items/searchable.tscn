@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cyukn6liht8fq"]
+
+[ext_resource type="Script" uid="uid://bm4usj0qfc5mn" path="res://search_box.gd" id="1_gkne1"]
+[ext_resource type="Material" uid="uid://b6fivdvbf2ajn" path="res://dungeon map/textures/box.tres" id="2_1r2ys"]
+[ext_resource type="Material" uid="uid://d0nyfsaq1d4mu" path="res://dungeon map/textures/wood_grain.tres" id="3_lw7vx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fpen2"]
+size = Vector3(0.93655396, 0.8976135, 1.034668)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2bv63"]
+
+[node name="searchable" type="Area3D" unique_id=353149353 groups=["interactable"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_gkne1")
+item = "Files"
+prompt_message = "search"
+
+[node name="base" type="CSGBox3D" parent="." unique_id=883027942]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+size = Vector3(1.7, 0.5, 0.9)
+material = ExtResource("2_1r2ys")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=954747744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01733625, 0.37937188, 0)
+shape = SubResource("BoxShape3D_fpen2")
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1431411000]
+transform = Transform3D(0.7783286, 0, 0, 0, 0.07624723, 0, 0, 0, 1, 0, 0.29761854, -0.041910052)
+mesh = SubResource("BoxMesh_2bv63")
+material = ExtResource("3_lw7vx")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=528769279]
+transform = Transform3D(0.7783286, 0, 0, 0, 0.07624723, 0, 0, 0, 1, 0, 0.16602507, -0.041910052)
+mesh = SubResource("BoxMesh_2bv63")
+material = ExtResource("3_lw7vx")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=554318355]
+transform = Transform3D(0.7783286, 0, 0, 0, 0.07624723, 0, 0, 0, 1, 0, 0.026072145, -0.041910052)
+mesh = SubResource("BoxMesh_2bv63")
+material = ExtResource("3_lw7vx")

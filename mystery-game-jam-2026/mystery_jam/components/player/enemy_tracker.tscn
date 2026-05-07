@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cw5r3cfq4n2od"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4flbx"]
+radius = 10.0
+
+[node name="EnemyTracker" type="Area3D" unique_id=374885956]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=385302818]
+shape = SubResource("SphereShape3D_4flbx")

@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://dubs0v7h0efme"]
+
+[ext_resource type="Script" uid="uid://cwnu7ayfo284m" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://cw5r3cfq4n2od" path="res://components/player/enemy_tracker.tscn" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://bjfqxo080ribg" path="res://components/player/enemy_tracker.gd" id="3_hqtel"]
+[ext_resource type="PackedScene" uid="uid://q4wy35gvaypr" path="res://assets/Models/Base_model.tscn" id="4_sweqy"]
+[ext_resource type="Material" uid="uid://chges4m4f5u52" path="res://dungeon map/textures/door.tres" id="5_2hs0m"]
+[ext_resource type="Material" uid="uid://cqb781qn4m0cc" path="res://dungeon map/textures/metal.tres" id="6_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://7tlh8kd0moev" path="res://assets/Concrete.jpg" id="7_1jxqw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1jxqw"]
+radius = 0.48095703
+height = 1.628418
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dw050"]
+
+[sub_resource type="TextMesh" id="TextMesh_1jxqw"]
+material = SubResource("StandardMaterial3D_dw050")
+text = "41"
+font_size = 56
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b26j0"]
+albedo_color = Color(0.41369346, 0.6443138, 0.23547763, 1)
+albedo_texture = ExtResource("7_1jxqw")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onrkg"]
+size = Vector3(1, 1.5, 0.8802063)
+
+[node name="Player" type="CharacterBody3D" unique_id=1975686271 groups=["hunted_by_guards"]]
+collision_mask = 7
+script = ExtResource("1_onrkg")
+
+[node name="EnemyTracker" parent="." unique_id=374885956 instance=ExtResource("2_i3pqv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_mask = 4
+script = ExtResource("3_hqtel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=870668679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.756812, 0)
+shape = SubResource("CapsuleShape3D_1jxqw")
+
+[node name="body" parent="." unique_id=18802460 instance=ExtResource("4_sweqy")]
+unique_name_in_owner = true
+transform = Transform3D(0.5, 0, -1.192093e-07, 0, 0.5, 0, 1.192093e-07, 0, 0.5, 0, 0.8880689, 0)
+
+[node name="Body" parent="body" index="0" unique_id=834106399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0069821263, -0.900159, 0.002375219)
+surface_material_override/0 = ExtResource("5_2hs0m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="body/Body" index="0" unique_id=7286985]
+transform = Transform3D(-1, 0, 8.742276e-08, 0, 1, 0, -8.742276e-08, 0, -1, -1.6205013e-07, 0, -0.6806535)
+mesh = SubResource("TextMesh_1jxqw")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="body/Body" index="1" unique_id=2022088559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6251579e-07, 0, 0.680306)
+mesh = SubResource("TextMesh_1jxqw")
+
+[node name="Eye" parent="body" index="1" unique_id=721596627]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -0.0047712093, 0.09502506, 0.7529462)
+
+[node name="Cube_1" parent="body/Eye" index="0" unique_id=482301107]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.5520285, 0, 5.9604645e-08)
+surface_material_override/0 = ExtResource("6_1jxqw")
+
+[node name="Cube" parent="body/Eye" index="1" unique_id=1544055092]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -0.55398256, 0, 0)
+surface_material_override/0 = ExtResource("6_1jxqw")
+
+[node name="head" parent="body" index="2" unique_id=1918810565]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0.003064198, -0.2852087, 0.3405352)
+
+[node name="mouth" parent="body/head" index="0" unique_id=602581764]
+transform = Transform3D(0.8500001, 0, 2.1175824e-22, 0, -3.715468e-08, 0.8500001, 0, -0.8500001, -3.715468e-08, 0.00019739829, 0.2302053, 0.53308994)
+
+[node name="Head_1" parent="body/head" index="1" unique_id=867516969]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0.0039179786, 0.5042497, -0.33815995)
+surface_material_override/0 = SubResource("StandardMaterial3D_b26j0")
+
+[node name="Area3D" type="Area3D" parent="body" unique_id=1659711168]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 0.36227825, -2, -0.8187111)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="body/Area3D" unique_id=466204261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7190486, 1, -0.21455954)
+shape = SubResource("BoxShape3D_onrkg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=341576937]
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="CanvasLayer" unique_id=73131479]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/AspectRatioContainer" unique_id=2138312871]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Prompt" type="Label" parent="CanvasLayer/AspectRatioContainer/Control" unique_id=739891421]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -578.0
+offset_top = 26.0
+offset_right = 574.0
+offset_bottom = 322.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=731967801]
+unique_name_in_owner = true
+
+[connection signal="body_entered" from="EnemyTracker" to="EnemyTracker" method="_on_body_entered"]
+[connection signal="body_exited" from="EnemyTracker" to="EnemyTracker" method="_on_body_exited"]
+[connection signal="enemy_distance_changed" from="EnemyTracker" to="." method="_on_enemy_tracker_enemy_distance_changed"]
+[connection signal="area_entered" from="body/Area3D" to="." method="in_range"]
+[connection signal="area_exited" from="body/Area3D" to="." method="outta_range"]
+
+[editable path="body"]

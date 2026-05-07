@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://msf1lic6jq2s"]
+
+[ext_resource type="Script" uid="uid://uxog324d7uq0" path="res://levels/level-scripts/walking_tutorial.gd" id="1_nwngy"]
+[ext_resource type="AudioStream" uid="uid://bdlp5i3gvc1wf" path="res://assets/music/mondamusic-dark-trap-512860.mp3" id="2_sbt15"]
+[ext_resource type="MeshLibrary" uid="uid://bsbvrefnav6a2" path="res://dungeon map/tilemap.tres" id="3_1vbdc"]
+[ext_resource type="PackedScene" uid="uid://dubs0v7h0efme" path="res://player.tscn" id="4_giyu2"]
+[ext_resource type="PackedScene" uid="uid://t2v05j5jenmt" path="res://levels/useful-objects/level_end_trigger.tscn" id="5_my276"]
+[ext_resource type="PackedScene" uid="uid://copmt3v4r6jq1" path="res://components/cameras/tracking_camera.tscn" id="6_vbdey"]
+
+[sub_resource type="Environment" id="Environment_w16t3"]
+background_mode = 1
+background_energy_multiplier = 2.0
+ambient_light_color = Color(0.7320909, 0.75927395, 0.5695969, 1)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dll7j"]
+
+[sub_resource type="Compositor" id="Compositor_0hcpc"]
+
+[sub_resource type="TextMesh" id="TextMesh_5374u"]
+text = "EXIT"
+font_size = 54
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8w3fe"]
+albedo_color = Color(1, 0.2454274, 0.1860829, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0v0q"]
+size = Vector3(2.9730835, 3.2719727, 4.3691406)
+
+[node name="WalkingTutorial" type="Node3D" unique_id=766182514]
+script = ExtResource("1_nwngy")
+playerSpawnDialog = Array[String](["What is this..?
+(Press E:Keyboard, X:Xbox, Square:Playstation to continue)", "Some kind of prison..?", "This must be a dream...", "Looks like I can walk around with WASD or the left stick..."])
+levelMusic = ExtResource("2_sbt15")
+metadata/_custom_type_script = "uid://dmhenwpht1wjb"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1516018622]
+environment = SubResource("Environment_w16t3")
+camera_attributes = SubResource("CameraAttributesPractical_dll7j")
+compositor = SubResource("Compositor_0hcpc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2013046299]
+transform = Transform3D(-0.24396648, -0.6713819, 0.6998048, -0.18530585, 0.7405862, 0.6459055, -0.95191497, 0.027901348, -0.3050892, 29.773417, 12.235138, -0.9599533)
+light_energy = 1.345
+shadow_enabled = true
+
+[node name="TrackingCamera" parent="." unique_id=2056178569 node_paths=PackedStringArray("target") instance=ExtResource("6_vbdey")]
+transform = Transform3D(0.7071068, 0.6123725, -0.35355335, 0, 0.49999997, 0.8660255, 0.7071068, -0.6123725, 0.35355335, -10.475812, 18.014862, 0)
+target = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=1975686271 instance=ExtResource("4_giyu2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0302123, 1, 1.2093112)
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1449571572]
+mesh_library = ExtResource("3_1vbdc")
+data = {
+"cells": PackedInt32Array(0, 65535, 5, 65535, 65535, 5, 65535, 0, 12, 0, 0, 1048588, 1, 65535, 5, 1, 65534, 1, 0, 65534, 655375, 65535, 65534, 1, 65534, 65535, 1048577, 65534, 0, 1048577, 65534, 65534, 655384, 65534, 1, 1441816, 65535, 1, 655361, 0, 1, 15, 1, 0, 5, 1, 1, 655361, 2, 1, 15, 2, 0, 12, 2, 65535, 655372, 2, 65534, 655375, 3, 65534, 1, 3, 65535, 5, 3, 0, 5, 3, 1, 655361, 4, 1, 24, 4, 65534, 1048600, 4, 65535, 5, 4, 0, 5, 5, 65535, 655380, 5, 0, 20, 6, 65535, 1048600, 6, 0, 24, 65541, 0, 1048594, 65540, 65535, 1441810, 65540, 1, 1441795, 65540, 65534, 1441795, 65541, 65535, 3, 65542, 65535, 3, 65541, 1, 3, 65542, 1, 3, 65543, 65535, 1048579, 65543, 0, 1048579, 131077, 0, 1048581, 131078, 0, 1048581, 131078, 65535, 1048581, 131077, 65535, 1048581)
+}
+metadata/_editor_floor_ = Vector3(0, 2, 0)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=647784698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0903103, 1.104538, 1.2926078)
+
+[node name="EXIT" type="MeshInstance3D" parent="." unique_id=895307454]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.893089, 2.4868417, -0.0048389435)
+mesh = SubResource("TextMesh_5374u")
+surface_material_override/0 = SubResource("StandardMaterial3D_8w3fe")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1248772781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.631367, 3.2905254, 0)
+light_color = Color(1, 0.8235294, 0.69803923, 1)
+light_energy = 1.57
+omni_range = 41.325
+
+[node name="LevelEndTrigger" parent="." unique_id=1886029501 instance=ExtResource("5_my276")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.314251, 1, -3.0784674)
+levelPathOrUID = &"uid://ciql8mukiwklt"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelEndTrigger" unique_id=2029451953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.230133, 1.6359863, 3)
+shape = SubResource("BoxShape3D_e0v0q")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="LevelEndTrigger/CollisionShape3D" unique_id=785541642]
+light_color = Color(6.776692, 6.776692, 6.776692, 1)
+light_energy = 10.0
+light_bake_mode = 1
+omni_range = 3.575
+omni_attenuation = 0.52

@@ -1,0 +1,995 @@
+[gd_scene format=3 uid="uid://c0x0fnurvr3m3"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_7e8ic"]
+[ext_resource type="Material" uid="uid://cwox6xm41tt7p" path="res://dungeon map/textures/FLOOR_TEXTURE.tres" id="2_whytb"]
+[ext_resource type="Material" uid="uid://cf6pkh8qr7sym" path="res://dungeon map/textures/wall.tres" id="3_dp5gf"]
+[ext_resource type="Material" uid="uid://bkiookv2vom7i" path="res://dungeon map/textures/bars.tres" id="4_v0n2u"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nb6fq"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v3aip"]
+size = Vector3(1, 0.15, 1.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j5dc0"]
+size = Vector3(0.2, 2, 2)
+
+[sub_resource type="TorusMesh" id="TorusMesh_r7yco"]
+inner_radius = 0.09
+outer_radius = 0.06
+rings = 8
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ro6qi"]
+top_radius = 0.05
+bottom_radius = 0.05
+
+[sub_resource type="BoxMesh" id="BoxMesh_7b3qi"]
+size = Vector3(0.2, 0.1, 2)
+
+[node name="bed_bar" type="CSGMesh3D" unique_id=1375381688]
+mesh = SubResource("BoxMesh_nb6fq")
+material = ExtResource("1_7e8ic")
+
+[node name="bed_bar" type="CSGMesh3D" parent="." unique_id=888580971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50011885, 0.75, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_v3aip")
+material = ExtResource("2_whytb")
+
+[node name="bed_bar" type="CSGMesh3D" parent="bed_bar" unique_id=1287223865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49999997, 0.25, 0)
+mesh = SubResource("BoxMesh_j5dc0")
+material = ExtResource("3_dp5gf")
+
+[node name="chain" type="Node3D" parent="bed_bar" unique_id=1952312802]
+transform = Transform3D(2.6361902, -2.180104, 0, 1.8836408, 3.051096, 0, 0, 0, 3.2759998, 0.33409426, -0.025025964, 0.83542323)
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1128209298]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.314856e-05, 0.11031361, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1665788118]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1162671, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1501879012]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.10360593, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1683870955]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.12259321, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1369234117]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.12874049, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1151817005]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.1356932, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="bed_bar/chain" unique_id=283105621]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.097011894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D8" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1642267730]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.14247261, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="bed_bar/chain" unique_id=886187867]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.14840974, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D10" type="CSGMesh3D" parent="bed_bar/chain" unique_id=551261791]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1546851, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D11" type="CSGMesh3D" parent="bed_bar/chain" unique_id=875183076]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.16160159, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain/CSGMesh3D11" unique_id=1150836362]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="bed_bar/chain" unique_id=923305366]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.16854161, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D73" type="CSGMesh3D" parent="bed_bar/chain" unique_id=327689984]
+transform = Transform3D(-2.8480804e-09, 0.08603208, 0.012493931, 0.06515648, 3.760582e-09, 5.4612703e-10, 0, 0.023052229, -0.046627976, -6.3144806e-05, 0.02438642, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D74" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1606438935]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.030339912, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D75" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1656180606]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.017678745, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D76" type="CSGMesh3D" parent="bed_bar/chain" unique_id=29836557]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.03666602, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D77" type="CSGMesh3D" parent="bed_bar/chain" unique_id=398406862]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.0428133, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D78" type="CSGMesh3D" parent="bed_bar/chain" unique_id=89954952]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.04976602, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D79" type="CSGMesh3D" parent="bed_bar/chain" unique_id=366069611]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.011084706, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D80" type="CSGMesh3D" parent="bed_bar/chain" unique_id=346820241]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.05654542, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D81" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1012341987]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0.0007485151, 0.06248255, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D82" type="CSGMesh3D" parent="bed_bar/chain" unique_id=755746936]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.06875791, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D83" type="CSGMesh3D" parent="bed_bar/chain" unique_id=582008961]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.0756744, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain/CSGMesh3D83" unique_id=1687674455]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D84" type="CSGMesh3D" parent="bed_bar/chain" unique_id=165834175]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.08261442, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1092297256]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.314856e-05, 0.11031361, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D15" type="CSGMesh3D" parent="bed_bar/chain" unique_id=2009329976]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1162671, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D16" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1373757242]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.10360593, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D17" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1815723958]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.12259321, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D18" type="CSGMesh3D" parent="bed_bar/chain" unique_id=400574615]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.12874049, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D19" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1937142430]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.1356932, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D20" type="CSGMesh3D" parent="bed_bar/chain" unique_id=366867129]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.097011894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D21" type="CSGMesh3D" parent="bed_bar/chain" unique_id=259388718]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.14247261, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D22" type="CSGMesh3D" parent="bed_bar/chain" unique_id=2054564073]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.14840974, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D23" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1325172923]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1546851, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D24" type="CSGMesh3D" parent="bed_bar/chain" unique_id=726284664]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.16160159, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain/CSGMesh3D24" unique_id=412431523]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D25" type="CSGMesh3D" parent="bed_bar/chain" unique_id=2013901658]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.16854161, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D14" type="CSGMesh3D" parent="bed_bar/chain" unique_id=561170830]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.315227e-05, 0.19517745, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D26" type="CSGMesh3D" parent="bed_bar/chain" unique_id=601645311]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.20113094, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D27" type="CSGMesh3D" parent="bed_bar/chain" unique_id=178706703]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.18846977, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D28" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1151126672]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.20745705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D29" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1260030088]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.21360433, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D30" type="CSGMesh3D" parent="bed_bar/chain" unique_id=613157605]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.22055705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D31" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1645940425]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.18187574, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D32" type="CSGMesh3D" parent="bed_bar/chain" unique_id=782499637]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.22733645, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D33" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1880146184]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.23327358, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D34" type="CSGMesh3D" parent="bed_bar/chain" unique_id=551553599]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.23954894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D35" type="CSGMesh3D" parent="bed_bar/chain" unique_id=857043368]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.24646543, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain/CSGMesh3D35" unique_id=2113283856]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D36" type="CSGMesh3D" parent="bed_bar/chain" unique_id=338827580]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.25340545, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D37" type="CSGMesh3D" parent="bed_bar/chain" unique_id=870422079]
+transform = Transform3D(-2.84808e-09, 0.08906696, 4.220145e-09, 0.06515648, 3.893241e-09, -1.298104e-16, 0, 7.786481e-09, -0.048272833, -6.315227e-05, 0.19517745, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D38" type="CSGMesh3D" parent="bed_bar/chain" unique_id=854184937]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.20113094, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D39" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1471309580]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.18846977, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D40" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1082428482]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.20745705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D41" type="CSGMesh3D" parent="bed_bar/chain" unique_id=926259153]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.21360433, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D42" type="CSGMesh3D" parent="bed_bar/chain" unique_id=409541295]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.22055705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D43" type="CSGMesh3D" parent="bed_bar/chain" unique_id=2018148954]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.18187574, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D44" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1379275028]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.22733645, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D45" type="CSGMesh3D" parent="bed_bar/chain" unique_id=146139998]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0.0007485151, 0.23327358, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D46" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1427900429]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.23954894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D47" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1821049260]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.24646543, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain/CSGMesh3D47" unique_id=649421658]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D48" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1021100832]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.25340545, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D49" type="CSGMesh3D" parent="bed_bar/chain" unique_id=221646351]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.315596e-05, 0.27948803, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D50" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1628711589]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.28544152, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D51" type="CSGMesh3D" parent="bed_bar/chain" unique_id=949760081]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.27278036, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D52" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1803036041]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.29176763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D53" type="CSGMesh3D" parent="bed_bar/chain" unique_id=908506537]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.29791492, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D54" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1789935061]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.30486763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D55" type="CSGMesh3D" parent="bed_bar/chain" unique_id=938132936]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.26618633, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D56" type="CSGMesh3D" parent="bed_bar/chain" unique_id=917723417]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.31164703, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D57" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1331135848]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.31758416, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D58" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1082207720]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.3238595, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D59" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1413178707]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.330776, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain/CSGMesh3D59" unique_id=142327718]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D60" type="CSGMesh3D" parent="bed_bar/chain" unique_id=918839767]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.33771604, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D61" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1571664896]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.315596e-05, 0.27948803, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D62" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1848020857]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.28544152, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D63" type="CSGMesh3D" parent="bed_bar/chain" unique_id=29974683]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.27278036, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D64" type="CSGMesh3D" parent="bed_bar/chain" unique_id=2083837740]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.29176763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D65" type="CSGMesh3D" parent="bed_bar/chain" unique_id=760402528]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.29791492, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D66" type="CSGMesh3D" parent="bed_bar/chain" unique_id=598054365]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.30486763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D67" type="CSGMesh3D" parent="bed_bar/chain" unique_id=733593635]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.26618633, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D68" type="CSGMesh3D" parent="bed_bar/chain" unique_id=392506570]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.31164703, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D69" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1843671324]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.31758416, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D70" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1967760947]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.3238595, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D71" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1002960274]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.330776, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain/CSGMesh3D71" unique_id=1153999484]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D72" type="CSGMesh3D" parent="bed_bar/chain" unique_id=1898432527]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.33771604, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="chain2" type="Node3D" parent="bed_bar" unique_id=2085259381]
+transform = Transform3D(2.6361902, -2.180104, 0, 1.8836408, 3.051096, 0, 0, 0, 3.2759998, 0.33409426, -0.025025964, -0.7346976)
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1682300173]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.314856e-05, 0.11031361, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=848554664]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1162671, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=2096527357]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.10360593, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1937024765]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.12259321, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=2028985327]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.12874049, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1874804702]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.1356932, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1903789257]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.097011894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D8" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1640914629]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.14247261, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1118219326]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.14840974, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D10" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=457614515]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1546851, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D11" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=204206520]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.16160159, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2/CSGMesh3D11" unique_id=1856660127]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D13" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1398269790]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.16854161, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D73" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=714416883]
+transform = Transform3D(-2.8480804e-09, 0.08603208, 0.012493931, 0.06515648, 3.760582e-09, 5.4612703e-10, 0, 0.023052229, -0.046627976, -6.3144806e-05, 0.02438642, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D74" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1808798169]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.030339912, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D75" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=105537297]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.017678745, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D76" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=419275847]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.03666602, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D77" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=190302551]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.0428133, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D78" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=2069907399]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.04976602, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D79" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=2030744647]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.011084706, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D80" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1806552485]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.05654542, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D81" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=481885428]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0.0007485151, 0.06248255, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D82" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1837816412]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.06875791, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D83" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1685135314]
+transform = Transform3D(0, 0.08603208, 0.012493931, 0.06515648, 0, 0, 0, 0.023052229, -0.046627976, 0, 0.0756744, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2/CSGMesh3D83" unique_id=866949110]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D84" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=54735702]
+transform = Transform3D(0, 0.023052225, -0.046627976, 0.06515648, 0, 0, 0, -0.08603208, -0.012493929, 0, 0.08261442, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=843250694]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.314856e-05, 0.11031361, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D15" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1641219843]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1162671, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D16" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1793575734]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.10360593, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D17" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1443844197]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.12259321, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D18" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1384396640]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.12874049, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D19" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=31937703]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.1356932, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D20" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1493236371]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.097011894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D21" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=644844717]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.14247261, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D22" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=456134437]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.14840974, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D23" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1494161001]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.1546851, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D24" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=133903595]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.16160159, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2/CSGMesh3D24" unique_id=899991051]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D25" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=895655243]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.16854161, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D14" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1143281519]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.315227e-05, 0.19517745, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D26" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=25893156]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.20113094, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D27" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1844631557]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.18846977, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D28" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=918332655]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.20745705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D29" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1440764214]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.21360433, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D30" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1990975996]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.22055705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D31" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=664016148]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.18187574, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D32" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=842300395]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.22733645, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D33" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1674854985]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.23327358, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D34" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1431430600]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.23954894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D35" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1034062557]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.24646543, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2/CSGMesh3D35" unique_id=1563209398]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D36" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=448710861]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.25340545, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D37" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1081023620]
+transform = Transform3D(-2.84808e-09, 0.08906696, 4.220145e-09, 0.06515648, 3.893241e-09, -1.298104e-16, 0, 7.786481e-09, -0.048272833, -6.315227e-05, 0.19517745, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D38" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1211178837]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.20113094, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D39" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1684541261]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.18846977, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D40" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=429721724]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.20745705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D41" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=26473462]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.21360433, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D42" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=726501823]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.22055705, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D43" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=986018159]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.18187574, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D44" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=840299670]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.22733645, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D45" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1348910167]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0.0007485151, 0.23327358, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D46" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=316050331]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.23954894, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D47" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1658098734]
+transform = Transform3D(0, 0.08906696, 4.220145e-09, 0.06515648, 0, 0, 0, 7.786481e-09, -0.048272833, 0, 0.24646543, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2/CSGMesh3D47" unique_id=1804656812]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D48" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=286887013]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.25340545, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D49" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=411480725]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.315596e-05, 0.27948803, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D50" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=63167470]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.28544152, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D51" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1278636816]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.27278036, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D52" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=520488269]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.29176763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D53" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1148972360]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.29791492, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D54" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1199509880]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.30486763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D55" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1708438258]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.26618633, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D56" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=986967759]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.31164703, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D57" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=2006314940]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.31758416, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D58" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1008843288]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.3238595, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D59" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=562669779]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.330776, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2/CSGMesh3D59" unique_id=406131070]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D60" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=2001612297]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.33771604, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D61" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=438218549]
+transform = Transform3D(-2.8480802e-09, 3.89324e-09, -0.048272833, 0.06515648, 4.440892e-16, -2.1100728e-09, 0, -0.08906696, -2.1100726e-09, -6.315596e-05, 0.27948803, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D62" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1549947750]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.28544152, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D63" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1815817103]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.27278036, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D64" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1922122262]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.29176763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D65" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=171506795]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.29791492, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D66" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1194922057]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.30486763, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D67" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=520110889]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.26618633, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D68" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=910754150]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.31164703, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D69" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1467194400]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0.0007485151, 0.31758416, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D70" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=280334916]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.3238595, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D71" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=1549022632]
+transform = Transform3D(0, 3.8932404e-09, -0.048272833, 0.06515648, 0, 0, 0, -0.08906696, -2.1100726e-09, 0, 0.330776, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D12" type="CSGMesh3D" parent="bed_bar/chain2/CSGMesh3D71" unique_id=1567389198]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0.21304628, 0, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="CSGMesh3D72" type="CSGMesh3D" parent="bed_bar/chain2" unique_id=421125649]
+transform = Transform3D(0, -0.08906696, 0, 0.06515648, 0, 0, 0, 0, 0.048272833, 0, 0.33771604, 0)
+mesh = SubResource("TorusMesh_r7yco")
+material = ExtResource("4_v0n2u")
+
+[node name="jail_bars_wall" type="CSGMesh3D" parent="bed_bar" unique_id=1904780661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4997379, 0.25, -0.9)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("4_v0n2u")
+
+[node name="jail_bars_wall2" type="CSGMesh3D" parent="bed_bar" unique_id=1467594700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4997379, 0.25, 0)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("4_v0n2u")
+
+[node name="jail_bars_wall3" type="CSGMesh3D" parent="bed_bar" unique_id=1186664994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4997379, 0.25, 0.9)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("4_v0n2u")
+
+[node name="jail_bars_wall4" type="CSGMesh3D" parent="bed_bar" unique_id=1093226712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4997379, 0.25, 0.5)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("4_v0n2u")
+
+[node name="jail_bars_wall5" type="CSGMesh3D" parent="bed_bar" unique_id=1235742722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4997379, 0.25, -0.5)
+use_collision = true
+mesh = SubResource("CylinderMesh_ro6qi")
+material = ExtResource("4_v0n2u")
+
+[node name="jail_bars_wall6" type="CSGMesh3D" parent="bed_bar" unique_id=505761662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4997379, 1.25, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_7b3qi")
+material = ExtResource("4_v0n2u")

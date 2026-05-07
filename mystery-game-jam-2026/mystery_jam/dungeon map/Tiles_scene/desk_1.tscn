@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cdiqpocr7n5dl"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_r2m8n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uqetl"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_weaqi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_808mb"]
+size = Vector3(1, 0.8, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pivt1"]
+
+[node name="desk_1" type="CSGMesh3D" unique_id=1437233835]
+mesh = SubResource("BoxMesh_uqetl")
+material = ExtResource("1_r2m8n")
+
+[node name="desk_1" type="CSGMesh3D" parent="." unique_id=657648534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0.5)
+mesh = SubResource("BoxMesh_weaqi")
+
+[node name="desk_1" type="CSGMesh3D" parent="desk_1" unique_id=798578183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7166097, -0.079297066, -0.07350135, 0.081988454)
+operation = 2
+mesh = SubResource("BoxMesh_808mb")
+material = SubResource("StandardMaterial3D_pivt1")

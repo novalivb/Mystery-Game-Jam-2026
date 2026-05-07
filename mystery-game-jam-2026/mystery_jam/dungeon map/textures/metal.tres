@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cqb781qn4m0cc"]
+
+[ext_resource type="Texture2D" uid="uid://bu7lyo65o1ya3" path="res://assets/rock_path_4k.blend/textures/rock_path_disp_4k.png" id="1_2xsee"]
+
+[resource]
+albedo_color = Color(0.25490198, 0.25490198, 0.24313726, 1)
+albedo_texture = ExtResource("1_2xsee")
+metallic = 1.0
+metallic_specular = 1.0

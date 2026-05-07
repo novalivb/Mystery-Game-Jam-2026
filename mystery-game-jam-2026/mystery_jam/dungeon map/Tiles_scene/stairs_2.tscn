@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://diku7mq36b8x1"]
+
+[ext_resource type="Material" uid="uid://drc2l51if6snx" path="res://dungeon map/textures/floor.tres" id="1_kv6pg"]
+[ext_resource type="BoxMesh" uid="uid://c1pathirvea55" path="res://dungeon map/textures/origin_tile.tres" id="1_v3htf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ewvat"]
+size = Vector3(2, 0.2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b75s2"]
+size = Vector3(2, 0.2, 1.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_htqcs"]
+size = Vector3(2, 0.2, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xgb1q"]
+size = Vector3(2, 0.2, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r8hid"]
+size = Vector3(2, 0.2, 0.4)
+
+[node name="stairsr" type="CSGMesh3D" unique_id=1388937579]
+mesh = ExtResource("1_v3htf")
+
+[node name="stairsr" type="CSGMesh3D" parent="." unique_id=950850962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_ewvat")
+material = ExtResource("1_kv6pg")
+
+[node name="stairsr2" type="CSGMesh3D" parent="." unique_id=1313639827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.2)
+mesh = SubResource("BoxMesh_b75s2")
+material = ExtResource("1_kv6pg")
+
+[node name="stairsr3" type="CSGMesh3D" parent="." unique_id=1138960347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.4)
+mesh = SubResource("BoxMesh_htqcs")
+material = ExtResource("1_kv6pg")
+
+[node name="stairsr4" type="CSGMesh3D" parent="." unique_id=545386879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.6)
+mesh = SubResource("BoxMesh_xgb1q")
+material = ExtResource("1_kv6pg")
+
+[node name="stairsr5" type="CSGMesh3D" parent="." unique_id=1161741216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0.8)
+mesh = SubResource("BoxMesh_r8hid")
+material = ExtResource("1_kv6pg")
